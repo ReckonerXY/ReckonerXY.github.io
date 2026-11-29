@@ -8732,7 +8732,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1842'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1843'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 const L1_TRANSITION_LINES=[
   "The black river parts. You have crossed the first layer.",
   "But the path ahead shudders.",
@@ -26517,6 +26517,7 @@ function comboTutCard(o){const es=isEs();const EL={water:['Water','Agua','#80b8f
     +'<span style="font-size:.72em;color:#c9b896;margin-top:2px;white-space:nowrap">'+o.note+'</span></div>';}
 function comboTutRow(cards){return '<div style="display:flex;gap:5px;align-items:flex-end;justify-content:center;margin:.9rem 0 .7rem">'+cards.map((c,i)=>(i?'<span style="color:#9a7d5a;font-size:1.3em;padding-bottom:40px">›</span>':'')+comboTutCard(c)).join('')+'</div>';}
 function comboTutCheck(){try{if(G.battlePhase!=='player_choose'||document.getElementById('mo')&&document.getElementById('mo').classList.contains('open'))return;
+  if((G.layer||1)===1&&(G.battleNum||1)<=1)return; /* v1843 [Genaro]: no Combo/Divine Combo popups in L1 B1 -- first shown from B2 on */
   const es=isEs();const anyX2=G.combo&&((G.combo.p&&G.combo.p.n>=2)||(G.combo.e&&G.combo.e.n>=2));
   if(anyX2&&!tutFlag('combo2')){tutFlag('combo2',1); /* v1818: new flag -- players who saw the pre-v1814 popup get the new one once */
     const W='#3a7ad0',row=comboTutRow([
