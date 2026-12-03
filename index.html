@@ -8767,7 +8767,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1864'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1865'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -35981,7 +35981,13 @@ function setState(sc,st){
     document.body.classList.toggle('tgs-al',sc==='al');document.body.classList.toggle('tgs-tz',sc==='tz');document.body.classList.toggle('tgs-tc',sc==='tc');document.body.classList.toggle('tgs-mc',sc==='mc');}
   const id=sc+'-'+st;if(id===cur)return;
   const L=lay[id],key=(anim?'a':'s');if(L._k!==key){L._k=key;L.style.backgroundImage='url(data:image/webp;base64,'+(anim?TGS[sc][st].a:TGS[sc][st].s)+')';}
-  Object.keys(lay).forEach(function(k){lay[k].classList.toggle('cur',k===id);});cur=id;}
+  Object.keys(lay).forEach(function(k){lay[k].classList.toggle('cur',k===id);if(k!==id)relLater(lay[k]);});cur=id;}
+/* v1865 [Genaro: Safari slows down more with every Tianguis tab switch]: a layer used to keep its animated WebP for good
+   once shown, so every scene visited kept animating at opacity 0 behind the current one (up to 11 full-screen
+   animations). Now a layer that is no longer current drops its image once its 0.8 s fade-out is over. */
+function relLater(L){if(!L._k||L._rt)return;L._rt=setTimeout(function(){L._rt=0;if(L.classList.contains('cur')&&on)return;
+  L.style.backgroundImage='';L._k='';},900);}
+function relAll(){Object.keys(lay).forEach(function(k){relLater(lay[k]);});}
 /* top = just under the tab row, measured in page space so scrolling never rescales the art */
 function place(){
   const tr=document.querySelector('#screen-shop .tab-row'),sk=document.querySelector('#screen-shop .shop-sticky');
@@ -35992,7 +35998,7 @@ function tick(){
   requestAnimationFrame(tick);
   if(document.hidden)return;
   const w=want();
-  if(!w){if(sm)sm.end(true);if(rt)rt.end(true);if(on){on=false;el.classList.remove('on');document.body.classList.remove('tgs-on','tgs-al','tgs-tz','tgs-tc','tgs-mc');scn='';}if(steams.length)dropSteams();return;}
+  if(!w){if(sm)sm.end(true);if(rt)rt.end(true);if(on){on=false;el.classList.remove('on');document.body.classList.remove('tgs-on','tgs-al','tgs-tz','tgs-tc','tgs-mc');scn='';cur='';relAll();}if(steams.length)dropSteams();return;} /* v1865: leaving the Tianguis frees every scene */
   if(!el)mk();
   if(!on){top0=-1;place();setState(w,state(w));on=true;el.classList.add('on');document.body.classList.add('tgs-on');fc=0;return;}
   if(w!==scn){if(steams.length)dropSteams();setState(w,state(w));place();} /* switched between the two scene tabs */
