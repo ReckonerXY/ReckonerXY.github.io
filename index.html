@@ -639,7 +639,13 @@ body.codex-ui .cx-page>.cmb-chip.dim{filter:saturate(.35) brightness(.75);box-sh
 /* v1796: combo frames */
 .cmb-fr{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
 .cmb-fr>svg{position:absolute;left:0;top:0;overflow:visible}
-.cmb-fr>svg.cf-anim-l{will-change:transform} /* v1828: animated frame parts on their own layer */
+.cmb-fr>svg.cf-anim-l{will-change:transform}
+.cmb-fr>.cf-fb{position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none} /* v1862: flipbook strips */
+.cmb-fr>.cf-fb>canvas{position:absolute;display:block}
+.cmb-fr.cf-baking *{animation-play-state:paused!important}
+.cmb-fog.cmb-anim>svg.cf-fogA{will-change:opacity;animation:cfFogX 7s ease-in-out infinite alternate}
+.cmb-fog.cmb-anim>svg.cf-fogB{will-change:opacity;opacity:0;animation:cfFogX 7s ease-in-out infinite alternate-reverse}
+@keyframes cfFogX{from{opacity:1}to{opacity:0}} /* v1857 [Genaro: Night combo frame looked bland]: shadow fog under the cards */ .cmb-fog{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:10px} /* v1858: kept inside the frame -- it spilled over the round counter */ .cmb-fog>svg{position:absolute;left:0;top:0;overflow:visible;will-change:transform} .cmb-fog.cmb-anim .cf-fog{transform-box:fill-box;transform-origin:center;animation:cfFog 7s ease-in-out infinite alternate} @keyframes cfFog{0%{transform:translate(-6px,2px) scale(.92);opacity:.55}100%{transform:translate(6px,-2px) scale(1.08);opacity:.95}} /* v1828: animated frame parts on their own layer */
 body.codex-ui .cx-page>.cmb-fr{z-index:2}
 body.codex-ui .cx-page.cmb-noframe::after{opacity:0!important}
 body.codex-ui .uc.cmb-nogk::before{opacity:0!important}
@@ -1511,7 +1517,13 @@ body.fx-min.tgt-pulse .uc.targeting-valid:not(.aoe-picked){animation:none}
 .rb-head{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:6px;margin:0 auto;pointer-events:none} /* v1379: shares the resource row, centred between resources and progress (was its own full-width row) */
 .rb-head+.res{margin-left:0!important} /* v1379: so the free space splits evenly round the logo */
 .rb-head>i{display:block;width:128px;height:28px;background:url(data:image/webp;base64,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) center/contain no-repeat}
-.rb-head>span{font-size:10px;color:#6a5d48;letter-spacing:.5px;white-space:nowrap} /* v1379: smaller, dimmer */
+.rb-head>span{font-size:10px;color:#6a5d48;letter-spacing:.5px;white-space:nowrap}
+.rb-head>.aud-mute{pointer-events:auto;background:none;border:none;padding:0 2px;font-size:13px;line-height:1;cursor:pointer;opacity:.75} /* v1845 */
+.rb-head>.aud-mute:hover{opacity:1} /* v1379: smaller, dimmer */
+.rb-head>.fs-btn{pointer-events:auto;background:none;border:none;padding:0 2px;line-height:0;cursor:pointer;color:#9a8560;opacity:.8} /* v1860 */
+.rb-head>.fs-btn:hover,.rb-head>.fs-btn.fs-on{opacity:1;color:#d4af37}
+#fs-intro-btn .fs-ic{width:18px;height:18px;display:block}
+#fs-intro-btn.fs-on{color:#d4af37}
 /* v1315: the title screen's primary action is now unmistakable -- Begin (new player) or Continue Run
    (run in progress) gets .btn-cta; Start a New Run stays the quieter secondary. Set by
    refreshIntroButtons(). !important because the resume button carries inline colours. */
@@ -2626,6 +2638,7 @@ body.fx-min .bless-spark{display:none}
       <button id="divtree-btn" class="btn btn-teotl" onclick="showDivTree()" style="font-size:11px;padding:5px 12px;display:none" data-i18n="ui.common.divtree"><svg class="tl tl-teotl"><use href="#tl-teotl"/></svg> Divinity Tree</button>
       <button id="amox-btn" class="btn btn-amox" onclick="showAmox()" style="font-size:11px;padding:5px 12px;display:none;position:relative" data-i18n="ui.amox.btn">Amoxtli Logs</button>
       <button id="options-btn" class="btn" onclick="showOptions()" style="font-size:11px;padding:5px 12px;display:none" data-i18n="ui.intro.options">⚙ Options</button>
+      <button id="fs-intro-btn" class="btn" onclick="toggleFullscreen()" style="padding:5px 9px;display:none;align-items:center;justify-content:center"></button><!-- v1860: filled + shown by syncFsUi() -->
       <a id="discord-btn" class="btn btn-discord" href="https://discord.gg/NwN5FhJMbt" target="_blank" rel="noopener noreferrer" style="font-size:11px;padding:5px 12px;display:inline-block;text-decoration:none" data-i18n="ui.intro.discord">💬 Join the Discord</a><!-- v1682: permanent invite (never expires); shown from first launch -->
       <button id="debug-toggle-btn" class="btn btn-debug" onclick="toggleDebug()" style="font-size:11px;padding:5px 12px;display:none">⚙ Debug</button>
     </div>
@@ -2653,6 +2666,7 @@ body.fx-min .bless-spark{display:none}
     <div class="debug-row"><div><div style="font-size:12px">Free Pochteca Stall</div><div style="font-size:10px;color:#a070c0">Show all offerings, acquire free (for testing)</div></div><button id="dbg-pochteca-btn" class="btn btn-debug" onclick="debugTogglePochteca()" style="font-size:11px;padding:4px 10px">Free Stall: OFF</button></div>
     <div class="debug-row"><div><div style="font-size:12px;color:#c0a0e0">🧪 Inject Teammate</div><div style="font-size:10px;color:#a070c0">Adds an Inject button to the Tianguis party strip: any unit or god into the run / Battle Codex, plus a forced Cocijo storm</div></div><button id="dbg-inject-tog" class="btn btn-debug" onclick="debugToggleInject()" style="font-size:11px;padding:4px 10px">Inject: OFF</button></div>
     <div class="debug-row"><div><div style="font-size:12px;color:#c0a0e0">🎲 Altar God Reroll</div><div style="font-size:10px;color:#a070c0">Adds a Reroll button on the Altar itself — eligible list logged to console</div></div><button id="dbg-altarreroll-btn" class="btn btn-debug" onclick="debugToggleAltarReroll()" style="font-size:11px;padding:4px 10px">Altar Reroll: OFF</button></div>
+    <div class="debug-row"><div><div style="font-size:12px;color:#60c0ff">🔊 Audio Test (v1845)</div><div style="font-size:10px;color:#a070c0">Every sound ID from the asset list — play it, see which have files</div></div><button class="btn btn-debug" onclick="dbgAudioTest()" style="font-size:11px;padding:4px 10px">Open</button></div>
     <div class="debug-row"><div><div style="font-size:12px;color:#ffd700">⚡ Force Crit (100%)</div><div style="font-size:10px;color:#a070c0">Every strike &amp; special always crits — verify crit paths</div></div><button id="dbg-forcecrit-btn" class="btn btn-debug" onclick="debugToggleForceCrit()" style="font-size:11px;padding:4px 10px">Force Crit: OFF</button></div>
     <div class="debug-row" style="flex-wrap:wrap"><div><div style="font-size:12px;color:#e0c060">✦ Retas table (v1695)</div><div style="font-size:10px;color:#a08040">Event leaderboard: when ON, a Retas score screen shows after the Divinity Tree at the end of every run. Stored per browser; Wipe All Data keeps the table unless you pick the full wipe.</div></div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button id="dbg-retas-btn" class="btn btn-debug" onclick="retasToggle()">Retas mode: OFF</button><button class="btn btn-debug" onclick="retasClear(true)">Clear today</button><button class="btn btn-debug" onclick="retasClear(false)">Clear all</button><button class="btn btn-debug" onclick="retasExport()">Copy table</button></div></div>
     <div class="debug-row" style="flex-wrap:wrap"><div><div style="font-size:12px;color:#a888e0">✦ Boss Hints (v1409)</div><div style="font-size:10px;color:#a070c0">Auto-lose ends any B5/B8 boss fight on start. Jump, lose twice, see the hint.</div><div id="dbg-bosshint-state" style="font-size:10px;color:#c0a0e0;margin-top:2px">Streak: none · auto-lose OFF</div></div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button id="dbg-autolose-btn" class="btn btn-debug" onclick="dbgToggleAutoLoseBoss()" style="font-size:11px;padding:4px 9px">Auto-lose: OFF</button><select id="dbg-bosshint-layer" title="Layer" style="font-size:11px;padding:3px 6px;background:#1a0a2a;border:0.5px solid #4a2a6a;color:#c0a0e0;border-radius:6px"><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option><option value="4">L4</option><option value="5">L5</option><option value="6">L6</option><option value="7">L7</option><option value="8">L8</option><option value="9">L9</option></select><button class="btn btn-debug" onclick="dbgBossHintJump(5)" style="font-size:11px;padding:4px 9px">Jump B5</button><button class="btn btn-debug" onclick="dbgBossHintJump(8)" style="font-size:11px;padding:4px 9px">Jump B8</button><button class="btn btn-debug" onclick="dbgBossHintReset()" style="font-size:11px;padding:4px 9px">Reset streak</button><select id="dbg-bosshint-key" title="Hint to preview" style="font-size:11px;padding:3px 6px;background:#1a0a2a;border:0.5px solid #4a2a6a;color:#c0a0e0;border-radius:6px"><option value="L1-B5">L1-B5</option><option value="L1-B8">L1-B8</option><option value="L2-B5">L2-B5</option><option value="L2-B8">L2-B8</option><option value="L3-B5">L3-B5</option><option value="L3-B8">L3-B8</option><option value="L4-B5">L4-B5</option><option value="L4-B8">L4-B8</option><option value="L5-B5">L5-B5</option><option value="L5-B8-malinalxochitl">L5-B8-malinalxochitl</option><option value="L5-B8-xiuhtecuhtli">L5-B8-xiuhtecuhtli</option><option value="L6-B5">L6-B5</option><option value="L6-B8">L6-B8</option><option value="L7-B5">L7-B5</option><option value="L7-B8">L7-B8</option><option value="L8-B5">L8-B5</option><option value="L8-B8">L8-B8</option><option value="L9-B5">L9-B5</option><option value="L9-B8">L9-B8</option></select><button class="btn btn-debug" onclick="dbgBossHintPreview()" style="font-size:11px;padding:4px 9px">Preview</button></div></div>
@@ -3397,6 +3411,7 @@ function kaPlay(){
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kaPlay);else setTimeout(kaPlay,0);} /* v1308: was window load + 60ms */
 function i18nApplyDom(){
   try{keyArtSync();}catch(e){}
+  try{if(typeof syncFsUi==='function')syncFsUi();}catch(e){} /* v1860: fullscreen labels follow language */
   try{
     const els=document.querySelectorAll('[data-i18n]');
     for(let i=0;i<els.length;i++){
@@ -4076,6 +4091,11 @@ Object.assign(T_EN,{
   'ui.opt.fxMinSub':'Minimal — reduced motion, smoother on older tablets',
   'ui.opt.fxToMin':'Switch to Minimal','ui.opt.fxToFull':'Switch to Full',
   'ui.opt.fxModeFull':'Full','ui.opt.fxModeMin':'Minimal',
+  'ui.opt.music':'Music','ui.opt.musicSub':'Soundtrack volume',
+  'ui.opt.sfx':'Sound effects','ui.opt.sfxSub':'Effects volume',
+  'ui.opt.sound':'Sound','ui.opt.soundOnSub':'Sound is on','ui.opt.soundOffSub':'Everything is muted',
+  'ui.opt.mute':'Mute','ui.opt.unmute':'Unmute',
+  'ui.opt.fullscreen':'Fullscreen','ui.opt.fullscreenSub':'Play without the browser bars (Esc to leave)','ui.opt.fsExit':'Exit fullscreen','ui.opt.fsEnterBtn':'Go fullscreen','ui.opt.fsExitBtn':'Exit',
   'ui.opt.langSub':'English','ui.opt.langBtn':'Español',
   'ui.opt.contact':'Contact','ui.opt.contactSub':'Report a bug or send feedback',
   'ui.contact.title':'Contact',
@@ -4273,7 +4293,7 @@ Object.assign(T_EN,{
   'ui.godJoins.body':'{icon} {name} joins your party!',
   'ui.godJoins.btn':'⚔ Welcome',
   'ui.spareUnlock.title':'Sparing Unlocked',
-  'ui.spareUnlock.body':'<strong style="color:#90d070">Godly Compassion</strong> is now active.<br><br>At the Sacrifice Altar you can now <strong>Spare</strong> a captured unit instead of sacrificing it.<br><br>{fl} <strong>Sacrifice</strong> — grants {fl} Flowers for recruiting gods and Chimalli<br>🕊 <strong>Spare</strong> — releases the unit for a small reward in {bl} Blood or {ca} Cacao<br><br><span style="color:#a0a0a0;font-size:11px">Note: Hired mercenaries cannot be spared.</span>',
+  'ui.spareUnlock.body':'You can now <strong>Spare</strong> a unit at the Sacrifice Altar instead of sacrificing it, for a small amount of {bl} Blood or {ca} Cacao.', /* v1852 [Genaro]: one paragraph -- the popup ran past the screen and hid its button */
   'ui.loadSave.title':'Load This Save?',
   'ui.loadSave.body':'This will <strong style="color:#e07070">replace your current progress</strong>.',
   'ui.loadSave.dt':'Divinity Tree',
@@ -5276,6 +5296,11 @@ Object.assign(T_ES,{
   'ui.opt.fxMinSub':'Mínimos — menos movimiento, más fluido en tabletas antiguas',
   'ui.opt.fxToMin':'Cambiar a Mínimos','ui.opt.fxToFull':'Cambiar a Completos',
   'ui.opt.fxModeFull':'Completos','ui.opt.fxModeMin':'Mínimos',
+  'ui.opt.music':'Música','ui.opt.musicSub':'Volumen de la banda sonora',
+  'ui.opt.sfx':'Efectos de sonido','ui.opt.sfxSub':'Volumen de los efectos',
+  'ui.opt.sound':'Sonido','ui.opt.soundOnSub':'El sonido está activado','ui.opt.soundOffSub':'Todo está silenciado',
+  'ui.opt.mute':'Silenciar','ui.opt.unmute':'Activar sonido',
+  'ui.opt.fullscreen':'Pantalla completa','ui.opt.fullscreenSub':'Juega sin las barras del navegador (Esc para salir)','ui.opt.fsExit':'Salir de pantalla completa','ui.opt.fsEnterBtn':'Activar','ui.opt.fsExitBtn':'Salir',
   'ui.opt.langSub':'Español','ui.opt.langBtn':'English',
   'ui.opt.contact':'Contacto','ui.opt.contactSub':'Reporta un error o envía comentarios',
   'ui.contact.title':'Contacto',
@@ -5473,7 +5498,7 @@ Object.assign(T_ES,{
   'ui.godJoins.body':'¡{icon} {name} se une a tu grupo!',
   'ui.godJoins.btn':'⚔ Bienvenido',
   'ui.spareUnlock.title':'Perdón desbloqueado',
-  'ui.spareUnlock.body':'<strong style="color:#90d070">Compasión Divina</strong> ya está activa.<br><br>En el Altar de Sacrificio ahora puedes <strong>Perdonar</strong> a una unidad capturada en vez de sacrificarla.<br><br>{fl} <strong>Sacrificar</strong> — otorga {fl} Flores para reclutar dioses y comprar Chimalli<br>🕊 <strong>Perdonar</strong> — libera a la unidad por una pequeña recompensa de {bl} Sangre o {ca} Cacao<br><br><span style="color:#a0a0a0;font-size:11px">Nota: los mercenarios contratados no se pueden perdonar.</span>',
+  'ui.spareUnlock.body':'Ahora puedes <strong>Perdonar</strong> a una unidad en el Altar de Sacrificio en vez de sacrificarla, a cambio de un poco de {bl} Sangre o {ca} Cacao.', /* v1852 */
   'ui.loadSave.title':'¿Cargar esta partida?',
   'ui.loadSave.body':'Esto <strong style="color:#e07070">reemplazará tu progreso actual</strong>.',
   'ui.loadSave.dt':'Árbol de Divinidad',
@@ -5983,7 +6008,7 @@ const OFFERINGS={
   // -- Layer 6 (Pass 2a): crit batch + element/water flat-stat batch --
   rusty_atlatl:{name:'Rusty Atlatl',nameEs:'Atlatl Oxidado',tier:'common',icon:'🪃',price:100,priceType:'cacao',desc:'Party +5% CRIT',descEs:'Grupo +5% CRIT',flavor:"A throwing-stick worn smooth by a hundred hunts; even rusted, it lends a mortal's arm a god's reach.",flavorEs:'Un lanzadardos pulido por cien cacerías; aun oxidado, le presta a un brazo mortal el alcance de un dios.',eff:{critBonusParty:0.05}},
   minacachalli:{name:'Minacachalli',tier:'common',icon:'🔱',price:100,priceType:'cacao',desc:'WATER & HUMANITY units +5% CRIT',descEs:'Unidades de AGUA y HUMANIDAD +5% CRIT',flavor:"Opochtli's three-pronged spear, each tine barbed with cactus-spine; it finds the seam in any scale or hide.",flavorEs:'La lanza de tres puntas de Opochtli, cada diente con púas de espina de nopal; encuentra la juntura en cualquier escama o piel.',eff:{critBonusByElement:{water:0.05,humanity:0.05}}},
-  obsidian_quiver:{name:'Obsidian-Tipped Quiver',nameEs:'Carcaj con Puntas de Obsidiana',tier:'rare',icon:'🏹',price:600,priceType:'cacao',flowerPrice:20,desc:'Crits deal ×3 (party), −15% DEF/RES',descEs:'Los críticos hacen ×3 (grupo), −15% DEF/RES',flavor:"A quiver of glass-edged arrows; they cut twice as deep — and leave the archer twice as exposed.",flavorEs:'Un carcaj de flechas con filo de vidrio; cortan el doble de hondo — y dejan al arquero el doble de expuesto.',eff:{critMultBonus:1.0,defMult:0.85,resMult:0.85}},
+  obsidian_quiver:{name:'Obsidian-Tipped Quiver',nameEs:'Carcaj con Puntas de Obsidiana',tier:'rare',icon:'🏹',price:600,priceType:'cacao',flowerPrice:20,desc:'Party +20% CRIT, crits deal ×2.5 — after an ally crits, the party gets WOUND ×1',descEs:'Grupo +20% CRIT, los críticos hacen ×2.5 — tras un crítico aliado, el grupo recibe HERIDA ×1',flavor:"A quiver of glass-edged arrows; they cut twice as deep — and leave the archer twice as exposed.",flavorEs:'Un carcaj de flechas con filo de vidrio; cortan el doble de hondo — y dejan al arquero el doble de expuesto.',eff:{critBonusParty:0.20,critMultBonus:0.5,critWoundParty:1}}, /* v1858 [Genaro]: was crits x3 + party -15% DEF/RES */
   popocatepetl_ashes:{name:'Popocat\u00e9petl Ashes',nameEs:'Cenizas del Popocatépetl',tier:'uncommon',icon:'\u{1F30B}',price:250,priceType:'cacao',desc:'Specials that inflict Lethargy deal +15% damage',descEs:'Los especiales que infligen Letargo hacen +15% de daño',flavor:'The smoking mountain keeps watch over the sleeping woman, and lets the ash fall where it will.',flavorEs:'La montaña humeante vela por la mujer dormida, y deja caer la ceniza donde quiera.',eff:{lethargySpecDmg:0.15}},
   cipactli_tooth:{name:'Cipactli Tooth',nameEs:'Diente de Cipactli',tier:'rare',icon:'\u{1F9B7}',price:600,priceType:'cacao',flowerPrice:20,desc:'The first enemy to act each round becomes Slowed',descEs:'El primer enemigo en actuar cada ronda recibe Lentitud',flavor:'A tooth of the earth-beast, pulled before the world was cut from her. Whatever moves first, she bites first.',flavorEs:'Un diente de la bestia de la tierra, arrancado antes de que el mundo fuera cortado de ella. Lo que se mueve primero, ella lo muerde primero.',eff:{slowFirstActor:true}},
   rabbit_octli:{name:'Rabbit Octli',nameEs:'Octli de Conejo',tier:'uncommon',icon:'\u{1F430}',price:250,priceType:'cacao',desc:"NATURE units' strikes inflict Drunk",descEs:'Los golpes de las unidades de NATURALEZA infligen Ebriedad',flavor:'Pulque from the four hundred rabbits. Every cup is a different rabbit, and none of them walk straight.',flavorEs:'Pulque de los cuatrocientos conejos. Cada copa es un conejo distinto, y ninguno camina derecho.',eff:{strikeDrunkNature:true}},
@@ -6313,6 +6338,7 @@ function getOfferingEffects(){
     if(f.critBonusParty)e.critBonusParty+=f.critBonusParty;
     if(f.critBonusByElement)Object.keys(f.critBonusByElement).forEach(el=>e.critBonusByElement[el]=(e.critBonusByElement[el]||0)+f.critBonusByElement[el]);
     if(f.critMultBonus)e.critMultBonus+=f.critMultBonus;
+    if(f.critWoundParty)e.critWoundParty=(e.critWoundParty||0)+f.critWoundParty; /* v1859: Obsidian-Tipped Quiver */
     if(f.tpMaxPctByElement)Object.keys(f.tpMaxPctByElement).forEach(el=>{e.tpMaxPctByElement[el]=(e.tpMaxPctByElement[el]||1)+f.tpMaxPctByElement[el]-1; /* v1785: was a raw sum of multipliers */}); /* v1009 */
     if(f.atkMagPctByElement)Object.keys(f.atkMagPctByElement).forEach(el=>{e.atkMagPctByElement[el]=(e.atkMagPctByElement[el]||1)+f.atkMagPctByElement[el]-1; /* v1782: was a raw sum of multipliers (two would read x2.2) */});
     if(f.defResPctByElement)Object.keys(f.defResPctByElement).forEach(el=>{e.defResPctByElement[el]=(e.defResPctByElement[el]||1)+f.defResPctByElement[el]-1;}); /* v1782: additive */
@@ -6806,6 +6832,7 @@ function offeringStatLayer(base,element,isGod,type,turquoise,isTlaloqueU,isPatro
     if(f.tpCostMultByElementRounds&&(f.tpCostMultByElementRounds.elements||{})[element]&&(!G.roundNum||G.roundNum<=relicWindow(f.tpCostMultByElementRounds.rounds||0)))hit=true; /* v894 */
     if(_B(f.flatResByElement))hit=true;
     if(f.critBonusParty)hit=true;
+    if(f.critWoundParty)hit=true; /* v1859 */
     if(_B(f.critBonusByElement))hit=true;
     if(f.physAtkMult&&f.physAtkMult!==1&&usesAtk)hit=true;
     if(f.magSpecMult&&f.magSpecMult!==1&&usesMag)hit=true; /* v1010 */
@@ -7184,11 +7211,19 @@ function dbgPerfHud(){
   h.style.cssText='position:fixed;left:6px;top:6px;z-index:99999;background:rgba(0,0,0,.78);color:#9f9;font:12px/1.35 monospace;padding:5px 8px;border:1px solid #3a6;border-radius:6px;pointer-events:auto;white-space:pre';
   document.body.appendChild(h);
   let last=0,win=[],n33=0,n50=0,worst=0,shown=0;
-  h.onclick=function(){n33=0;n50=0;worst=0;};
+  /* v1863 [Genaro: choppy only in fullscreen on Safari]: layer switches to find which full-screen layer costs the frames.
+     Each one only hides that layer (body class pf-*); they reset on reload. The size line shows viewport x pixel ratio. */
+  const tx=document.createElement('div');h.appendChild(tx);
+  const bx=document.createElement('div');bx.style.cssText='margin-top:4px;display:flex;flex-wrap:wrap;gap:3px;max-width:210px';h.appendChild(bx);
+  [['pf-novid','scene video'],['pf-nobg','whole scene'],['pf-nomfx','particles'],['pf-nocmb','combo frames'],['pf-notxs','text glows']].forEach(([c,l])=>{
+    const b=document.createElement('button');const sync=()=>{const off=document.body.classList.contains(c);b.textContent=(off?'OFF ':'ON ')+l;b.style.color=off?'#f88':'#9f9';};
+    b.style.cssText='font:11px monospace;background:#111;border:1px solid #3a6;border-radius:4px;padding:1px 5px;cursor:pointer';
+    b.onclick=e=>{e.stopPropagation();document.body.classList.toggle(c);sync();n33=0;n50=0;worst=0;};sync();bx.appendChild(b);});
+  tx.onclick=function(){n33=0;n50=0;worst=0;};
   const loop=function(t){if(!h._on)return;
     if(last){const d=t-last;win.push(t);if(d>33.4)n33++;if(d>50)n50++;if(d>worst)worst=d;}
     last=t;while(win.length&&t-win[0]>1000)win.shift();
-    if(t-shown>250){shown=t;h.textContent='FPS '+win.length+'\n>33ms '+n33+'  >50ms '+n50+'\nworst '+Math.round(worst)+'ms  (tap=reset)';}
+    if(t-shown>250){shown=t;tx.textContent='FPS '+win.length+'\n>33ms '+n33+'  >50ms '+n50+'\nworst '+Math.round(worst)+'ms  (tap=reset)\n'+innerWidth+'x'+innerHeight+' @'+(window.devicePixelRatio||1)+'x'+(fsActive()?' FULLSCREEN':'');}
     requestAnimationFrame(loop);};
   requestAnimationFrame(loop);
 }
@@ -7680,7 +7715,7 @@ const SPEC_FMT_U={
   dv4:{ty:'MAG',pow:'0.9\u00d7',tg:5,upTo:1,fx:'Every target gets {st:wound} \u00d71.',fxEs:'Cada objetivo recibe {st:wound} \u00d71.'},
   dv5:{ty:'MAG',pow:'0.9\u00d7',tg:5,upTo:1,fx:'Every target gets {st:poison} \u00d71.',fxEs:'Cada objetivo recibe {st:poison} \u00d71.'},
   mictlampehecatl:{ty:'MAG',pow:'1.1\u00d7',tg:5,upTo:1,fx:'Every target hit gets {st:burn} \u00d72.',fxEs:'Cada objetivo alcanzado recibe {st:burn} \u00d72.'},
-  tlacateocotl:{ty:'MAG',pow:'1.4\u00d7',tg:3,upTo:1,fx:'Strips every target\u2019s Chimalli first. Every target gets {st:burn} \u00d71 and {st:wound} \u00d71.',fxEs:'Primero destruye el Chimalli de cada objetivo. Cada objetivo recibe {st:burn} \u00d71 y {st:wound} \u00d71.'},
+  tlacateocotl:{ty:'MAG',pow:'1.4\u00d7',tg:3,upTo:1,fx:'Deals 2\u00d7 damage to Chimalli. Every target gets {st:burn} \u00d71 and {st:wound} \u00d71.',fxEs:'Hace el doble de da\u00f1o al Chimalli. Cada objetivo recibe {st:burn} \u00d71 y {st:wound} \u00d71.'},
   /* v1351: batch 5 = L6 (TEMIMINA water/human) + L7 (TEYOLLO nature/day) + minibosses Amimitl, Atlaua,
      Acuecueyotl, Ometochtli. Ruling (v1352): Atlatl Throw has no other effect, so it
      gained a real +20% crit on both sides; Atlatl Rush applies Wound, so it stays without one. */
@@ -7704,7 +7739,7 @@ const SPEC_FMT_U={
   yd3:{ty:'SUP',heal:'30%',fx:'Every unit on both sides gets {st:drunk} \u00d71.',fxEs:'Todas las unidades de ambos bandos reciben {st:drunk} \u00d71.'},
   yd4:{ty:'ATK',pow:'0.7\u00d7',perHit:1,hits:4,random:1},
   yd5:{ty:'SUP',fx:'All allies gain {st:atkup} \u00d71. Every unit on both sides gets {st:drunk} \u00d71.',fxEs:'Todos los aliados ganan {st:atkup} \u00d71. Todas las unidades de ambos bandos reciben {st:drunk} \u00d71.'},
-  amimitl:{ty:'MAG',pow:'1.2\u00d7',tg:4,upTo:1,fx:'Strips every target\u2019s Chimalli first. Every target hit gets {st:paralyze} \u00d71.',fxEs:'Primero destruye el Chimalli de cada objetivo. Cada objetivo alcanzado recibe {st:paralyze} \u00d71.'},
+  amimitl:{ty:'MAG',pow:'1.2\u00d7',tg:4,upTo:1,fx:'Deals 2\u00d7 damage to Chimalli. Every target hit gets {st:paralyze} \u00d71.',fxEs:'Hace el doble de da\u00f1o al Chimalli. Cada objetivo alcanzado recibe {st:paralyze} \u00d71.'},
   atlaua:{ty:'ATK',pow:'1.4\u00d7',tg:2,upTo:1,fx:'Every target gets {st:wound} \u00d71.',fxEs:'Cada objetivo recibe {st:wound} \u00d71.'},
   acuecueyotl:{ty:'SUP',heal:'23%',fx:'Up to 4 random foes get {st:slow}.',fxEs:'Hasta 4 enemigos al azar reciben {st:slow}.'},
   ometochtli:{ty:'MAG',pow:'0.3\u00d7',tg:6,upTo:1,fx:'Every target gets {st:drunk} \u00d71. Summons one of the Centzon Totochtin if the party has room.',fxEs:'Cada objetivo recibe {st:drunk} \u00d71. Invoca a uno de los Centzon Totochtin si hay espacio en el grupo.'},
@@ -8732,7 +8767,145 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1844'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1864'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+
+/* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
+   One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
+   Every sound has an ID from the Sound & Music asset list (the Sheet shared with Eduardo).
+   - AUDIO_CATALOG: every known ID -> [bus, variations planned, priority]. Drives the debug tester.
+   - AUDIO_READY: the IDs that actually have files. EMPTY until Eduardo delivers. Add one line per
+     delivered sound: hit_basic:4 means audio/hit_basic_01.mp3 … audio/hit_basic_04.mp3.
+     Use {n:1,ext:'ogg'} to override the extension for one entry.
+   - An ID with no files is a silent no-op, so hooks can be wired before the files exist.
+   - Browsers block sound until the first click/tap/key: the context is created and resumed then.
+   - Settings live in their own localStorage key ('teotlan_audio'), NOT in DT -- loadDT rebuilds DT
+     from a whitelist and silently drops anything it does not list (v937 note).
+   Files are NOT embedded in the HTML: they load from AUDIO_BASE next to the page on GitHub Pages. */
+const AUDIO_BASE='audio/',AUDIO_EXT='mp3';
+const AUDIO_READY={
+  /* e.g. ui_click:3, hit_basic:4, mus_main:1 */
+};
+const AUDIO_CATALOG={"ui_click":["sfx",3,"P1"],"ui_confirm":["sfx",1,"P1"],"ui_error":["sfx",1,"P1"],"ui_back":["sfx",1,"P2"],"ui_tab":["sfx",1,"P2"],"ui_popup":["sfx",1,"P2"],"ui_notify":["sfx",1,"P2"],"ui_page":["sfx",2,"P2"],"ui_hover":["sfx",2,"P3"],"god_select":["sfx",1,"P1"],"god_confirm":["sfx",1,"P1"],"god_locked":["sfx",1,"P3"],"god_unlock":["sfx",1,"P1"],"mist_intro":["sfx",1,"P3"],"map_step":["sfx",2,"P2"],"layer_enter":["sfx",1,"P1"],"event_open":["sfx",1,"P2"],"boss_hint":["sfx",1,"P3"],"spoils_pick":["sfx",1,"P2"],"teotl_tally":["sfx",2,"P2"],"divtree_buy":["sfx",1,"P1"],"level_up":["sfx",1,"P1"],"battle_start":["sfx",2,"P1"],"turn_ally":["sfx",1,"P2"],"hit_basic":["sfx",4,"P1"],"hit_crit":["sfx",2,"P1"],"hit_magic":["sfx",3,"P2"],"special_cast":["sfx",2,"P1"],"aoe_cast":["sfx",1,"P2"],"heal":["sfx",2,"P1"],"buff":["sfx",1,"P2"],"tp_gain":["sfx",1,"P3"],"chimalli_gain":["sfx",1,"P1"],"chimalli_hit":["sfx",2,"P1"],"chimalli_break":["sfx",1,"P1"],"death_enemy":["sfx",2,"P1"],"death_ally":["sfx",1,"P1"],"revive":["sfx",1,"P2"],"summon":["sfx",1,"P2"],"capture_bind":["sfx",1,"P1"],"capture_success":["sfx",1,"P1"],"soul_surge":["sfx",1,"P1"],"combo_step":["sfx",3,"P2"],"combo_break":["sfx",1,"P2"],"boss_phase":["sfx",1,"P2"],"quake":["sfx",2,"P3"],"hit_wind":["sfx",2,"P2"],"hit_water":["sfx",2,"P2"],"hit_earth":["sfx",2,"P2"],"hit_fire":["sfx",2,"P2"],"hit_thunder":["sfx",2,"P2"],"hit_night":["sfx",2,"P2"],"hit_nature":["sfx",2,"P2"],"hit_humanity":["sfx",2,"P2"],"hit_day":["sfx",2,"P2"],"status_burn":["sfx",1,"P2"],"status_poison":["sfx",1,"P2"],"status_paralyze":["sfx",1,"P2"],"status_drunk":["sfx",1,"P2"],"status_wound":["sfx",1,"P2"],"status_lethargy":["sfx",1,"P2"],"status_slow":["sfx",1,"P2"],"tick_burn":["sfx",2,"P3"],"tick_poison":["sfx",2,"P3"],"cleanse":["sfx",1,"P2"],"shop_buy":["sfx",2,"P1"],"temazcal":["sfx",1,"P2"],"merc_hire":["sfx",1,"P2"],"sacrifice":["sfx",1,"P2"],"spare":["sfx",1,"P3"],"oblation":["sfx",1,"P2"],"offering_equip":["sfx",1,"P3"],"tlacuilo":["sfx",1,"P3"],"pochteca":["sfx",1,"P3"],"mus_main":["music",1,"P1"],"mus_battle":["music",1,"Futuro"],"mus_boss":["music",1,"Futuro"],"mus_tianguis":["music",1,"Futuro"],"mus_guardian":["music",1,"Futuro"],"mus_map":["music",1,"Futuro"],"mus_godselect":["music",1,"Futuro"],"mus_final":["music",1,"Futuro"],"mus_divtree":["music",1,"Futuro"],"mus_ending":["music",1,"Futuro"],"stg_victory":["sfx",1,"Futuro"],"stg_defeat":["sfx",1,"Futuro"],"stg_layer_clear":["sfx",1,"Futuro"],"stg_god_unlock":["sfx",1,"Futuro"],"amb_l1":["amb",1,"P3"],"amb_l2":["amb",1,"P3"],"amb_l3":["amb",1,"P3"],"amb_l4":["amb",1,"P3"],"amb_l5":["amb",1,"P3"],"amb_l6":["amb",1,"P3"],"amb_l7":["amb",1,"P3"],"amb_l8":["amb",1,"P3"],"amb_l9":["amb",1,"P3"],"sp_quetzalcoatl":["sfx",1,"P3"],"sp_tlaloc":["sfx",1,"P3"],"sp_coatlicue":["sfx",1,"P3"],"sp_huehueteotl":["sfx",1,"P3"],"sp_xolotl":["sfx",1,"P3"],"sp_tepeyollotl":["sfx",1,"P3"],"sp_itzpapalotl":["sfx",1,"P3"],"sp_chicomecoatl":["sfx",1,"P3"],"sp_mixcoatl":["sfx",1,"P3"],"sp_xochipilli":["sfx",1,"P3"],"sp_ixquimilli":["sfx",1,"P3"],"sp_tonatiuh":["sfx",1,"P3"],"sp_malinalxochitl":["sfx",1,"P3"],"sp_xiuhtecuhtli":["sfx",1,"P3"],"sp_opochtli":["sfx",1,"P3"],"sp_mayahuel":["sfx",1,"P3"],"sp_tlazolteotl":["sfx",1,"P3"],"sp_xochiquetzal":["sfx",1,"P3"],"sp_huitzilopochtli":["sfx",1,"P3"],"sp_toci":["sfx",1,"P3"],"sp_patecatl":["sfx",1,"P3"],"sp_cihuacoatl":["sfx",1,"P3"],"sp_xbalanque":["sfx",1,"P3"],"sp_mictlantecuhtli":["sfx",1,"P3"],"sp_cocijo":["sfx",1,"P3"],"sp_camazotz":["sfx",1,"P3"],"sp_tlaltecuhtli":["sfx",1,"P3"]};
+window.AUD=(function(){
+  const S={music:.6,sfx:.8,muted:false};
+  try{const p=JSON.parse(localStorage.getItem('teotlan_audio')||'{}');
+    if(typeof p.music==='number')S.music=Math.max(0,Math.min(1,p.music));
+    if(typeof p.sfx==='number')S.sfx=Math.max(0,Math.min(1,p.sfx));
+    S.muted=!!p.muted;}catch(e){}
+  let ctx=null,master=null,bus={},unlocked=false,wantMusic=null,curId=null,cur=null;
+  const buf={},loading={},lastVar={},recent={},warned={};
+  function save(){try{localStorage.setItem('teotlan_audio',JSON.stringify(S));}catch(e){}}
+  function init(){
+    if(ctx)return true;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC();}catch(e){ctx=null;return false;}
+    master=ctx.createGain();master.connect(ctx.destination);
+    ['music','sfx','amb'].forEach(k=>{bus[k]=ctx.createGain();bus[k].connect(master);});
+    apply();return true;
+  }
+  function apply(){
+    if(!ctx)return;
+    try{master.gain.value=S.muted?0:1;bus.music.gain.value=S.music;bus.amb.gain.value=S.music;bus.sfx.gain.value=S.sfx;}catch(e){}
+  }
+  function count(id){const r=AUDIO_READY[id];return typeof r==='number'?r:(r&&r.n)||0;}
+  function url(id,i){const r=AUDIO_READY[id];const ext=(r&&typeof r==='object'&&r.ext)||AUDIO_EXT;return AUDIO_BASE+id+'_'+String(i).padStart(2,'0')+'.'+ext;}
+  function load(id,i){
+    const k=id+'#'+i;
+    if(k in buf)return Promise.resolve(buf[k]);
+    if(loading[k])return loading[k];
+    loading[k]=fetch(url(id,i)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();})
+      .then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej)))
+      .then(b=>{buf[k]=b;return b;})
+      .catch(e=>{buf[k]=null;console.warn('[audio] could not load',url(id,i),e&&e.message);return null;});
+    return loading[k];
+  }
+  function preload(){Object.keys(AUDIO_READY).forEach(id=>{const c=AUDIO_CATALOG[id];if(c&&c[0]!=='sfx')return;for(let i=1;i<=count(id);i++)load(id,i);});}
+  function unlock(){
+    if(!init())return;
+    if(ctx.state!=='running'){try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+    if(!unlocked){unlocked=true;preload();if(wantMusic){const w=wantMusic;curId=null;music(w);}}
+  }
+  ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+  document.addEventListener('visibilitychange',()=>{if(!ctx||!unlocked)return;try{document.hidden?ctx.suspend():ctx.resume();}catch(e){}});
+  /* play(id,{vol,rate}) -- one-shot. A random variation, never the same one twice in a row.
+     The same ID is capped at 3 starts per 80 ms, so a 6-target AoE does not stack into a wall of noise.
+     A file still loading only plays if it arrives within 250 ms -- a late sound is worse than none. */
+  function play(id,o){
+    o=o||{};
+    if(!ctx||!unlocked||S.muted)return false;
+    const n=count(id);
+    if(!n){if(!warned[id]&&!AUDIO_CATALOG[id]){warned[id]=1;console.warn('[audio] unknown id',id);}return false;}
+    const now=performance.now();
+    recent[id]=(recent[id]||[]).filter(x=>now-x<80);
+    if(recent[id].length>=3)return false;
+    recent[id].push(now);
+    let v=1+Math.floor(Math.random()*n);
+    if(n>1&&v===lastVar[id])v=v%n+1;
+    lastVar[id]=v;
+    const c=AUDIO_CATALOG[id],b=bus[(c&&c[0])||'sfx']||bus.sfx;
+    const go=bf=>{if(!bf)return;try{const s=ctx.createBufferSource();s.buffer=bf;if(o.rate)s.playbackRate.value=o.rate;
+      const g=ctx.createGain();g.gain.value=(o.vol==null?1:o.vol);s.connect(g);g.connect(b);s.start();}catch(e){}};
+    const k=id+'#'+v;
+    if(buf[k]!==undefined){go(buf[k]);return true;}
+    load(id,v).then(bf=>{if(performance.now()-now<250)go(bf);});
+    return true;
+  }
+  /* music(id) -- looping track with a 1 s crossfade. Remembered before the first gesture and
+     started on unlock. A missing file is silent but still counts as the current track. */
+  function music(id){
+    wantMusic=id;
+    if(!ctx||!unlocked)return;
+    if(curId===id)return;
+    curId=id;
+    fadeOut();
+    if(!id||!count(id))return;
+    load(id,1).then(bf=>{
+      if(!bf||curId!==id)return;
+      try{const s=ctx.createBufferSource();s.buffer=bf;s.loop=true;
+        const g=ctx.createGain();g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(1,ctx.currentTime+1);
+        const c=AUDIO_CATALOG[id];s.connect(g);g.connect(bus[(c&&c[0])==='amb'?'amb':'music']);s.start();cur={s,g};}catch(e){}
+    });
+  }
+  function fadeOut(){
+    if(!cur)return;const o=cur;cur=null;
+    try{const tt=ctx.currentTime;o.g.gain.cancelScheduledValues(tt);o.g.gain.setValueAtTime(o.g.gain.value,tt);o.g.gain.linearRampToValueAtTime(0,tt+1);o.s.stop(tt+1.05);}catch(e){}
+  }
+  function stopMusic(){wantMusic=null;curId=null;if(ctx)fadeOut();}
+  function syncMuteUi(){document.querySelectorAll('.aud-mute').forEach(b=>{b.textContent=S.muted?'🔇':'🔊';b.title=t(S.muted?'ui.opt.unmute':'ui.opt.mute');});}
+  function setVol(k,v){if(k!=='music'&&k!=='sfx')return;S[k]=Math.max(0,Math.min(1,+v||0));apply();save();}
+  function toggleMute(){S.muted=!S.muted;apply();save();syncMuteUi();if(!S.muted)unlock();}
+  return {play,music,stopMusic,setVol,toggleMute,syncMuteUi,
+    vol:k=>S[k],isMuted:()=>S.muted,ready:id=>count(id),state:()=>ctx?ctx.state:'none',unlocked:()=>unlocked};
+})();
+/* For now one track (mus_main) covers the whole game and the trailer, so it is requested at boot and
+   starts on the first click. When per-screen tracks arrive, call AUD.music(id) from showScr. */
+AUD.music('mus_main');
+/* v1860 [Genaro]: audio is not implemented yet (waiting on Eduardo's files), so every player-facing
+   audio control is hidden -- the mute icon in the run header and the Music / SFX / Sound rows in
+   Options. The engine and the debug Audio Test still run. Flip to true to bring the controls back. */
+const AUDIO_UI_ON=false;
+/* v1860 [Genaro]: Fullscreen toggle (like Cell to Singularity's web build) -- hides the browser UI.
+   Uses the standard API with the webkit fallback for Safari. Where the browser can't do it
+   (iPhone Safari), every fullscreen button hides itself. Esc / the browser's own exit also works;
+   fullscreenchange keeps the buttons in sync either way. */
+const FS_SVG='<svg class="fs-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h4v1h-4zM12 0h4v1h-4zM0 1h2v1h-2zM14 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM0 14h2v1h-2zM14 14h2v1h-2zM0 15h4v1h-4zM12 15h4v1h-4z"/></svg>'; /* v1861 [Genaro]: 16x16 pixel icon from his Fullscreen.png */
+function fsSupported(){const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
+function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function toggleFullscreen(){
+  const d=document,e=d.documentElement;
+  try{
+    if(fsActive()){const x=d.exitFullscreen||d.webkitExitFullscreen;if(x){const p=x.call(d);if(p&&p.catch)p.catch(()=>{});}}
+    else{const r=e.requestFullscreen||e.webkitRequestFullscreen;if(r){const p=r.call(e);if(p&&p.catch)p.catch(()=>{});}}
+  }catch(err){console.warn('[fullscreen]',err&&err.message);}
+}
+function syncFsUi(){
+  const on=fsActive(),ok=fsSupported(),tip=t(on?'ui.opt.fsExit':'ui.opt.fullscreen');
+  document.querySelectorAll('.fs-btn').forEach(b=>{b.style.display=ok?'':'none';b.title=tip;b.setAttribute('aria-label',tip);b.classList.toggle('fs-on',on);});
+  const ib=document.getElementById('fs-intro-btn');if(ib){ib.style.display=ok?'inline-flex':'none';ib.innerHTML=FS_SVG;ib.title=tip;ib.setAttribute('aria-label',tip);ib.classList.toggle('fs-on',on);} /* v1861: icon only, like Cells */
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,syncFsUi));
+window.toggleFullscreen=toggleFullscreen;window.syncFsUi=syncFsUi;
+
 const L1_TRANSITION_LINES=[
   "The black river parts. You have crossed the first layer.",
   "But the path ahead shudders.",
@@ -10085,14 +10258,14 @@ function ALL_CAPS(){
 const ALL_CAP_DEFS=[...MICTLAN_CAPS,...TEPEME_CAPS,...OBSIDIAN_CAPS,...NATURE_CAPS,...HUMANITY_CAPS,...CEHUYLOAN_WATER_CAPS,...CEHUYLOAN_WIND_CAPS,...TONATIUH_DAY_CAPS,...PANCUET_FIRE_CAPS,...PANCUET_WIND_CAPS,...TEMIMINA_WATER_CAPS,...TEMIMINA_HUMAN_CAPS,...TEYOLLO_NATURE_CAPS,...TEYOLLO_DAY_CAPS,...APANO_NIGHT_CAPS,...APANO_THUNDER_CAPS];
 function unitDefById(id){if(!id)return null;return ALL_CAP_DEFS.find(c=>c.id===id)||null;}
 
-const AMIMITL_TPL={id:'amimitl',name:'Amimitl',flavor:'Demigod of Lakes & Fishermen',flavorEs:'Semidiós de Lagos y Pescadores' /* v1557 */,icon:'🏹',isMiniBoss:true,isBoss:false,isAlly:false,element:'water',type:'MAG',ability:'Mystical Shots',abilityEs:'Disparos Místicos',ad:'1.2×MAG to 4 targets — destroys Chimalli + {{st:paralyze}} ×1',adEs:'1.2×MAG a 4 enemigos — destruye el Chimalli + {{st:paralyze}} ×1',ak:'mysticalShots',hp:520,atk:0,mag:24,def:12,res:13,np:50,npCost:26,fv:0};
+const AMIMITL_TPL={id:'amimitl',name:'Amimitl',flavor:'Demigod of the Hunting Arrow',flavorEs:'Semidiós de la Flecha de Caza' /* v1855 [Genaro]: Water -> Day, hunting theme */,icon:'🏹',isMiniBoss:true,isBoss:false,isAlly:false,element:'day',type:'MAG',ability:'Mystical Shots',abilityEs:'Disparos Místicos',ad:'1.2×MAG to 4 targets — 2× damage to Chimalli + {{st:paralyze}} ×1',adEs:'1.2×MAG a 4 enemigos — doble daño al Chimalli + {{st:paralyze}} ×1',ak:'mysticalShots',hp:520,atk:0,mag:24,def:12,res:13,np:50,npCost:26,fv:0};
 const ATLAUA_TPL={id:'atlaua',name:'Atlaua',flavor:'Lord of the Waters & the Atlatl',flavorEs:'Señor de las Aguas y del Atlatl',icon:'🪶',isMiniBoss:true,isBoss:false,isAlly:false,element:'humanity',type:'PHYS',ability:'Atlatl Rush',abilityEs:'Embestida de Atlatl',ad:'1.4×ATK to 2 targets + {{st:wound}} ×1 (+20% CRIT)',adEs:'1.4×ATQ a 2 enemigos + {{st:wound}} ×1 (+20% CRIT)',ak:'atlatlRush',hp:540,atk:26,mag:0,def:14,res:9,np:50,npCost:26,fv:0,_critInnate:0.20};
 const ACUECUEYOTL_TPL={id:'acuecueyotl',name:'Acuecueyotl',flavor:'Demigoddess of the Running Wave',flavorEs:'Semidiosa de la Ola que Corre',icon:'🌊',isMiniBoss:true,isBoss:false,isAlly:false,element:'water',type:'MAG',ability:'Surging Tide',abilityEs:'Marea Creciente',ad:'Heal 23% all allies + {{st:slow}} ×1 to 4 random foes',adEs:'Cura 23% de PV a todos los aliados + {{st:slow}} ×1 a 4 enemigos al azar',ak:'surgingTide',hp:500,atk:0,mag:18,def:12,res:14,np:50,npCost:26,fv:0};
-MINIBOSS_CAP_STATS['amimitl']={hp:182,atk:0,mag:20,def:11,res:12,np:42,npCost:34,fv:6,ability:'Mystical Shots',ad:'1.2×MAG to 4 targets — destroys Chimalli + {{st:paralyze}} ×1',adEs:'1.2×MAG a 4 enemigos — destruye el Chimalli + {{st:paralyze}} ×1',ak:'mysticalShots'};
+MINIBOSS_CAP_STATS['amimitl']={hp:182,atk:0,mag:20,def:11,res:12,np:42,npCost:34,fv:6,ability:'Mystical Shots',ad:'1.2×MAG to 4 targets — 2× damage to Chimalli + {{st:paralyze}} ×1',adEs:'1.2×MAG a 4 enemigos — doble daño al Chimalli + {{st:paralyze}} ×1',ak:'mysticalShots'};
 MINIBOSS_CAP_STATS['atlaua']={hp:188,atk:22,mag:0,def:13,res:8,np:44,npCost:32,fv:6,ability:'Atlatl Rush',ad:'1.4×ATK to 2 targets + {{st:wound}} ×1 (+20% CRIT)',adEs:'1.4×ATQ a 2 enemigos + {{st:wound}} ×1 (+20% CRIT)',ak:'atlatlRush',_critInnate:0.20};
 MINIBOSS_CAP_STATS['acuecueyotl']={hp:178,atk:0,mag:16,def:11,res:13,np:44,npCost:36,fv:6,ability:'Surging Tide',ad:'Heal all allies 23% + {{st:slow}} ×1 to 4 random foes',adEs:'Cura 23% de PV a todos los aliados + {{st:slow}} ×1 a 4 enemigos al azar',ak:'surgingTide'};
 const TLACATEOCOTL_TPL={id:'tlacateocotl',name:'Tlacateocotl',flavor:'The Owlman Sorcerer',flavorEs:'El Brujo Hombre-Búho',icon:'🦉',isMiniBoss:true,isBoss:false,isAlly:false,element:'fire',type:'MAG',
-  ability:'Death Screech',abilityEs:'Chillido de Muerte',ad:'1.6×MAG AoE — destroys all Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',adEs:'1.6×MAG en área — destruye todo el Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',ak:'deathScreech',
+  ability:'Death Screech',abilityEs:'Chillido de Muerte',ad:'1.6×MAG AoE — 2× damage to Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',adEs:'1.6×MAG en área — doble daño al Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',ak:'deathScreech',
   hp:635,atk:0,mag:24,def:12,res:14,np:55,npCost:34,fv:0};
 /* v704: L8 duo minibosses (B4). Deities, not Gods -- capturable as vassals, never playable gods.
    Not wired into any live battle pool: L8 has no scaffolding, so they are debug-only for now. */
@@ -10104,7 +10277,7 @@ const NEXOXCHO_TPL={id:'nexoxcho',name:'Nexoxcho',flavor:'The Jestress Who Sows 
   hp:360,atk:0,mag:29,def:10,res:15,np:52,npCost:34,fv:0}; // v707: npCost 26→34
 MINIBOSS_CAP_STATS['ixpuxtequi']={hp:195,atk:0,mag:21,def:14,res:11,np:44,npCost:34,fv:8,ability:'Descent from the Trees',ad:'1.5×MAG to 1 target + 10% splash to all others + random status ×2 each',adEs:'1.5×MAG a 1 enemigo + 10% salpicadura al resto + un estado al azar ×2 a cada uno',ak:'descentFromTrees',type:'MAG',element:'night'};
 MINIBOSS_CAP_STATS['nexoxcho']={hp:190,atk:0,mag:22,def:10,res:14,np:44,npCost:33,fv:8,ability:'Jestress Nightmare',ad:'1.1×MAG drain to 5 targets (+50% vs statused) — heals 40% of damage to self + Ixpuxtequi',adEs:'1.1×MAG de drenaje a 5 enemigos (+50% contra unidades con estados) — cura 40% del daño a sí misma y a Ixpuxtequi',ak:'jestressNightmare',type:'MAG',element:'thunder'};
-MINIBOSS_CAP_STATS['tlacateocotl']={hp:175,atk:0,mag:20,def:10,res:12,np:44,npCost:36,fv:7,ability:'Death Screech',ad:'1.4×MAG to 3 targets + destroys Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',adEs:'1.4×MAG a 3 enemigos + destruye el Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',ak:'deathScreech',type:'MAG',element:'fire'}; /* v1104: see Mictlampehecatl above -- template and cap stats move together */
+MINIBOSS_CAP_STATS['tlacateocotl']={hp:175,atk:0,mag:20,def:10,res:12,np:44,npCost:36,fv:7,ability:'Death Screech',ad:'1.4×MAG to 3 targets + 2× damage to Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',adEs:'1.4×MAG a 3 enemigos + doble daño al Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',ak:'deathScreech',type:'MAG',element:'fire'}; /* v1104: see Mictlampehecatl above -- template and cap stats move together */
 MINIBOSS_CAP_STATS['ometochtli']={hp:188,atk:0,mag:19,def:12,res:12,np:44,npCost:34,fv:7,ability:'Drunken Revel',ad:'0.3×MAG to 6 targets + {{st:drunk}} ×1 each + summon 1 Centzon Totochtin',adEs:'0.3×MAG a 6 enemigos + {{st:drunk}} ×1 a cada uno + invoca 1 Centzon Totochtin',ak:'drunkenRevel',type:'MAG',element:'nature'};
 
 /* v1024: this list existed as THREE identical local copies (resolveCap, fireGodSpecial,
@@ -11947,7 +12120,7 @@ const AMOX_LORE={
   "th3":{en:"A fisherman who mastered the net, casting it wide enough to catch a whole shoal in one throw. Among the dead he catches warriors instead, and everything tangled in his net struggles to move.",es:"Un pescador que dominó la red y la lanzaba tan amplia que atrapaba un cardumen entero de un tiro. Entre los muertos atrapa guerreros, y todo lo que queda enredado en su red apenas puede moverse."},
   "th4":{en:"A fisherman armed with the minacachalli, the three-pronged spear of Opochtli. He stabs in quick strikes at whatever moves, and each prong carries a jolt that leaves his targets stunned.",es:"Un pescador armado con el minacachalli, la lanza de tres puntas de Opochtli. Lanza estocadas rápidas contra lo que se mueve, y cada punta lleva una descarga que deja aturdidos a sus objetivos."},
   "th5":{en:"A healer of the atlaca, the people of the water. He performs the old rites of the lakes over the wounded, washing away poison and closing wounds with water drawn from the sacred springs.",es:"Un curandero de los atlaca, la gente del agua. Realiza los antiguos ritos de los lagos sobre los heridos, lavando el veneno y cerrando heridas con agua sacada de los manantiales sagrados."},
-  "amimitl":{en:"Amimitl, the god of the lakes and of the fishermen who work them. His name speaks of the water arrow, and his shots pass through any shield as if it were made of reeds. Those he strikes are left trembling. Fishermen prayed to him before every trip onto the lake.",es:"Amímitl, dios de los lagos y de los pescadores que los trabajan. Su nombre habla de la flecha de agua, y sus disparos atraviesan cualquier escudo como si fuera de juncos. Quienes reciben sus flechas quedan temblando. Los pescadores le rezaban antes de cada salida al lago."},
+  "amimitl":{en:"Amimitl, demigod of the hunting arrow, who loosed the first shot at dawn. His arrows fly with the sun at their back and strike a shield twice as hard as any blade. Those he hits are left trembling. Hunters prayed to him before every hunt.",es:"Amímitl, semidiós de la flecha de caza, que soltó el primer disparo al amanecer. Sus flechas vuelan con el sol a la espalda y golpean un escudo con el doble de fuerza que cualquier filo. Quienes reciben sus flechas quedan temblando. Los cazadores le rezaban antes de cada cacería."}, /* v1855 */
   "atlaua":{en:"Atlaua, the lord of the waters and master of the atlatl, honored by those who hunted and fought from canoes. He throws his darts with a force that cuts through two enemies at once, and his aim almost never fails.",es:"Atlahua, señor de las aguas y maestro del átlatl, honrado por quienes cazaban y peleaban desde canoas. Lanza sus dardos con una fuerza que atraviesa a dos enemigos a la vez, y su puntería casi nunca falla."},
   "acuecueyotl":{en:"Acuecueyotl, the goddess of the running wave, a face of Chalchiuhtlicue, lady of the waters. Her surge washes over her allies and heals them, then rolls back over her enemies and drags at their feet. Those who live near the water know never to turn their backs on her.",es:"Acuecuéyotl, diosa de la ola que corre, un rostro de Chalchiuhtlicue, señora de las aguas. Su oleada pasa sobre sus aliados y los sana, y luego regresa sobre sus enemigos y les arrastra los pies. Quienes viven junto al agua saben que nunca hay que darle la espalda."},
   "yn1":{en:"A wolf whose coat shines like daylight, running with a pack through the place where hearts are devoured. It attacks in a frenzy of bites that falls on whatever is closest. The light it carries comes from the Sun, and so does the price.",es:"Un lobo cuyo pelaje brilla como la luz del día, que corre con su manada por el lugar donde se devoran los corazones. Ataca en un frenesí de mordidas que cae sobre lo que tenga más cerca. La luz que carga viene del Sol, y el precio también."},
@@ -13395,7 +13568,7 @@ function renderRes(id){
   /* v1517 [Genaro]: the deploy screen draws the big battle-node map right below the bar, so the minimap here
      only repeated it. Every other run screen (battle, event, Tianguis) keeps it -- there is always one map. */
   if(id==='rb-deploy'&&document.getElementById('dmap-deploy'))_mm='';
-  const _rbHead=`<div class="rb-head"><i role="img" aria-label="Teotlan"></i><span>${GAME_VERSION}</span></div>`; // v1320 · v1379: one row, Option A (Genaro)
+  const _rbHead=`<div class="rb-head"><i role="img" aria-label="Teotlan"></i><span>${GAME_VERSION}</span>${AUDIO_UI_ON?`<button class="aud-mute" onclick="AUD.toggleMute()" title="${t(AUD.isMuted()?'ui.opt.unmute':'ui.opt.mute')}">${AUD.isMuted()?'🔇':'🔊'}</button>`:''}${fsSupported()?`<button class="fs-btn${fsActive()?' fs-on':''}" onclick="toggleFullscreen()" title="${t(fsActive()?'ui.opt.fsExit':'ui.opt.fullscreen')}" aria-label="${t(fsActive()?'ui.opt.fsExit':'ui.opt.fullscreen')}">${FS_SVG}</button>`:''}</div>`; /* v1860: mute hidden behind AUDIO_UI_ON; fullscreen icon */ /* v1845: mute toggle */ // v1320 · v1379: one row, Option A (Genaro)
   document.getElementById(id).innerHTML=resHtml+capChip+_rbHead+`<div class="res" style="margin-left:auto"><span style="letter-spacing:1px;margin-right:8px;white-space:nowrap">${_mm}</span><span style="font-size:11px;color:var(--td)">${t('ui.hud.layerBattle',{l:G.layer||1,n:G.battleNum})}/8</span></div>`;
 }
 function eb(elem,compact=false,u=null){const e=ELEM_META[elem];if(!e)return''; /* v1750: u -> tap + live perk value */
@@ -13433,7 +13606,10 @@ function lvCost(id,atLv){
   const _mbK=!_isGodK&&isMinibossCapture(unitBaseFor(id));
   const godMult=_isGodK?1.32:(_mbK?0.90*1.125:0.90*0.95);
   const lv50M=(lv>=60?1.05*1.10:lv>=50?1.05:1)*(lv>30?0.95:1); // v577 +5% past Lv50; v579 +10% more past Lv60; v657 -5% past Lv30
-  return Math.round(base*godMult*lv50M);
+  /* v1854 [Genaro]: vassals reborn through Cihuacoatl's Death and Rebirth level up for 30% less Blood. Guardians
+     never get it, even when reborn -- the same isMinibossCapture() test as the tiers above. */
+  const _rbK=!_isGodK&&!_mbK&&G.captured&&G.captured.some(c=>c&&c._reborn&&capKey(c)===id);
+  return Math.round(base*godMult*lv50M*(_rbK?0.70:1));
 }
 function unitNPCost(u){
   const base=u.npCost||10;
@@ -14939,6 +15115,7 @@ function bindButtons(){
        and Options -- which is the only door to Save Files -- was unreachable. Anyone who has a run
        in progress has committed to the game; gate Options on the same condition as Continue Run. */
     if(ob)ob.style.display=(played||hasRunSave()||localStorage.getItem('teotlan_debug')==='1')?'inline-block':'none';
+    try{syncFsUi();}catch(_fs){} /* v1860: fullscreen button -- always shown when supported, label follows language */
     const rb=document.getElementById('resume-run-btn');if(rb)rb.style.display=hasRunSave()?'inline-block':'none'; // v413 resume
     const ib=document.getElementById('intro-btn');if(ib)ib.textContent=hasRunSave()?t('ui.intro.newRun'):t('ui.intro.begin'); // v414 · v1271: was overwriting the data-i18n text
     /* v1315: exactly one primary button -- Continue Run when a run is saved, otherwise Begin */
@@ -15731,10 +15908,10 @@ function eLvL9(bn){var T={1:81,2:82,3:83,4:84,5:87,6:88,7:90,8:92};return (T[bn]
    including the L8 minibosses. Scope: claude/teotlan_enemy_hp_layers_scope_v1484.md */
 const LAYER_HP_BONUS={1:1,2:1.10,3:1.20,4:1.25,5:1.40,6:1.25,7:1.50,8:1.30,9:1};
 /* v1485: L9 finale tuning -- phase 1 was a lone Mictlantecuhtli with less HP than the L8 boss fight */
-const L9_P1_HP=1.60,L9_P1_MAG=1.15,L9_P2_HP=1.25,L9_P2_DMG=1.10
+const L9_P1_HP=1.60,L9_P1_MAG=1.15,L9_P2_HP=0.981,L9_P2_DMG=1.10 /* v1853 [Genaro]: phase 2 to ~200k effective HP total (was 1.25, ~255k) */
 /* v1827 [Genaro]: L9 regulars (risen Guardians) were a wall -- fewer of them and 0.65x HP. Hard counts per slot
    (B5 taunt and B8 boss are built elsewhere). Mictlantecuhtli's phase-1 HP is set to roughly the new B7 total. */
-const L9_REG_CNT={1:6,2:6,3:6,4:7,6:7,7:8},L9_REG_HP=0.65,L9_P1_HP_V1827=2.95,L9_BOSS_GODS=0; /* v1833 [Genaro]: opening escorts removed for now (was 2) */;
+const L9_REG_CNT={1:6,2:6,3:6,4:7,6:7,7:8},L9_REG_HP=0.65,L9_P1_HP_V1827=2.774, /* v1853 [Genaro]: phase 1 to ~150k effective HP incl. Chimalli (was 2.95, ~160k) */L9_BOSS_GODS=0; /* v1833 [Genaro]: opening escorts removed for now (was 2) */;
 /* v1485: L9 B5 fake-out -- summoned gods at full HP (was x0.85); the L1-L3 bosses were built for early levels
    and fell far behind at Lv87, so they get an echo boost in this fight only */
 const L9_TAUNT_HP=1.00,L9_TAUNT_EARLY={boss_xolotl:1,boss_tepy:1,boss_itzpap:1},L9_TAUNT_EARLY_DMG=1.35,L9_TAUNT_EARLY_HP=1.20;
@@ -16195,6 +16372,7 @@ function rollCrit(bonus=0,isEnemy=false,unit=null){
   const eCrit=isEnemy?(tp.enemyCritBonus||0):0;
   const uCrit=unit?((unit._critBonus||0)+(unit._critInnate||0)+(0.05*(unit.critBuffStacks||0))):0;
   const r=Math.random()<Math.min(1,0.10+bonus+eCrit+uCrit);
+  if(r&&unit&&unit.isAlly)G._allyCritAct=true; /* v1859: Obsidian-Tipped Quiver -- Wound the party after this action */
   rollCrit._lc=r;return r;
 }
 /* v1748: bpn() is the multiplier every special's damage passes through (vassal, god and enemy
@@ -16304,6 +16482,7 @@ function actorBonusPct(a,kind){
     if(a.isAlly)p+=((G.dte&&G.dte.strikeBoostMult)||1)-1;    /* Strike Boost I/II (player only) */
   }
   if(kind==='special'||kind==='strike')p+=ixtabMult(a)-1;   /* Ixtab Rope */
+  if(kind==='special'&&G._belicBoost&&G._belicBoost.id===a.id)p+=BELIC_BOOST-1; /* v1850: Belic Rush cascade +30% */
   return p;
 }
 /* Ihiyotl Steam's share while it is armed (player side, whole first action). */
@@ -20285,6 +20464,12 @@ function buildRoundQueue(){
 }
 
 function processCurrentSlot(){
+  /* v1849 [Genaro: spoils restarted 2-3 times after Belic Rush fights with Solar Drummer / Ometochtli]: advanceTurn
+     already swallows calls after the battle ends, this did not. The Belic cascade runs on plain setTimeouts (not
+     epoch timers), and its exit called processCurrentSlot after endBattle. A captured summon keeps an HP sliver, so
+     its queue slot was not skipped, the enemy branch set battlePhase='enemy_acting', the 'done' guard reopened and
+     endBattle/showSpoils ran again -- once per leftover slot. */
+  if(G.battlePhase==='done')return;
   // v342: clear stale shatter-immunity flags from prior turns. _armorJustBroke is meant to block only
   // the breaking hit's own status riders, but it was sticking until a unit was next hit — wrongly
   // blocking later status (e.g. enemy Itzpapalotl's Deadly Butterfly wound) after a Chimalli broke.
@@ -20474,54 +20659,7 @@ const BELIC_BOOST=1.30;
 const BELIC_PACE={lead:450,gap:375,focus:400,settle:500,hit:225,aoeStagger:90};
 function belicMs(k){return paceMs(BELIC_PACE[k]||0);} /* v1390: first-run pace */
 
-// Multi-hit specs — fire N random hits sequentially with animation
-const BELIC_MULTIHIT={
-  'Crippling Shock':{hits:4,dmgFn:(u,tgt)=>Math.max(1,Math.round(u.mag*0.6-(tgt.res||0)*0.4)),status:t=>{applyParalyze(t,1);applyPoison(t,1);}},
-  'Forked Jolt':{hits:4,dmgFn:(u,tgt)=>Math.max(1,Math.round(u.mag*COCIJO_JOLT_MAG-(tgt.res||0)*0.4))}, /* v1615: nobody hurt -> the bolts */
-  'Static Burst':   {hits:4,dmgFn:(u,tgt)=>Math.max(1,Math.round(u.mag*0.55-(tgt.res||0)*0.3)),status:t=>{applyParalyze(t,1);}},
-};
-// Single-target / AoE specs — sync
-const BELIC_SPEC_MAP={
-  'Lightning Fang': {mult:1.4,type:'phys',status:t=>{applyBurn(t,1);}},
-  'Electro Bite':   {mult:1.4,type:'phys',status:t=>{applyPoison(t,2);}},
-  'Seismic Bolt':   {mult:1.6,type:'phys',status:t=>{applyParalyze(t,1);}},
-  'Thunder Yip':    {mult:1.6,type:'phys',status:t=>{applyParalyze(t,1);}},
-  'Static Bite':    {mult:1.35,type:'phys',status:t=>{applyPoison(t,1);applyParalyze(t,1);}},
-  'Septic Howl':    {mult:1.25,type:'mag', aoe:true,status:t=>{applyPoison(t,1);}},
-  'Tlipotl Arrows': {mult:1.1, type:'phys',status:t=>{applyParalyze(t,1);}},
-  'Abyssal Lure':   {mult:1.3, type:'mag', status:t=>{applyDrunk(t,2);}},
-  'Fang Flash':     {mult:1.3, type:'phys',allyFn:as=>{as.forEach(a=>{if(a.currentHp>0)applyCritBuff(a,1);});}},
-  'Colony Sting':   {mult:0.9, type:'mag', aoe:true,status:t=>{applyParalyze(t,1);}},
-  'Voltaic Discharge':{mult:1.5,type:'mag',aoe:true,status:t=>{applyParalyze(t,2);}},
-  /* v887: SPLIT-LIST. fireBelicAutoAction dispatches purely by ability NAME -- an ability in none
-     of these three tables silently falls through to a plain strike, which is why Nexoxcho never
-     cast under the cascade despite having the TP. Both Layer 8 minibosses were missing.
-     The cascade models damage and status only, so Nexoxcho's self-drain and Ixpuxtequi's splash
-     are not reproduced here; they hit for their listed multiplier with their status applied. */
-  'Jestress Nightmare':{mult:1.1,type:'mag',aoe:true,status:t=>{applyPoison(t,1);}},
-  'Descent from the Trees':{mult:1.5,type:'mag',status:t=>{applyParalyze(t,1);applyPoison(t,1);}},
-};
-const BELIC_HEAL_ABILS=new Set(['Ancestral Storm','Storm Mend','Gust Mend','Holy Harvest','Dark Waters','Bioluminescent Chorus','Forked Jolt']); /* v1615: Cocijo (Thunder) -- party heal + cleanse when someone is hurt, the bolts otherwise */
-/* v1041: which cascaded heals also cleanse. Mirrors the real handlers -- Storm Mend and Gust Mend
-   are the two party heals that strip status; the rest (Dark Waters, Death Bloom, Holy Harvest,
-   Bioluminescent Chorus) do not. */
 const BELIC_CLEANSE_ABILS=new Set(['Storm Mend','Gust Mend','Forked Jolt']);
-/* v1041: SPLIT-LIST FIX. fireBelicAutoAction built its own target list and fired every aoe:true
-   special on the WHOLE opposing row, ignoring the per-ability caps that both normal paths honour
-   (AOE_CAP_AB via aoeCapFor for allies, enemyAoeTargets for enemies). That single omission is the
-   root cause behind the reported Tlapetlanmichin (Voltaic Discharge, cap 2) and Void Xolo
-   (Septic Howl, cap 3) reports, and it also over-applied Colony Sting and Jestress Nightmare.
-   Ally cascades take the N lowest-HP foes, matching the cascade's existing single-target rule
-   (it already snipes the weakest); enemy cascades reuse enemyAoeTargets so layer bosses stay
-   exempt exactly as they are on a normal enemy turn. */
-function belicAoeTargets(u,arr){
-  if(!arr||!arr.length)return arr||[];
-  if(!u||!u.isAlly)return enemyAoeTargets(u,arr);
-  const cap=aoeCapFor(u);
-  if(!cap||arr.length<=cap)return arr;
-  return arr.slice().sort((a,b)=>(a.currentHp||0)-(b.currentHp||0)).slice(0,cap);
-}
-
 /* v1043: Belic Rush audit. Gated on G._dbgBelicAudit (Debug Tools → Belic Rush Test). Prints what
    the cascade ACTUALLY did beside what the ability's own targeting says it should do, so a live
    run reads pass/fail straight off the battle log instead of the console. Free when the flag is
@@ -20531,145 +20669,83 @@ function belicAudit(u,ab,msg,ok){
   addLog('<span style="color:'+(ok?'#60d090':'#ff6060')+';font-size:10px">'+(ok?'\u2713':'\u2717')
     +' BELIC AUDIT \u00b7 '+(u&&u.icon||'')+' '+ab+' \u2014 '+msg+'</span>');
 }
-/* v1043: the cap the ability SHOULD resolve to, computed independently of belicAoeTargets so the
-   audit is a real second opinion rather than an echo of the code under test. */
-function belicExpectedCap(u,arr){
-  if(!u)return 0;
-  if(!u.isAlly)return u.isBoss?0:(AOE_CAP_AB[u.ability]||0);
-  return aoeCapFor(u);
-}
-// Async version — handles multi-hit with sequential animations, calls onDone when finished
+/* v1850 [Genaro: Nexoxcho poisoned through Belic Rush; audit every Thunder special]: the cascade used to run its OWN
+   simplified copy of each Thunder special (BELIC_MULTIHIT / BELIC_SPEC_MAP / BELIC_HEAL_ABILS). The copies had drifted
+   from the real handlers -- Jestress Nightmare poisoned and never drained, Forked Jolt healed OR bolted, Storm Mend and
+   Bioluminescent Chorus healed from 25% instead of 20%, Static Burst hit at a third of its real power, and nothing
+   could crit or use special levels. Rulings (Dec 1):
+     1. a cascaded unit casts its REAL special, through the same calls as a normal cast;
+     2. the special's cinematic plays, 25% faster (BELIC_ANIM_SPEED);
+     3. damage = a normal cast +30%: the share rides the additive damage bucket, so Special Boost still counts;
+     4. heals and Chimalli granted by the special are +30% too.
+   With no TP, or a pure heal with nothing to heal or cleanse, the unit falls back to the boosted strike as before. */
+const BELIC_ANIM_SPEED=1/0.75;
+const BELIC_DAMAGING_HEALS=new Set(['Forked Jolt']); /* heals that also deal damage: always worth casting */
+/* drains heal a share of the damage dealt -- that damage already carries the +30%, so the heal bucket must not add it twice */
+const BELIC_DRAIN_ABILS=new Set(['Jestress Nightmare']);
 function fireBelicAutoAction(u,liveEnemies,allies,isEnemySide,onDone){
   onDone=onDone||function(){};
-  if(isEnemySide)G._enemyDmgKind='auto';else G._allyDmgKind='auto'; /* v1781: cascades keep their own BELIC_BOOST and take no Special/Strike Boost, as before */
+  if(isEnemySide)G._enemyDmgKind='auto';else G._allyDmgKind='auto'; /* the strike fallback below keeps the old 'auto' kind */
   if(!liveEnemies.length){onDone();return;}
-  /* v987: same stale-snapshot hazard as fireUnitSpecial above. */
-  /* v1615 audit: these tables are keyed by ENGLISH ability name. Resolve a god from GODS' raw English name so the lookup
-     can never depend on a display/translated name (v1514 found god .ability translated on another path). */
+  /* v987 / v1615: tables and checks are keyed by the ENGLISH ability name -- resolve a god from GODS' raw name. */
   const _bg=u.isGod?GODS.find(g=>g.id===u.baseGodId||('god_'+g.id)===u.id):null;
   const ab=u.isGod?((_bg&&i18nRaw(_bg,'ability'))||u.ability||''):liveAbility(u); /* v988 */
   const abD=u.isGod?(u.ability||''):abilityDisp(u); /* v1242: display name */
-  const hasNP=(u.currentNP||0)>=enemyNpCost(u);
+  const hasNP=(u.currentNP||0)>=(isEnemySide?enemyNpCost(u):effectiveNpCost(u));
   const anyDamaged=allies.some(a=>a.currentHp<a.maxHp&&a.currentHp>0);
+  const anyStatused=BELIC_CLEANSE_ABILS.has(ab)&&allies.some(a=>a.currentHp>0&&hasAnyStatus(a)); /* v1848 */
+  const pureHeal=isHealAbl(ab)&&!BELIC_DAMAGING_HEALS.has(ab);
+  if(hasNP&&(!pureHeal||anyDamaged||anyStatused)){belicCastReal(u,isEnemySide,onDone,ab);return;}
 
-  // ── HEAL PATH ──────────────────────────────────────────────────────────
-  if(BELIC_HEAL_ABILS.has(ab)&&anyDamaged&&hasNP){
-    comboPayE(u); /* v1791 */
-    /* v1041: Storm Mend was bucketed with Ancestral Storm and resolved as a ~39% single-target
-       heal with no cleanse. Its real handler (both sides) is +20% to the WHOLE party + cleanse,
-       so a cascaded Spirit Hound healed the wrong number of units and stripped nothing -- the
-       reported bug. Ancestral Storm really is single-target-plus-Chimalli and stays here. */
-    if(ab==='Ancestral Storm'){
-      const tgt=allies.reduce((a,b)=>a.currentHp/a.maxHp<b.currentHp/b.maxHp?a:b);
-      const h=Math.round(tgt.maxHp*0.33*BELIC_BOOST);
-      tgt.currentHp=healTo(tgt,h);
-      grantChimalli(tgt,0.04,'Ancestral Storm');
-      renderBattle();animateHit(tgt.id,h,true);
-      addLog(isEs()?`<span class="log-heal">&#9889; Ímpetu Bélico: ${u.icon} ${abilityDisp(u)} &#8594; ${tgt.icon} ¡+${h} PV!</span>`:`<span class="log-heal">&#9889; Belic Rush: ${u.icon} ${abD} &#8594; ${tgt.icon} +${h} HP!</span>`);
-      /* v1043: probes the single-target branch too. Without it, a party heal wrongly routed here
-         produces NO audit line at all -- silence reads as "not tested", not as a failure. */
-      belicAudit(u,ab,'single-target heal \u2192 '+(tgt.icon||'')+' +'+h+' HP (this branch is correct ONLY for Ancestral Storm)',ab==='Ancestral Storm');
-    }else{
-      const pct=Math.round(0.25*BELIC_BOOST*100);
-      allies.forEach(a=>{const h=Math.round(a.maxHp*0.25*BELIC_BOOST);a.currentHp=healTo(a,h);animateHit(a.id,h,true);});
-      if(ab==='Bioluminescent Chorus')allies.forEach(a=>applyAtkBuff(a,1)); /* v699: keep the buff half of the ability during a cascade */
-      const _clnz=BELIC_CLEANSE_ABILS.has(ab); /* v1041 */
-      if(_clnz)allies.forEach(a=>{if(a.currentHp>0)cleanseUnit(a);});
-      renderBattle();
-      addLog(isEs()?`<span class="log-heal">&#9889; Ímpetu Bélico: ${u.icon} ${abilityDisp(u)} &#8594; ¡todos +${pct}% PV${_clnz?' + limpieza':''}!</span>`:`<span class="log-heal">&#9889; Belic Rush: ${u.icon} ${abD} &#8594; all +${pct}% HP${_clnz?' + cleanse':''}!</span>`);
-      if(G._dbgBelicAudit){ /* v1043 */
-        const _live=allies.filter(a=>a.currentHp>0);
-        const _left=_live.reduce((n,a)=>n+((typeof statusCount==='function')?statusCount(a):0),0);
-        belicAudit(u,ab,'party heal \u2192 '+_live.length+' allies healed \u00b7 '
-          +(_clnz?('cleanse ON, '+_left+' status remaining (want 0)'):'no cleanse (correct for this ability)'),
-          _live.length>0&&(!_clnz||_left===0));
-      }
-    }
-    onDone();return;
-  }
-
-  // ── MULTI-HIT PATH ─────────────────────────────────────────────────────
-  const mh=hasNP?BELIC_MULTIHIT[ab]:null;
-  if(mh){
-    comboPayE(u); /* v1791 */
-    addLog(isEs()?`<span class="log-thunder">&#9889; Ímpetu Bélico: ${u.icon} ${abilityDisp(u)} &#8212; ¡${mh.hits} golpes!</span>`:`<span class="log-thunder">&#9889; Belic Rush: ${u.icon} ${abD} &#8212; ${mh.hits} hits!</span>`);
-    let hitNum=0;
-    /* v1041: the real Crippling Shock / Static Burst handlers collect the set of targets actually
-       struck and apply their status ONCE per unique target after the last hit. The cascade applied
-       it inside the hit loop, so four hits into a small enemy row stacked Poison/Paralyze x2-x4 on
-       the same unit -- the Xolotl over-poisoning report. */
-    const _mhStruck=new Set();
-    /* v1043: pre-cast status snapshot, so the audit can report stacks ADDED by this cast rather
-       than whatever the target was already carrying. */
-    const _mhBefore=new Map(liveEnemies.map(e=>[e.id,{p:e.poisonStacks||0,z:e.paralyzStacks||0,b:e.burnStacks||0}]));
-    const doHit=()=>{
-      if(hitNum>=mh.hits){
-        if(mh.status)_mhStruck.forEach(id=>{const e=liveEnemies.find(x=>x.id===id&&x.currentHp>0);if(e)mh.status(e);});
-        if(G._dbgBelicAudit){ /* v1043 */
-          let _worst=0,_det=[];
-          _mhStruck.forEach(id=>{
-            const e=liveEnemies.find(x=>x.id===id);const b=_mhBefore.get(id)||{p:0,z:0,b:0};
-            if(!e)return;
-            const dp=(e.poisonStacks||0)-b.p,dz=(e.paralyzStacks||0)-b.z,db=(e.burnStacks||0)-b.b;
-            _worst=Math.max(_worst,dp,dz,db);
-            _det.push((e.icon||'?')+' +'+dp+'p/+'+dz+'z');
-          });
-          /* Honest about its own power: this probe can only catch per-hit stacking when two hits
-             actually land on the SAME foe. With 4 hits into 6 foes that often does not happen, and
-             a clean result would otherwise read as proof when it is only luck. */
-          const _coll=mh.hits>_mhStruck.size;
-          belicAudit(u,ab,mh.hits+' hits \u2192 '+_mhStruck.size+' unique targets \u00b7 max status added per target '
-            +_worst+' (want \u22641)'+(_coll?'':' \u00b7 NO foe was hit twice \u2014 INCONCLUSIVE, cast again')
-            +' \u00b7 '+(_det.join(' ')||'none'),_worst<=1);
-        }
-        renderBattle();onDone();return;
-      }
-      const live=liveEnemies.filter(e=>e.currentHp>0);
-      if(!live.length){onDone();return;}
-      const tgt=live[Math.floor(Math.random()*live.length)];
-      const raw=mh.dmgFn(u,tgt);
-      const hit=applyArmorDamage(tgt,Math.round(raw*BELIC_BOOST),isEnemySide);
-      if(hit>0){tgt.currentHp=Math.max(0,tgt.currentHp-hit);_mhStruck.add(tgt.id);onHitContact(u,tgt);}
-      refreshCaptureTargets();
-      if(tgt.currentHp<=0)handleDeath(tgt);
-      renderBattle();animateHit(tgt.id,hit,false);
-      hitNum++;
-      setTimeout(doHit,belicMs('hit')); /* v1044: was 220 */
-    };
-    doHit();return;
-  }
-
-  // ── SINGLE / AOE ATTACK PATH ───────────────────────────────────────────
-  const spec=hasNP?BELIC_SPEC_MAP[ab]:null;
-  if(spec)comboPayE(u); /* v1791 */
-  const mult=spec?spec.mult:1.1;
-  const useMag=spec?spec.type==='mag':(u.type==='MAG'||!!u.magStrike);
-  const targets=spec&&spec.aoe?belicAoeTargets(u,liveEnemies):[liveEnemies.reduce((a,b)=>a.currentHp<b.currentHp?a:b)]; /* v1041: was liveEnemies -- uncapped */
-  const label=spec?ab:'Strike';
-  if(G._dbgBelicAudit){ /* v1043 */
-    const _isAoe=!!(spec&&spec.aoe);
-    const _cap=_isAoe?belicExpectedCap(u,liveEnemies):0;
-    const _want=_isAoe?(_cap?Math.min(_cap,liveEnemies.length):liveEnemies.length):1;
-    belicAudit(u,label,(_isAoe?'AoE':'single')+' \u2014 hit '+targets.length+' of '+liveEnemies.length
-      +' foes (want '+_want+', cap '+(_cap||'none')+')',targets.length===_want);
-  }
-  const hits=[];
-  targets.forEach(tgt=>{
-    const raw=useMag?Math.max(1,Math.round(u.mag*mult-(tgt.res||0)*0.4)):Math.max(1,Math.round(u.atk*mult-(tgt.def||0)*0.4));
-    const hit=applyArmorDamage(tgt,Math.round(raw*BELIC_BOOST),isEnemySide);
-    if(hit>0){tgt.currentHp=Math.max(0,tgt.currentHp-hit);hits.push({uid:tgt.id,dmg:hit,isHeal:false,isCrit:rollCrit._lc});if(spec&&spec.status)spec.status(tgt);onHitContact(u,tgt);}
-    refreshCaptureTargets();
-    if(tgt.currentHp<=0)handleDeath(tgt);
-  });
-  if(spec&&spec.allyFn)spec.allyFn(allies); /* v700: lets a cascaded special still buff its own side */
-  const total=hits.reduce((s,h)=>s+h.dmg,0);
-  addLog(isEs()?`<span class="log-thunder">&#9889; Ímpetu Bélico: ¡${u.icon} ${label}! ${total}</span>`:`<span class="log-thunder">&#9889; Belic Rush: ${u.icon} ${label}! ${total}</span>`);
-  renderBattle();
-  /* v1044: the damage itself stays atomic -- staggering application would change death ordering
-     and capture timing. Only the floating numbers are fanned out, so a 3-target Septic Howl reads
-     as three hits instead of one simultaneous flash. */
-  hits.forEach((h,i)=>{const _f=()=>animateHit(h.uid,h.dmg,h.isHeal);if(i===0)_f();else setTimeout(_f,i*belicMs('aoeStagger'));});
+  // ── STRIKE FALLBACK (no TP, or a pure heal with nothing to do) ─────────
+  const useMag=(u.type==='MAG'||!!u.magStrike);
+  const tgt=liveEnemies.reduce((a,b)=>a.currentHp<b.currentHp?a:b);
+  const raw=useMag?Math.max(1,Math.round(u.mag*1.1-(tgt.res||0)*0.4)):Math.max(1,Math.round(u.atk*1.1-(tgt.def||0)*0.4));
+  const hit=applyArmorDamage(tgt,Math.round(raw*BELIC_BOOST),isEnemySide);
+  if(hit>0){tgt.currentHp=Math.max(0,tgt.currentHp-hit);onHitContact(u,tgt);}
+  refreshCaptureTargets();
+  if(tgt.currentHp<=0)handleDeath(tgt);
+  addLog(isEs()?`<span class="log-thunder">&#9889; Ímpetu Bélico: ¡${u.icon} Golpe! ${hit}</span>`:`<span class="log-thunder">&#9889; Belic Rush: ${u.icon} Strike! ${hit}</span>`);
+  renderBattle();animateHit(tgt.id,hit,false);
   onDone();
+}
+/* v1850: one cascaded special, cast exactly as a normal turn casts it (TP + combo, drunk target twist, kill
+   attribution, cinematic), with G._belicBoost raising damage (actorBonusPct) and heals (healBonusPct) by 30%.
+   Chimalli has many writers (grantChimalli, direct armor adds), so its +30% is taken on the special's net grant.
+   Waits like doPlayerSpecial does -- async multi-hits plus the cinematic hold -- before handing back. */
+function belicCastReal(u,isEnemySide,onDone,ab){
+  const side=isEnemySide?'enemy':'ally';
+  const mine=(isEnemySide?G.enemies:G.units)||[];
+  const armorPre=new Map(mine.map(x=>[x.id,x.armor||0]));
+  const prevActing=G._actingEnemy,prevObl=G._useOblationSpecial;
+  G._belicBoost={id:u.id,side,heal:!BELIC_DRAIN_ABILS.has(ab)};
+  window._mfxSpeed=BELIC_ANIM_SPEED;
+  try{
+    if(isEnemySide){
+      G._actingEnemy=u.id;G._enemyDmgKind='special';
+      comboPayE(u);
+      enemyFireSpecial(u,G.units.filter(x=>x.currentHp>0),G.enemies.filter(x=>x.currentHp>0&&!G.captureProcessed.has(x.id)));
+    }else{
+      G._useOblationSpecial=false; /* a cascade casts the unit's own special, never the patron's oblated one */
+      comboPay(u);reverieRecalc(u);
+      const ae=drunkTwistArr(u,G.enemies.filter(x=>x.currentHp>0&&!G.captureProcessed.has(x.id)),'off');
+      const aa=drunkTwistArr(u,G.units.filter(x=>x.currentHp>0),'ben');
+      beginAllyAction(u,true);
+      fxKickoff(u,null,true);
+      if(u.isGod)fireGodSpecial(u,ae,aa,null);else fireUnitSpecial(u,ae,aa,null);
+    }
+  }catch(e){console.error('Belic Rush special',e);}
+  window._mfxSpeed=1;G._useOblationSpecial=prevObl;
+  if(G._animQueue&&G._animQueue.length)flushAnimQueue();
+  renderBattle();
+  const delay=(G._multiHitPending?4*160+500:450)+(window._mfxHoldMs?_mfxHoldMs():0);
+  setTimeout(()=>waitMfxHold(()=>{
+    mine.forEach(x=>{if(!x||x.currentHp<=0)return;const pre=armorPre.get(x.id);if(pre==null)return;
+      const d=(x.armor||0)-pre;if(d>0)x.armor+=Math.round(d*(BELIC_BOOST-1));});
+    G._belicBoost=null;
+    if(isEnemySide){G._actingEnemy=prevActing;}else{G._perkAlly=null;G._curKiller=null;G._allyDmgKind=null;}
+    renderBattle();onDone();
+  },2500),paceMs(Math.round(delay*0.75)));
 }
 
 // Chain cascade units sequentially — each unit waits for the previous to finish
@@ -20685,6 +20761,9 @@ function runBelicChain(units,idx,getEnemies,getAllies,isEnemySide,animFn){
     if(G._cipactliPending){G._cipactliPending=false;startCipactliPhase();return;}
     setTimeout(processCurrentSlot,100);
   };
+  /* v1849: the battle can end mid-cascade (capturing the last foe resolves straight into endBattle). Stop the chain
+     there -- the units left in it have nothing to act on, and its exit must not re-enter the turn loop. */
+  if(G.battlePhase==='done'){G._belicCascading=false;if(G._belicQueue)G._belicQueue.clear();G._belicActing=null;return;}
   if(idx>=units.length){_belicExit();return;}
   const u=units[idx];
   const enemies=getEnemies();
@@ -20707,6 +20786,11 @@ function runBelicChain(units,idx,getEnemies,getAllies,isEnemySide,animFn){
     renderBattle();
     setTimeout(()=>{
       fireBelicAutoAction(u,enemies.filter(e=>e.currentHp>0),allies.filter(a=>a.currentHp>0),isEnemySide,()=>{
+        /* v1851 [Genaro: Poison and Unclean Purification must work in the cascade]: a cascaded unit spends its turn here
+           (it is marked acted and skipped by the queue), so the after-action hook never ran for it -- no Poison tick,
+           no Unclean Purification heal, no buff/crit countdown, no Deadly Timer toll. Run it once per cascaded action,
+           exactly as a normal turn does. */
+        if(G.battlePhase!=='done'&&u.currentHp>0){try{resolveStatusAfterAction(u);}catch(e){console.error(e);}renderBattle();}
         // If a capture window opened during this cascade action, wait for it to resolve
         function waitForCaptureAndContinue(){
           if(G.capActive||G.captureQueue.length>0){
@@ -20999,6 +21083,11 @@ function animateBuff(unitId,label){
 }
 
 function resolveStatusAfterAction(unit){
+  /* v1859 [Genaro]: Obsidian-Tipped Quiver -- once per ally action that landed a crit, the whole party gets Wound x1.
+     Read before the dead-unit return: the party pays even if the critting unit fell during its own action. */
+  if(unit&&unit.isAlly&&G._allyCritAct){G._allyCritAct=false;const _qw=getOfferingEffects().critWoundParty||0;
+    if(_qw>0){(G.units||[]).filter(a=>a&&a.currentHp>0).forEach(a=>applyWound(a,_qw));
+      addLog(isEs()?`<span class="log-ab">🏹 Carcaj de Obsidiana: el crítico hiere al grupo — HERIDA ×${_qw}</span>`:`<span class="log-ab">🏹 Obsidian Quiver: the crit cuts the party too — WOUND ×${_qw}</span>`);}}
   if(unit.currentHp<=0)return;
   if(unit.isAlly)yauhtliSweep([unit]); /* v1328: never let an ailment tick inside the Yauhtli window */
   // POISON — 5% of maxHP per stack. v763: the stale '10%' in Xolotl's passive text and the
@@ -21449,6 +21538,26 @@ function fxKickoff(attacker,target,isAoe){ // specials: choose lunge/stomp/pulse
   }
 }
 // v597: Options — Guide, Save Files, Battle FX and Contact, off the title screen
+/* v1845: debug audio tester -- lists AUDIO_CATALOG, marks which IDs have files in AUDIO_READY,
+   and plays any of them. Music IDs swap the current track; Stop returns to mus_main. */
+function dbgAudioTest(filter){
+  const f=filter||'all',ids=Object.keys(AUDIO_CATALOG);
+  const have=ids.filter(id=>AUD.ready(id)).length;
+  const tabs=['all','P1','P2','P3','ready'].map(k=>`<button class="btn" style="font-size:10px;padding:3px 8px;${k===f?'border-color:#d4af37;color:#d4af37':''}" onclick="dbgAudioTest('${k}')">${k}</button>`).join(' ');
+  const rows=ids.filter(id=>f==='all'||(f==='ready'?AUD.ready(id):AUDIO_CATALOG[id][2]===f)).map(id=>{
+    const c=AUDIO_CATALOG[id],n=AUD.ready(id),isMus=c[0]!=='sfx';
+    return `<div style="display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:0.5px solid var(--br);font-size:11px">`+
+      `<span style="flex:1;text-align:left;font-family:monospace;color:${n?'#60e090':'#8a7a6a'}">${id}</span>`+
+      `<span style="width:52px;color:var(--td)">${c[0]} ${c[2]}</span>`+
+      `<span style="width:44px;color:${n?'#60e090':'#a05050'}">${n?n+'/'+c[1]:'0/'+c[1]}</span>`+
+      `<button class="btn" style="font-size:10px;padding:2px 8px" onclick="${isMus?`AUD.music('${id}')`:`AUD.play('${id}')`}">▶</button></div>`;}).join('');
+  showMo('🔊','Audio Test',
+    `<div style="font-size:11px;color:var(--td);text-align:left;margin-bottom:6px">Files: ${have}/${ids.length} IDs · context: ${AUD.state()}${AUD.unlocked()?'':' (click anywhere first)'} · muted: ${AUD.isMuted()}</div>`+
+    `<div style="margin-bottom:6px">${tabs} <button class="btn" style="font-size:10px;padding:3px 8px" onclick="AUD.music('mus_main')">⏹ back to mus_main</button></div>`+
+    `<div style="max-height:52vh;overflow-y:auto">${rows||'<div style="font-size:11px;color:var(--td)">None yet</div>'}</div>`,
+    [{label:'Close',fn:()=>{}}]);
+}
+window.dbgAudioTest=dbgAudioTest;
 function showOptions(){
   const fxFull=(DT.fxMode||'full')==='full';
   const row=(icon,label,sub,btnLabel,fn,accent)=>
@@ -21457,12 +21566,22 @@ function showOptions(){
       `<div style="font-size:11px;color:var(--td);margin-top:1px">${sub}</div></div>`+
       `<button class="btn" style="font-size:11px;padding:5px 12px;white-space:nowrap;${accent||''}" onclick="${fn}">${btnLabel}</button>`+
     `</div>`;
+  /* v1845: volume sliders. oninput applies live; the value is saved on every change. */
+  const volRow=(icon,k)=>{const v=Math.round(AUD.vol(k)*100);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--br)">`+
+      `<div style="text-align:left"><div style="font-size:13px;color:var(--tx)">${icon} ${t('ui.opt.'+k)}</div>`+
+      `<div style="font-size:11px;color:var(--td);margin-top:1px">${t('ui.opt.'+k+'Sub')}</div></div>`+
+      `<div style="display:flex;align-items:center;gap:6px"><input type="range" min="0" max="100" step="5" value="${v}" style="width:120px;accent-color:#d4af37" `+
+      `oninput="AUD.setVol('${k}',this.value/100);this.nextElementSibling.textContent=this.value"><span style="font-size:11px;color:var(--td);width:24px;text-align:right">${v}</span></div>`+
+    `</div>`;};
   /* v1399: ES -- every row label goes through t(). The language row keeps its bilingual
      title so a player stranded in the wrong language can still find it. */
   showMo('⚙',t('ui.opt.title'),
     `<div style="text-align:left">`+
       row('📖',t('ui.opt.guide'),t('ui.opt.guideSub'),t('ui.common.open'),'hideMo();showHowToPlay()')+
       row('💾',t('ui.opt.saves'),t('ui.opt.savesSub'),t('ui.opt.manage'),'hideMo();openSaveFiles()')+
+      (AUDIO_UI_ON?volRow('🎵','music')+volRow('🔈','sfx')+
+      row(AUD.isMuted()?'🔇':'🔊',t('ui.opt.sound'),AUD.isMuted()?t('ui.opt.soundOffSub'):t('ui.opt.soundOnSub'),AUD.isMuted()?t('ui.opt.unmute'):t('ui.opt.mute'),'AUD.toggleMute();hideMo();showOptions()'):'')+ /* v1860: hidden until audio ships */
       row('✨',t('ui.opt.fx'),fxFull?t('ui.opt.fxFullSub'):t('ui.opt.fxMinSub'),fxFull?t('ui.opt.fxToMin'):t('ui.opt.fxToFull'),'cycleFxMode();hideMo();showOptions()')+
       row('🌐','Language / Idioma',t('ui.opt.langSub'),t('ui.opt.langBtn'),'cycleLang();hideMo();showOptions()')+
       row('❓',t('ui.opt.contact'),t('ui.opt.contactSub'),t('ui.common.open'),'hideMo();showContact()')+
@@ -23611,10 +23730,10 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;
   }
   // ── Layer 6 Demigod trio — captured-ally (player) versions ──
   if(ab==='Mystical Shots'&&ae.length){
-    ae.forEach(e=>{if(e.currentHp>0&&(e.armor||0)>0)e.armor=0;});
-    let total=0;
+    let total=0;G._chimX2=true; /* v1855: 2x to Chimalli instead of stripping it */
     ae.forEach(e=>{if(e.currentHp<=0)return;const dmg=critify(Math.max(1,Math.round((u.mag||0)*1.2-(e.res||0)*0.4)),u,true);const h=applyArmorDamage(e,dmg,false);if(h>0){e.currentHp=Math.max(0,e.currentHp-h);total+=h;animateHit(e.id,h,false,rollCrit._lc);applyParalyze(e,1);onHitContact(u,e);refreshCaptureTargets();if(e.currentHp<=0)handleDeath(e);}}); /* v1350: applyArmorDamage was passed isEnemyAttacking=true -- skipped Ihiyotl Steam, Coyolxauhqui Disk and Popocatepetl Ashes */
-    addLog(isEs()?`<span class="log-ab">🏹 ¡Disparos Místicos! escudos destrozados + 1.2×MAG en área ${total} + ¡Parálisis ×1!</span>`:`<span class="log-ab">🏹 Mystical Shots! shields shattered + 1.2×MAG AoE ${total} + Paralyze ×1!</span>`);return;
+    G._chimX2=false;
+    addLog(isEs()?`<span class="log-ab">🏹 ¡Disparos Místicos! 1.2×MAG en área ${total} + ¡Parálisis ×1!</span>`:`<span class="log-ab">🏹 Mystical Shots! 1.2×MAG AoE ${total} + Paralyze ×1!</span>`);return;
   }
   if(ab==='Atlatl Rush'){ // v667: 1.8x single (Wound on crit) -> 1.4x on 2 targets, Wound guaranteed
     const _tg=ae.filter(e=>e.currentHp>0);if(!_tg.length)return;
@@ -24051,7 +24170,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;
     const isMag=u.type==='MAG'||u.type==='MIX';
     const mults={'Ash Surge':0.9,'Solar Crush':1.6,'Sandblast':0.9,'Howling Drift':0.9,'Virulent Gale':0.9,'Death Screech':1.4,'Biting Draft':1.2,'Writhing Bloom':1.2,'Filthwater Plume':0.75,'Colony Sting':0.9,'Voltaic Discharge':1.5}; // v598: 5-target abilities capped at 0.9
     const mult=mults[ab]||1.4;
-    if(ab==='Death Screech')ae.forEach(e=>{if(e.currentHp>0)(e.armor=0);});
+    G._chimX2=(ab==='Death Screech'); /* v1855: 2x to Chimalli instead of stripping it */
     ae.filter(e=>e.currentHp>0).forEach(e=>{
       const _pa=e.armor||0; /* v697: pre-hit armor — Chimalli blocks Slow, must be read before the hit */
       const base=isMag?(u.mag||0):(u.atk||0);
@@ -24071,6 +24190,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;
       if(ab==='Voltaic Discharge')applyParalyze(e,2);
       if(ab==='Death Screech'){applyBurn(e,1);applyWound(e,1);}
     });
+    G._chimX2=false;
     addLog(isEs()?`<span class="log-ab">${u.icon} ¡${abilityDisp(u)}! ${tot} en área</span>`:`<span class="log-ab">${u.icon} ${abD}! ${tot} AoE</span>`);renderBattle();return;
   }
   // ── L8 MINIBOSS handlers (v704) ──
@@ -24578,10 +24698,10 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;
   }
   // ── Layer 6 Demigod trio — enemy versions ──
   if(ak==='mysticalShots'&&aa.length){
-    aa.forEach(a=>{if(a.currentHp>0&&(a.armor||0)>0)a.armor=0;});
-    let total=0;
+    let total=0;G._chimX2=true; /* v1855: 2x to Chimalli instead of stripping it */
     aa.forEach(a=>{if(a.currentHp<=0)return;const dmg=critify(Math.max(1,Math.round((u.mag||0)*1.2-(a.res||0)*0.4)),u,true);const h=applyArmorDamage(a,dmg,true);if(h>0){a.currentHp=Math.max(0,a.currentHp-h);total+=h;G._animQueue.push({uid:a.id,dmg:h,isHeal:false,isCrit:rollCrit._lc});applyParalyze(a,1);onHitContact(u,a);if(a.currentHp<=0)handleDeath(a);}});
-    addLog(isEs()?`<span class="log-ab">🏹 ¡Disparos Místicos! escudos destrozados + 1.2×MAG en área ${total} + ¡Parálisis ×1!</span>`:`<span class="log-ab">🏹 Mystical Shots! shields shattered + 1.2×MAG AoE ${total} + Paralyze ×1!</span>`);return;
+    G._chimX2=false;
+    addLog(isEs()?`<span class="log-ab">🏹 ¡Disparos Místicos! 1.2×MAG en área ${total} + ¡Parálisis ×1!</span>`:`<span class="log-ab">🏹 Mystical Shots! 1.2×MAG AoE ${total} + Paralyze ×1!</span>`);return;
   }
   if(ak==='atlatlRush'&&aa.length){ // v667: mirrors the player version. aa is pre-capped to 2 by enemyAoeTargets (v664)
     const live=aa.filter(a=>a.currentHp>0);if(!live.length)return;
@@ -25911,11 +26031,9 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;
     addLog(isEs()?`<span class="log-ab">🐦 Vendaval Virulento: área ${total} + ¡Veneno ×1 a todos!</span>`:`<span class="log-ab">🐦 Virulent Gale: AoE ${total} + Poison ×1 all!</span>`);return;
   }
   if(ak==='deathScreech'&&aa.length){
-    // Destroy all Chimalli first
-    aa.forEach(a=>{if(a.currentHp>0&&(a.armor||0)>0){a.armor=0;}});
-    addLog(isEs()?`<span class="log-ab">🦉 ¡Chillido de Muerte destroza todos los escudos!</span>`:`<span class="log-ab">🦉 Death Screech shatters all shields!</span>`);
-    let total=0;
+    let total=0;G._chimX2=true; /* v1855: 2x to Chimalli instead of stripping it */
     aa.forEach(a=>{if(a.currentHp<=0)return;const dmg=critify(Math.max(1,Math.round((u.mag||0)*1.4-(a.res||0)*0.4)),u,true);const h=applyArmorDamage(a,dmg,true);if(h>0){a.currentHp=Math.max(0,a.currentHp-h);total+=h;G._animQueue.push({uid:a.id,dmg:h,isHeal:false,isCrit:rollCrit._lc});applyBurn(a,1);applyWound(a,1);onHitContact(u,a);if(a.currentHp<=0)handleDeath(a);}});
+    G._chimX2=false;
     addLog(isEs()?`<span class="log-ab">🦉 Chillido de Muerte: área ${total} + Quemadura ×1 + ¡HERIDA ×1 a todos!</span>`:`<span class="log-ab">🦉 Death Screech: AoE ${total} + Burn ×1 + WOUND ×1 all!</span>`);return;
   }
   if(ab==='Gnaw the Fallen'&&aa.length){ // v682: executioner — +50% vs targets below 40% HP; hunts the most wounded
@@ -26094,6 +26212,7 @@ function overhealCeilFor(maxHp){return overhealActive()?Math.round((maxHp||0)*OV
    - The combo heal bonus joins here with the combo builds. */
 function healBonusPct(unit){
   let p=sunHealMult(unit)-1+comboHealPct(unit); /* v1792: + combo heal share */
+  if(unit&&G._belicBoost&&G._belicBoost.heal&&(!!unit.isAlly)===(G._belicBoost.side==='ally'))p+=BELIC_BOOST-1; /* v1850: Belic Rush cascade heals +30% */
   if(unit&&unit.isAlly){const _oe=getOfferingEffects();const _hp=_oe.healPotency||0;
     if(_hp>0){const _el=_oe.healPotencyElement;
       const _ok=!_el||(G.units||[]).some(x=>x&&x.isAlly&&x.currentHp>0&&x.element===_el&&!x._sacVictim);
@@ -26424,12 +26543,153 @@ function cfFrameSVG(el,w,h,o){o=o||{};const sm=!!o.small;const c=CMB_EC[el];cons
 const CF_CACHE=new Map();
 function cfSvg(el,w,h,o){const k=el+'|'+w+'|'+h+'|'+(o&&o.small?1:0)+'|'+(o&&o.divine?1:0);let v=CF_CACHE.get(k);
   if(!v){let hs=7;for(let i=0;i<k.length;i++)hs=(hs*31+k.charCodeAt(i))%2147483646;CF_RS=hs+1;v=cfFrameSVG(el,w,h,o);if(CF_CACHE.size>80)CF_CACHE.clear();CF_CACHE.set(k,v);}return v;}
+
+/* v1857 [Genaro]: Night combo frame -- violet-black smoke hugging the page frame, wisps curling in from the edges.
+   Gradients only, no blur filters (v1828 framerate rule). Page frames only; unit cards keep the plain small frame.
+   Lives in its own layer (.cmb-fog) BEFORE the unit row at z-index 0, so the cards always paint over it. */
+/* v1862 [Genaro: framerate drop on Safari during combos]: FLIPBOOK FRAMES.
+   The animated half of a combo frame is hundreds of separately CSS-animated SVG pieces (Fire ~260 on a page + ~80
+   per card, Day ~440 + ~130). Browsers can't hand SVG-child animations to the GPU, so the whole frame was
+   re-rasterised every display frame -- Safari worst of all. Now each animated layer is baked ONCE into CFB_K
+   still images over a CFB_T-second loop (6 fps, pixel-art cadence) and played back by blitting canvases.
+   Only the frame's border band is stored (4 strips), and same-size cards share one set of images.
+   CFB_A mirrors the cf* @keyframes in the CSS -- change both together. Periods are fitted to whole cycles of the
+   loop (within ~30% of the CSS speed); the sun spin uses its 8-fold symmetry. Any failure falls back to the
+   old CSS animation. */
+const CFB_T=4,CFB_K=24,CFB_CACHE=new Map(),CFB_HOSTS=new Set();
+const CFB_BZ={eio:[.42,0,.58,1],ein:[.42,0,1,1]};
+const CFB_A={
+  fl:{d:.5,alt:1,tf:'eio',box:1,p:{sx:[[0,1],[1,.92]],sy:[[0,.82],[1,1.12]],op:[[0,.75],[1,1]]}},
+  wv:{d:3.2,tf:'lin',da:'24 400',p:{dash:[[0,0],[1,-424]]}},
+  drop:{d:1.8,alt:1,tf:'eio',box:1,p:{ty:[[0,-1.5],[1,1.5]]}},
+  zz:{d:1.3,tf:'step',p:{op:[[0,1],[.4,.55],[.45,1],[.7,.7],[1,1]]}},
+  spk:{d:1.1,tf:'step',p:{op:[[0,1],[.12,1],[.13,0],[1,0]]}},
+  brz:{d:1.6,tf:'lin',p:{dash:[[0,0],[1,-60]]}},
+  curl:{d:1.4,alt:1,tf:'eio',box:1,p:{rot:[[0,-9],[1,9]]}},
+  leaf:{d:1.6,alt:1,tf:'eio',box:1,p:{rot:[[0,-9],[1,9]]}},
+  star:{d:1.7,tf:'eio',box:1,p:{op:[[0,.25],[.5,1],[1,.25]],sx:[[0,.6],[.5,1.1],[1,.6]],sy:[[0,.6],[.5,1.1],[1,.6]]}},
+  ray:{d:1.2,alt:1,tf:'eio',p:{op:[[0,.35],[1,1]]}},
+  glint:{d:3.6,tf:'lin',da:'14 600',p:{dash:[[0,0],[1,-614]]}},
+  peb:{d:2.2,tf:'ein',p:{op:[[0,0],[.1,1],[1,0]],ty:[[0,-2],[1,16]]}},
+  slab:{d:4,tf:'step',box:1,p:{tx:[[0,0],[.92,0],[.93,.6],[.96,-.5],[1,0]],ty:[[0,0],[.92,0],[.93,-.4],[.96,.5],[1,0]]}},
+  sun:{d:9,tf:'lin',box:1,spin:180,p:{}},
+  gdash:{d:2.4,tf:'lin',p:{dash:[[0,0],[1,-60]]}},
+  fog:{d:7,alt:1,tf:'eio',box:1,p:{tx:[[0,-6],[1,6]],ty:[[0,2],[1,-2]],sx:[[0,.92],[1,1.08]],sy:[[0,.92],[1,1.08]],op:[[0,.55],[1,.95]]}}};
+function cfbBez(x,b){let t=x;for(let i=0;i<10;i++){const it=1-t,f=3*b[0]*t*it*it+3*b[2]*t*t*it+t*t*t-x,dv=3*b[0]*it*it+6*(b[2]-b[0])*t*it+3*(1-b[2])*t*t;
+  if(Math.abs(f)<1e-5||!dv)break;t=Math.min(1,Math.max(0,t-f/dv));}const it=1-t;return 3*b[1]*t*it*it+3*b[3]*t*t*it+t*t*t;}
+/* the value of every animated property of class A at local animation time tau (seconds) */
+function cfbVals(A,tau){const n=Math.floor(tau/A.d);let p=tau/A.d-n;if(A.alt&&(n%2+2)%2===1)p=1-p;const o={};
+  for(const k in A.p){const kf=A.p[k];let i=0;while(i<kf.length-2&&p>kf[i+1][0])i++;const a=kf[i],b=kf[i+1];
+    const q=b[0]>a[0]?Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0]))):1;
+    const e=A.tf==='step'?(q>=1?1:0):A.tf==='lin'?q:cfbBez(q,CFB_BZ[A.tf]);o[k]=a[1]+(b[1]-a[1])*e;}return o;}
+/* bake one element at loop time t (0..T, or raw seconds when T is null) */
+function cfbApply(e,A,bb,d0,t,T){if(!A)return;let o;
+  if(A.spin!=null)o={rot:(T?t/T*A.spin:t*360/A.d)};
+  else{const P=A.d*(A.alt?2:1),c=T?Math.max(1,Math.round(T/P)):0;o=cfbVals(A,(T?t/T*c*P:t)+d0);}
+  let tr='';if(o.tx!=null||o.ty!=null)tr+=`translate(${(o.tx||0).toFixed(2)} ${(o.ty||0).toFixed(2)})`;
+  if(o.rot!=null)tr+=`rotate(${o.rot.toFixed(2)})`;if(o.sx!=null)tr+=`scale(${o.sx.toFixed(3)} ${o.sy.toFixed(3)})`;
+  if(tr){if(A.box&&bb)tr=`translate(${bb[0]} ${bb[1]})${tr}translate(${-bb[0]} ${-bb[1]})`;e.setAttribute('transform',tr);}
+  if(o.op!=null)e.setAttribute('opacity',o.op.toFixed(3));
+  if(o.dash!=null){if(A.da)e.setAttribute('stroke-dasharray',A.da);e.setAttribute('stroke-dashoffset',o.dash.toFixed(2));}}
+function cfbParts(sv){return [...sv.querySelectorAll('[class]')].map(e=>{const m=(e.getAttribute('class')||'').match(/(?:^|\s)cf-([a-z]+)/);const A=m&&CFB_A[m[1]];
+  if(!A)return null;let bb=null;if(A.box){try{const b=e.getBBox();bb=[+(b.x+b.width/2).toFixed(2),+(b.y+b.height/2).toFixed(2)];}catch(_){}}
+  const dm=(e.getAttribute('style')||'').match(/animation-delay:\s*(-?[\d.]+)s/);return {e,A,cls:m[1],bb,d0:dm?-parseFloat(dm[1]):0};}).filter(Boolean);}
+function cfbClean(e){e.removeAttribute('class');e.removeAttribute('style');}
+async function cfbBuild(sv,w,h){
+  const parts=cfbParts(sv);if(!parts.length)return null;
+  const sr=sv.getBoundingClientRect(),zk=(sr.width/w)||1;let out=0,inn=0;
+  parts.forEach(q=>{const r=q.e.getBoundingClientRect();const x0=(r.left-sr.left)/zk,y0=(r.top-sr.top)/zk,x1=(r.right-sr.left)/zk,y1=(r.bottom-sr.top)/zk;
+    const mg=.25*Math.min(40,Math.max(x1-x0,y1-y0))+3,dn=q.cls==='peb'?18:0;
+    out=Math.max(out,mg-x0,mg-y0,x1+mg-w,y1+mg+dn-h);
+    /* a line that runs round the whole frame: its depth is how far in from the edge it sits, plus its wiggle */
+    if(x1-x0>w*.6&&y1-y0>h*.6)inn=Math.max(inn,Math.max(x0,y0,w-x1,h-y1,0)+14);
+    else inn=Math.max(inn,Math.min(x1+mg,y1+mg+dn,w-x0+mg,h-y0+mg));});
+  const P=Math.ceil(Math.max(0,out))+1,B=Math.ceil(inn)+1,W=w+2*P,H=h+2*P,dpr=Math.min(1.5,window.devicePixelRatio||1); /* 1.5x: crisp enough for moving bits, ~half the memory of 2x */
+  const strips=(w>2*B+4&&h>2*B+4)?[[-P,-P,W,B+P],[-P,h-B,W,B+P],[-P,B,B+P,h-2*B],[w-B,B,B+P,h-2*B]]:[[-P,-P,W,H]];
+  const cl=sv.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('viewBox',`${-P} ${-P} ${W} ${H}`);
+  cl.setAttribute('width',W);cl.setAttribute('height',H);cl.removeAttribute('class');cl.removeAttribute('style');
+  const ce=[...cl.querySelectorAll('[class]')].filter(e=>/(?:^|\s)cf-([a-z]+)/.test(e.getAttribute('class')||'')&&CFB_A[(e.getAttribute('class').match(/(?:^|\s)cf-([a-z]+)/)||[])[1]]);
+  if(ce.length!==parts.length)return null;ce.forEach(cfbClean);
+  const tmp=document.createElement('canvas');tmp.width=Math.ceil(W*dpr);tmp.height=Math.ceil(H*dpr);const tc=tmp.getContext('2d');
+  const ser=new XMLSerializer(),frames=[];
+  for(let i=0;i<CFB_K;i++){const t=i*CFB_T/CFB_K;parts.forEach((q,j)=>cfbApply(ce[j],q.A,q.bb,q.d0,t,CFB_T));
+    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ser.serializeToString(cl));
+    await img.decode();tc.clearRect(0,0,tmp.width,tmp.height);tc.drawImage(img,0,0,tmp.width,tmp.height);
+    frames.push(strips.map(r=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(r[2]*dpr));c.height=Math.max(1,Math.round(r[3]*dpr));
+      c.getContext('2d').drawImage(tmp,Math.round((r[0]+P)*dpr),Math.round((r[1]+P)*dpr),c.width,c.height,0,0,c.width,c.height);return c;}));
+    await new Promise(r=>setTimeout(r,0));}
+  tmp.width=tmp.height=0;let by=0;frames.forEach(f=>f.forEach(c=>by+=c.width*c.height*4));return {strips,frames,dpr,by};}
+/* keep the stored frames under ~140 MB: drop least-recently-used sets that nothing on screen is playing */
+const CFB_CAP=140e6;
+async function cfbTrim(){try{const ent=[];for(const [k,pr] of CFB_CACHE)ent.push([k,await pr]);
+  const used=new Set();CFB_HOSTS.forEach(h=>{if(h.wrap.isConnected)used.add(h.fb);});
+  let tot=ent.reduce((a,e)=>a+((e[1]&&e[1].by)||0),0);
+  for(const [k,fb] of ent){if(tot<=CFB_CAP)break;if(fb&&used.has(fb))continue;CFB_CACHE.delete(k);
+    if(fb){tot-=fb.by;fb.frames.forEach(f=>f.forEach(c=>{c.width=c.height=0;}));}}}catch(e){}}
+let cfbRaf=0;
+function cfbTick(now){cfbRaf=0;const i=Math.floor(((now/1000)%CFB_T)/CFB_T*CFB_K)%CFB_K;
+  CFB_HOSTS.forEach(h=>{if(!h.wrap.isConnected){CFB_HOSTS.delete(h);return;}if(h.last===i)return;h.last=i;const f=h.fb.frames[i];
+    h.cx.forEach((x,j)=>{x.clearRect(0,0,x.canvas.width,x.canvas.height);x.drawImage(f[j],0,0);});});
+  if(CFB_HOSTS.size)cfbRaf=requestAnimationFrame(cfbTick);}
+/* ov = the .cmb-fr overlay; key = the cfSvg cache key; on = animations wanted */
+function cfbSync(ov,key,w,h,on){try{
+  let wr=ov.querySelector(':scope>.cf-fb');const sv=ov.querySelector(':scope>svg.cf-anim-l');
+  if(!on||!sv){if(wr)wr.remove();if(sv)sv.style.display='';return;}
+  if(wr&&wr.dataset.k===key)return;if(wr)wr.remove();sv.style.display='';
+  if(ov._cfbWant===key)return;ov._cfbWant=key;ov.classList.add('cf-baking'); /* hold the pose while the images are made */
+  let pr=CFB_CACHE.get(key);if(pr){CFB_CACHE.delete(key);CFB_CACHE.set(key,pr);} /* LRU touch */
+  else{pr=cfbBuild(sv,w,h).catch(e=>{console.warn('[combo flipbook]',e&&e.message);return null;});CFB_CACHE.set(key,pr);pr.then(()=>cfbTrim());}
+  pr.then(fb=>{if(ov._cfbWant!==key)return;ov._cfbWant=null;ov.classList.remove('cf-baking');
+    if(!fb||!ov.isConnected||ov.dataset.fk!==key||!ov.classList.contains('cmb-anim'))return;
+    const s2=ov.querySelector(':scope>svg.cf-anim-l');if(!s2||ov.querySelector(':scope>.cf-fb'))return;
+    const wrap=document.createElement('div');wrap.className='cf-fb';wrap.dataset.k=key;const cx=[];
+    fb.strips.forEach(r=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(r[2]*fb.dpr));c.height=Math.max(1,Math.round(r[3]*fb.dpr));
+      c.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;wrap.appendChild(c);cx.push(c.getContext('2d'));});
+    ov.appendChild(wrap);s2.style.display='none';CFB_HOSTS.add({wrap,cx,fb,last:-1});if(!cfbRaf)cfbRaf=requestAnimationFrame(cfbTick);});
+}catch(e){}}
+/* v1862: the Night fog -- two baked poses (each puff at both ends of its 7 s drift) cross-faded by CSS opacity,
+   which the browser composites without repainting. Replaces ~130 gradient ellipses animating every frame. */
+const CF_FOGB_CACHE=new Map();
+function cfbFog(fg,w,h){try{const k=w+'|'+h;let v=CF_FOGB_CACHE.get(k);
+  if(!v){const sv=fg.querySelector(':scope>svg');if(!sv)return;const parts=cfbParts(sv);if(!parts.length)return;
+    const pose=t=>{const cl=sv.cloneNode(true);const ce=[...cl.querySelectorAll('[class]')].filter(e=>/(?:^|\s)cf-fog(?:\s|$)/.test(e.getAttribute('class')||''));
+      if(ce.length!==parts.length)return null;parts.forEach((q,j)=>{cfbClean(ce[j]);cfbApply(ce[j],q.A,q.bb,q.d0,t,null);});return cl;};
+    const a=pose(0),b=pose(7);if(!a||!b)return;a.setAttribute('class','cf-fogA');b.setAttribute('class','cf-fogB');
+    v=a.outerHTML+b.outerHTML;if(CF_FOGB_CACHE.size>20)CF_FOGB_CACHE.clear();CF_FOGB_CACHE.set(k,v);}
+  fg.innerHTML=v;fg.dataset.b='1';}catch(e){}}
+const CF_FOG_CACHE=new Map();
+function cfFogSVG(w,h){const k=w+'|'+h;let v=CF_FOG_CACHE.get(k);if(v)return v;
+  const m=6,id='cfg'+(++CF_UID);
+  let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><clipPath id="${id}c"><rect x="${m}" y="${m}" width="${w-2*m}" height="${h-2*m}" rx="6"/></clipPath>
+    <radialGradient id="${id}"><stop offset="0" stop-color="#07030f" stop-opacity=".95"/><stop offset=".6" stop-color="#2a1656" stop-opacity=".55"/><stop offset=".85" stop-color="#6a4ac0" stop-opacity=".22"/><stop offset="1" stop-color="#6a4ac0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#${id}c)">`; /* v1858: only inside the frame line */
+  const band=22;
+  s+=`<rect x="${m}" y="${m}" width="${w-2*m}" height="${band}" fill="url(#${id}t)"/>`;
+  s+=`<rect x="${m}" y="${h-m-band}" width="${w-2*m}" height="${band}" fill="url(#${id}t)" transform="rotate(180 ${w/2} ${h-m-band/2})"/>`;
+  const step=38;let n=0;
+  const puff=(x,y)=>{const r=30+((n*37)%18);n++;
+    return `<ellipse class="cf-fog" style="animation-delay:-${((n*0.9)%7).toFixed(1)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r*1.5).toFixed(1)}" ry="${r}" fill="url(#${id})"/>`;};
+  for(let x=m+6;x<w-m;x+=step){s+=puff(x,m+6);s+=puff(x+step/2,h-m-6);}
+  for(let y=m+step;y<h-m-step/2;y+=step){s+=puff(m+5,y);s+=puff(w-m-5,y);}
+  const tn=Math.max(4,Math.round(w/130));
+  for(let i=0;i<tn;i++){const x0=m+(i+.5)*(w-2*m)/tn,hh=34+(i*13)%26,dir=i%2?1:-1,y0=h-m,y1=y0-hh;
+    s+=`<path class="cf-fog" style="animation-delay:-${(i*1.3).toFixed(1)}s" d="M${x0} ${y0}C${x0+dir*14} ${y0-hh*.35} ${x0-dir*16} ${y0-hh*.7} ${x0+dir*6} ${y1}" fill="none" stroke="#5a3aa8" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>`;
+    s+=`<path class="cf-fog" style="animation-delay:-${(i*1.3+2).toFixed(1)}s" d="M${x0+20} ${m}C${x0+20-dir*12} ${m+hh*.3} ${x0+20+dir*14} ${m+hh*.55} ${x0+20-dir*4} ${m+hh*.8}" fill="none" stroke="#4a2e90" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`;}
+  v=s+'</g></svg>';if(CF_FOG_CACHE.size>40)CF_FOG_CACHE.clear();CF_FOG_CACHE.set(k,v);return v;}
+function cfFogPut(host,on,w,h){let fg=host.querySelector(':scope>.cmb-fog');
+  if(!on){if(fg)fg.remove();return;}
+  if(!fg){fg=document.createElement('div');fg.className='cmb-fog';host.insertBefore(fg,host.firstChild);}
+  const k=w+'|'+h,an=(typeof fxOn==='function')?fxOn():true;
+  if(fg.dataset.k!==k||(!an&&fg.dataset.b)){fg.dataset.k=k;fg.innerHTML=cfFogSVG(w,h);delete fg.dataset.b;}
+  fg.classList.toggle('cmb-anim',an);if(an&&!fg.dataset.b)cfbFog(fg,w,h);} /* v1862: baked cross-fade */
 function cfPut(host,el,o,gkCls){if(!host)return;const w=host.offsetWidth|0,h=host.offsetHeight|0;if(w<8||h<8)return;
   const k=el+'|'+w+'|'+h+'|'+(o&&o.divine?1:0);let ov=host.querySelector(':scope>.cmb-fr');
   if(!ov){ov=document.createElement('div');ov.className='cmb-fr';host.appendChild(ov);}
   if(ov.dataset.k!==k){ov.dataset.k=k;ov.innerHTML=cfSvg(el,w,h,o);}
-  ov.classList.toggle('cmb-anim',(typeof fxOn==='function')?fxOn():true);host.classList.add(gkCls);}
-function cfOff(host,gkCls){if(!host)return;const ov=host.querySelector(':scope>.cmb-fr');if(ov)ov.remove();host.classList.remove(gkCls);}
+  const _an=(typeof fxOn==='function')?fxOn():true,_fk=el+'|'+w+'|'+h+'|'+(o&&o.small?1:0)+'|'+(o&&o.divine?1:0);ov.dataset.fk=_fk;
+  ov.classList.toggle('cmb-anim',_an);host.classList.add(gkCls);cfbSync(ov,_fk,w,h,_an); /* v1862: flipbook */
+  cfFogPut(host,el==='night'&&!(o&&o.small),w,h);} /* v1857 */
+function cfOff(host,gkCls){if(!host)return;const ov=host.querySelector(':scope>.cmb-fr');if(ov)ov.remove();cfFogPut(host,false); /* v1857 */host.classList.remove(gkCls);}
 function comboDivineOn(sd){const c=G.combo&&G.combo[sd];return !!(c&&c.n>0&&c.godJoined);} /* v1812: no DT gate */
 /* v1799: enemy plan badges (always on -- their order this round, for enemies that haven't acted) and step rings
    (the step(s) each unit made in its side's current combo; cleared on break) */
@@ -27438,6 +27698,9 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
     }
   }
   const _pk=perkHitMods(target,dmg,isEnemyAttacking);_bp+=_pk.pct; /* v1753: Tailwind, Meztli Ire, Stormborn */
+  /* v1855 [Genaro]: Mystical Shots / Death Screech no longer strip Chimalli -- 2x damage to it, the Night perk's rate.
+     The four handlers raise G._chimX2 around their hit loop. Max, not a stack: a Night caster stays at 2x. */
+  if(G._chimX2&&_pk.armX<PERK.ireChimalli)_pk.armX=PERK.ireChimalli;
   {const _ba=perkActor(isEnemyAttacking);if(_ba&&target&&!!_ba.isAlly!==!!target.isAlly)_bp+=actorBonusPct(_ba,dmgKindOf(isEnemyAttacking))+((dmgKindOf(isEnemyAttacking)==='special'||(dmgKindOf(isEnemyAttacking)==='strike'&&G._comboAct&&G._comboAct.strike))?comboDmgPct(_ba):0) /* v1840: Unbroken Chain strike */+comboBurstPct(_ba,dmgKindOf(isEnemyAttacking));} /* v1803: + combo burst */ /* v1792: + combo share */ /* Special/Strike Boost, Sun's Price, Ayotl, Ixtab */
   /* v981 Septic Claws: +5% per Poison stack on an enemy, every source (patron passive, player only). */
   if(!target.isAlly&&hasPassive('septicClaws')){const _pS=Math.min(4,target.poisonStacks||0);if(_pS>0)_bp+=0.05*_pS;}
@@ -27663,6 +27926,7 @@ function moveIsMagicForRecoil(actor){
 /* v850: isSpecial tells beginAllyAction which kind of move is being paid for. Defaults to false so
    any call site added later behaves like a strike (charges recoil) rather than silently exempting. */
 function beginAllyAction(actor,isSpecial){
+  G._allyCritAct=false; /* v1859 */
   /* v1397: player AoE / auto specials record what they hit, like enemy actions (v1396), so the arrows
      show every enemy struck. Single-target specials and Strike keep their hover arrow only. */
   G._taPreview=null;
@@ -28780,7 +29044,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
   renderRes('rb-battle');
   const isL2=G.layer===2;const isL3=G.layer===3;const isL4=G.layer===4;
   const layerName=layerDisplayName(G.layer); // v744
-  const bt=G.battleNum===8?t('ui.ban.boss',{name:(G._cipactliPhase?'Cipactli':G.layer===5?(G.l5BossChoice==='xiuhtecuhtli'?'Xiuhtecuhtli':'Malinalxochitl'):layerBossName(G.layer))}) /* v1399: ES */ /* v778: was a hand-kept chain with no L9 case, so it announced Xolotl; now from MICTLAN_LAYERS, and names Cipactli once the second wave is up */:G.battleNum===5?(G.layer===9?t('ui.ban.deadGods'):G.layer===5?t('ui.ban.rises',{name:'Tlacateocotl'}):G.layer===7?t('ui.ban.rises',{name:'Ometochtli'}):G.layer===6?t('ui.ban.shoreDemigods'):isL4?'Mictlampehecatl!':isL3?t('ui.ban.risePl',{name:isEs()?'Xiuhnel y Mimich':'Xiuhnel & Mimich'}):isL2?t('ui.ban.rises',{name:'Quinametzin'}):t('ui.ban.rises',{name:'Xochitonal'})):t('ui.ban.battle',{layer:layerName,n:G.battleNum})+(G.chosenDifficulty==='hard'?t('ui.ban.hard'):'');
+  const bt=G.battleNum===8?t('ui.ban.boss',{name:(G._cipactliPhase?'Cipactli':G.layer===5?(G.l5BossChoice==='xiuhtecuhtli'?'Xiuhtecuhtli':'Malinalxochitl'):layerBossName(G.layer))}) /* v1399: ES */ /* v778: was a hand-kept chain with no L9 case, so it announced Xolotl; now from MICTLAN_LAYERS, and names Cipactli once the second wave is up */:G.battleNum===5?(G.layer===9?t('ui.ban.deadGods'):G.layer===5?t('ui.ban.rises',{name:'Tlacateocotl'}):G.layer===7?t('ui.ban.rises',{name:'Ometochtli'}):G.layer===6?t('ui.ban.shoreDemigods'):isL4?'Mictlampehecatl!':isL3?t('ui.ban.risePl',{name:isEs()?'Xiuhnel y Mimich':'Xiuhnel & Mimich'}):isL2?t('ui.ban.rises',{name:'Quinametzin'}):t('ui.ban.rises',{name:'Xochitonal'})):t('ui.ban.battle',{layer:layerName,n:G.battleNum}); /* v1846 [Genaro]: every battle is Hard since v1809, so the [Hard]/[Difícil] tag said nothing */
   /* v1622: the layer's glyph leads the label (text goes in as a text node -- it was textContent before) */
   const _phSet=function(el){if(!el)return;el.innerHTML=mtlSym(G.layer,1,'ph-sym');el.appendChild(document.createTextNode(bt));};
   _phSet(document.getElementById('phase-ban'));
@@ -29821,6 +30085,7 @@ function endBattle(win){
           const cu=G.captured.find(c=>capKey(c)===key);
           if(cu){
             G.levels[key]=1;cu.level=1;markJoin(key,1); /* v1466: reborn at Lv1 -- milestones from scratch */
+            cu._reborn=true; /* v1854: Rebirth discount on level-ups (lvCost; Guardians excluded there) */
             if(G.unitHpRatio)delete G.unitHpRatio[key];if(G.unitHpOverride)delete G.unitHpOverride[key]; // v514: reborn = whole
             delete G.surge[key];ensureSurge(key);grantBonusSurges(key,3);
             if(typeof getMaxAllies==='function'&&G.deplSel.length<getMaxAllies()&&!G.deplSel.includes(key))G.deplSel.push(key);
@@ -29837,6 +30102,7 @@ function endBattle(win){
           }else{
             rosterEntry={...cl.base,id:captureId,_captureId:captureId,baseId:cl.base.id};
           }
+          rosterEntry._reborn=true; /* v1854: Rebirth discount on level-ups (lvCost; Guardians excluded there) */
           G.captured.push(rosterEntry);
           G.levels[captureId]=1;markJoin(captureId,1);
           ensureSurge(captureId);grantBonusSurges(captureId,3);
@@ -32859,7 +33125,7 @@ function renderAltar(){
   // First-time spare tutorial
   if(G.dte&&G.dte.godlyCompassion&&!hasV('spare_intro_seen')){
     markV('spare_intro_seen');
-    setTimeout(()=>showMo('🕊',t('ui.spareUnlock.title'),
+    setTimeout(()=>showMo('',t('ui.spareUnlock.title'), /* v1852: no dove */
       '<div style="font-size:13px;line-height:1.7;color:var(--td)">'+t('ui.spareUnlock.body',{fl:'<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>',bl:'<svg class="tl tl-blood"><use href="#tl-blood"/></svg>',ca:'<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg>'})+'</div>',
       [{label:t('ui.common.understood'),fn:()=>{}}]),200);
   }
@@ -34567,11 +34833,11 @@ const VSP=(function(){
     if(t>.9&&t<.96)A.shakeAll(1.8);
     A.foes.forEach((T,fi)=>{const [tx]=CC(T);shardRing(T,P(t,.92,1.5),f);impact('fire',tx,T.y+T.h-8,P(t,.95,1.6),f*.8,fi*4);});}};
   const AB=fi=>.62+Math.min(fi,5)*.12;
-  D.g_amimitl={dur:1.85,durFor:S=>AB(Math.max(1,(S.foes||[]).length)-1)+.7,beat:(i,fi)=>AB(fi),draw(A,f){const t=A.t,[cx,cy]=CC(A.caster);
-    A.off(0,2*bell(P(t,0,.35)));const dr=P(t,0,.35);if(dr<1){line(cx-8,cy-10,cx-8,cy+6,'#c8a070',f,1.5);line(cx-8,cy-10,cx-8-dr*5,cy-2,'#e8f6ff',f);line(cx-8-dr*5,cy-2,cx-8,cy+6,'#e8f6ff',f);}
+  D.g_amimitl={ /* v1856 [Genaro]: Day -- gold/sun palette (was water blues) */dur:1.85,durFor:S=>AB(Math.max(1,(S.foes||[]).length)-1)+.7,beat:(i,fi)=>AB(fi),draw(A,f){const t=A.t,[cx,cy]=CC(A.caster);
+    A.off(0,2*bell(P(t,0,.35)));const dr=P(t,0,.35);if(dr<1){line(cx-8,cy-10,cx-8,cy+6,'#c8a070',f,1.5);line(cx-8,cy-10,cx-8-dr*5,cy-2,'#fff4cc',f);line(cx-8-dr*5,cy-2,cx-8,cy+6,'#fff4cc',f);}
     A.foes.forEach((T,fi)=>{const [tx,ty]=CC(T),b=AB(fi),v=P(t,b-.32,b);
-      if(v>0&&v<1){const [x,y]=arcPt(cx,cy-6,tx,ty,E3(v),30),[x2,y2]=arcPt(cx,cy-6,tx,ty,Math.max(0,E3(v)-.06),30);line(x2,y2,x,y,'#cfe8ff',f,2);disc(x,y,2.2,'#6ab8ff',f*.6);
-        for(let k=1;k<6;k++){const [x3,y3]=arcPt(cx,cy-6,tx,ty,Math.max(0,E3(v)-k*.05),30);px(x3,y3,1,1,'#9ad0ff',f*(1-k/6));}}
+      if(v>0&&v<1){const [x,y]=arcPt(cx,cy-6,tx,ty,E3(v),30),[x2,y2]=arcPt(cx,cy-6,tx,ty,Math.max(0,E3(v)-.06),30);line(x2,y2,x,y,'#ffe08a',f,2);disc(x,y,2.2,'#f0a020',f*.6);
+        for(let k=1;k<6;k++){const [x3,y3]=arcPt(cx,cy-6,tx,ty,Math.max(0,E3(v)-k*.05),30);px(x3,y3,1,1,'#ffc850',f*(1-k/6));}}
       const sv=P(t,b,b+.48);if(sv>0&&sv<1){shardRing(T,sv,f);impact('thunder',tx,ty,sv,f*.8,fi*7);}
       if(Math.abs(t-b)<.04)A.shake(fi,1.3);});}};
   const TB=i=>.66+i*.16;
@@ -34751,7 +35017,7 @@ class LayerFx{
       this.events.push({k:'hb',x:Math.random()<.5?-4:w+4,y:rnd(h*.1,h*.7),tx:rnd(w*.1,w*.9),ty:rnd(h*.1,h*.7),hold:0,age:0,life:25,trail:[]});}
     if(P.eyes&&this.events.filter(e=>e.k==='eyes').length<P.eyes.max&&Math.random()<.012){
       const L=Math.random()<.5;this.events.push({k:'eyes',x:L?rnd(2,w*.2):w-rnd(6,w*.2),y:rnd(h*.15,h*.85),age:0,life:rnd(2.5,4.5),blink:rnd(.8,1.6)});}
-    if(this.cine){this.cine.t+=dt;if(this.cine.t>=this.cine.dur){spClearShake(this.cine);this.cine=null;}}
+    if(this.cine){this.cine.t+=dt*(this.cine.sp||1);if(this.cine.t>=this.cine.dur){spClearShake(this.cine);this.cine=null;}}
     /* Cipactli: the mouths at its joints open and snap shut along the edges */
     if(P.maws){this.nextMaw=(this.nextMaw??1)-dt;if(this.nextMaw<=0){this.nextMaw=rnd(...P.maws.every);const e=(Math.random()*3)|0;
       this.events.push({k:'maw',x:e===0?6:e===1?w-6:rnd(w*.15,w*.85),y:e===2?h-6:rnd(h*.25,h*.8),age:0,life:1.2});}}
@@ -34930,7 +35196,14 @@ class LayerFx{
         ctx.globalAlpha=f*.3;ctx.fillStyle=(P.eyes&&P.eyes.col)||'#ffcf3a';ctx.fillRect((e.x|0)-1,(e.y|0)-1,8,3);
         ctx.globalAlpha=f;ctx.fillStyle=(P.eyes&&P.eyes.col)||'#ffd84a';ctx.fillRect(e.x|0,e.y|0,2,1);ctx.fillRect((e.x|0)+4,e.y|0,2,1);ctx.fillStyle='#1a1000';ctx.fillRect((e.x|0)+1,e.y|0,1,1);ctx.fillRect((e.x|0)+5,e.y|0,1,1);}
     }
-    {const fc=this.fgCtx||ctx;if(this.fgCtx)this.fgCtx.clearRect(0,0,this.w,this.h);if(this.cine){this.drawCine(fc);const b=this.clearBand;if(this.fgCtx&&b)fc.clearRect(0,b[0],this.w,b[1]-b[0]);}} /* v1479: the boss's greca plate band stays clear */
+    {const fc=this.fgCtx||ctx;
+      /* v1864 [Genaro: choppy in fullscreen on Safari, worst on the battle preview]: the top canvas (#mfx-fg, full screen, above
+         everything) was wiped EVERY frame although only boss entrances ever draw on it, so the browser re-composited a full-screen
+         layer 60x a second for nothing -- a cost that grows with screen area. Now it is only wiped after it was drawn on, and it is
+         hidden (visibility) whenever no entrance is playing. */
+      if(this.fgCtx){if(this._fgD){this.fgCtx.clearRect(0,0,this.w,this.h);this._fgD=false;}
+        const sh=!!this.cine;if(this.fg&&this._fgV!==sh){this._fgV=sh;this.fg.style.visibility=sh?'visible':'hidden';}}
+      if(this.cine){this.drawCine(fc);if(this.fgCtx)this._fgD=true;const b=this.clearBand;if(this.fgCtx&&b)fc.clearRect(0,b[0],this.w,b[1]-b[0]);}} /* v1479: the boss's greca plate band stays clear */
     ctx.globalAlpha=1;
   }
   /* Entrances and signatures. Full strength in every mode: these are the one-second moments. */
@@ -35178,7 +35451,7 @@ function tick(dt){
   for(let _i=0;_i<_ns;_i++){fx.step(MFX_STEP);if(S.old)S.old.step(MFX_STEP);}
   /* v1666: while a special's cinematic plays, the action hold (capture window, next actor) can't end before it does --
      on slow frames its clock runs behind real time */
-  try{const _C=fx.cine;if(_C&&S.rec&&S.rec.cine===_C){const _u=performance.now()+Math.max(0,_C.dur-_C.t)*1000+150;if(!(window._mfxHoldUntil>=_u))window._mfxHoldUntil=_u;}}catch(_e){}
+  try{const _C=fx.cine;if(_C&&S.rec&&S.rec.cine===_C){const _u=performance.now()+Math.max(0,_C.dur-_C.t)*1000/(_C.sp||1)+150;if(!(window._mfxHoldUntil>=_u))window._mfxHoldUntil=_u;}}catch(_e){}
   fx.draw();
   if(S.old){S.oldT+=dt;S.old.fade=Math.max(0,1-S.oldT/.9);S.old.draw();if(S.oldT>=.9)S.old=null;}
 }
@@ -35281,22 +35554,23 @@ window.MFX={
     if(!k||!S.fx||MFX_REDUCE||!S.on||!bg)return;
     if(S.entScr)return; /* never over a boss entrance */
     const D=(SPECIALS[k]&&(SPECIALS[k].durPre?SPECIALS[k].durPre(caster):SPECIALS[k].dur))||(k==='roll'?1.6:k==='harvest'?2.3:1.5); /* v1678: durPre */
-    window._mfxHoldUntil=performance.now()+D*1000+150;
-    setTimeout(mfxRerender,Math.round(D*1000)+40); /* v1518: final status pips as the special ends */
-    const rec={k,caster,side,hits:[],heals:[],t0:performance.now(),started:false,primary:ft&&ft.id,
+    const _sp=window._mfxSpeed||1; /* v1850: Belic Rush plays cinematics faster */
+    window._mfxHoldUntil=performance.now()+D*1000/_sp+150;
+    setTimeout(mfxRerender,Math.round(D*1000/_sp)+40); /* v1518: final status pips as the special ends */
+    const rec={k,caster,side,sp:_sp,hits:[],heals:[],t0:performance.now(),started:false,primary:ft&&ft.id,
       targets:Array.isArray(tgts)?tgts.filter(e=>e&&e.currentHp>0).map(e=>e.id):null}; /* v1566: the special's real target list */
     /* a physical single-target special lunges first: the game delays the main target's hit (_fxDelayMap) while splash
        hits land at once -- that pending entry IS the main target */
     if(!rec.primary&&G._fxDelayMap){const pk=Object.keys(G._fxDelayMap).find(id=>G._fxDelayMap[id]>0);if(pk)rec.primary=pk;}S.rec=rec;
     const g=G,my=side==='p'?g.units:g.enemies,their=side==='p'?g.enemies:g.units;
     const go=()=>{if(rec.started||S.rec!==rec)return;rec.started=true;if(!S.fx)return;
-      if(k==='roll'){S.fx.play('roll',{res:g._mfxRoll||1});setTimeout(()=>{if(S.fx&&S.fx.cine&&S.fx.cine.k==='roll')MFX.rollHits(rec.hits.map(h=>h.uid),g._mfxRoll||1);},560);return;}
+      if(k==='roll'){S.fx.play('roll',{res:g._mfxRoll||1});if(S.fx.cine)S.fx.cine.sp=rec.sp;setTimeout(()=>{if(S.fx&&S.fx.cine&&S.fx.cine.k==='roll')MFX.rollHits(rec.hits.map(h=>h.uid),g._mfxRoll||1);},Math.round(560/rec.sp));return;}
       if(k==='harvest'){const sx=S.fx.w/(bg.clientWidth||1),sy=S.fx.h/(bg.clientHeight||1),spots=[];
         (rec.heals.length?rec.heals.map(h=>h.uid):my.filter(u=>u.currentHp>0).map(u=>u.id)).forEach(u=>{const el=cardEl(u);if(!el)return;const r=el.getBoundingClientRect();if(r.width)spots.push([(r.left+r.width/2)*sx,(r.bottom-4)*sy]);});
-        S.fx.play('harvest',{spots});return;}
-      S.fx.play(k);const C=S.fx.cine;if(!C)return;C.spec=buildSpec(rec,my,their);rec.cine=C;
+        S.fx.play('harvest',{spots});if(S.fx.cine)S.fx.cine.sp=rec.sp;return;}
+      S.fx.play(k);const C=S.fx.cine;if(!C)return;C.sp=rec.sp;C.spec=buildSpec(rec,my,their);rec.cine=C;
       /* v1678: vassal/Guardian specials size themselves to the real hit count */
-      if(SPECIALS[k]&&(SPECIALS[k].durFor||rec._vEnd)){try{const nd=Math.max(SPECIALS[k].durFor?SPECIALS[k].durFor(C.spec,rec):C.dur,rec._vEnd||0);if(nd>0){C.dur=nd;const hu=rec.t0+nd*1000+150;if(!(window._mfxHoldUntil>hu))window._mfxHoldUntil=hu;}}catch(_e){}}};
+      if(SPECIALS[k]&&(SPECIALS[k].durFor||rec._vEnd)){try{const nd=Math.max(SPECIALS[k].durFor?SPECIALS[k].durFor(C.spec,rec):C.dur,rec._vEnd||0);if(nd>0){C.dur=nd;const hu=rec.t0+nd*1000/(rec.sp||1)+150;if(!(window._mfxHoldUntil>hu))window._mfxHoldUntil=hu;}}catch(_e){}}};
     const HEALISH=new Set(['ophidian','filth','steam','sustenance','harvest','peyote']);
     if(HEALISH.has(k)||k==='roll'||(SPECIALS[k]&&SPECIALS[k].healish))setTimeout(go,0);
     else{let n=0;const poll=()=>{if(rec.started)return;if(rec.hits.length||(rec.qhits&&rec.qhits.length)||(rec.att&&rec.att.length)||n++>=10)go();else setTimeout(poll,50);};setTimeout(poll,0);}}, /* v1568: attempts count too */
@@ -35328,7 +35602,7 @@ window.MFX={
     /* v1678: a vassal/Guardian cinematic always runs past its last numbered beat (random-target moves can land more hits
        than the cine was first sized for). Heal numbers pop at once, so they are not pulled 200ms early. */
     if(_vs){rec._vEnd=Math.max(rec._vEnd||0,T2+(SPECIALS[k].tail||.62));if(rec.cine&&rec.cine.dur<rec._vEnd)rec.cine.dur=rec._vEnd;}
-    return Math.max(0,rec.t0+T2*1000-(_vs&&isHeal?0:200)-performance.now());}, /* the game's own pop lands ~200ms after animateHit */
+    return Math.max(0,rec.t0+T2*1000/(rec.sp||1)-(_vs&&isHeal?0:200)-performance.now());}, /* the game's own pop lands ~200ms after animateHit */
   _hit(uid,dmg,isHeal,isCrit){const rec=S.rec;if(!rec||performance.now()-rec.t0>2500)return;
     (isHeal?rec.heals:rec.hits).push({uid,dmg,crit:!!isCrit});
     if(!isHeal&&rec.cine&&S.fx&&S.fx.cine===rec.cine){const S2=rec.cine.spec;let i=S2.foes.findIndex(r=>r.uid===uid);
@@ -35462,6 +35736,8 @@ body.bbg-on #screen-deploy .choice-card>div:not(.ec-row){text-shadow:0 1px 0 #12
 body.bbg-on #screen-deploy :is(#deploy-title,#deploy-title + p,#chosen-banner,#step-choice>p){text-shadow:0 1px 0 #120d0a,0 0 5px #120d0a,0 0 5px #120d0a,0 0 9px #120d0a}
 #battle-bg.on{opacity:1;visibility:visible;transition:opacity .3s ease,filter .25s ease}
 #battle-bg video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+body.pf-novid #battle-bg video,body.pf-nobg #battle-bg,body.pf-nomfx #mfx-bg,body.pf-nomfx #mfx-fg,body.pf-nocmb .cmb-fr,body.pf-nocmb .cmb-fog{display:none!important} /* v1863: perf meter switches */
+body.pf-notxs *{text-shadow:none!important}
 #battle-bg.ent{filter:brightness(.2)} /* a boss entrance dims the whole battle; the scene dims with it */
 body.cap-focus #battle-bg{filter:grayscale(1) brightness(.45)}
 body.bbg-on #screen-battle .action-msg{text-shadow:0 1px 0 #120d0a,0 0 5px #120d0a,0 0 5px #120d0a,0 0 9px #120d0a} /* v1694: the action message sits directly on the scene */
@@ -35914,7 +36190,7 @@ window.retasRender=function(hostId){
   const total=list.length+(p.saved?0:1);const rank=rankOf(list,mine||p);
   let left='<div class="rt-pane" style="text-align:center"><div class="rt-cap" style="font-size:12px">'+L('TU MARCA','YOUR MARK')+'</div>'
     +'<div class="rt-mark" style="font-size:60px">'+(p.c?'★ ':'')+markOf(p)+'</div>'
-    +'<div class="rt-sub" style="font-size:14px">'+(p.c?L('¡Cruzaste todo el Mictlán!','You crossed all of Mictlan!'):L('Capa ','Layer ')+p.l+' · '+L('Batalla ','Battle ')+p.b+L(' de ',' of ')+PER_LAYER+(layerName(p.l)?' · '+esc(layerName(p.l)):''))+'</div>'
+    +'<div class="rt-sub" style="font-size:14px">'+(p.c?L('¡Cruzaste todo el Mictlán!','You crossed all of Mictlan!'):L('Nivel ','Layer ') /* v1847 [Genaro]: Spanish says niveles, not capas */+p.l+' · '+L('Batalla ','Battle ')+p.b+L(' de ',' of ')+PER_LAYER+(layerName(p.l)?' · '+esc(layerName(p.l)):''))+'</div>'
     +'<div class="rt-sub" style="font-size:14px;color:#60c0ff;margin:.15rem 0 .6rem">'+(p.t|0)+' ✦ TEOTL '+L('en esta partida','this run')+'</div>';
   if(!p.saved){
     left+='<div style="font-size:13px;color:#a08040;margin-bottom:.3rem">'+L('Tu nombre para la tabla','Your name for the leaderboard')+'</div>'
