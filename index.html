@@ -8938,7 +8938,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1877'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1878'; // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -21224,6 +21224,15 @@ function healBonusPP(caster){
   if(caster&&caster.isAlly===false)return (G.enemies||[]).some(e=>e.pk==='potentTreatment')?0.10:0;
   return hasPassive('potentTreatment')?0.10:0; // v702: was G.god.pk=== — ignored Sacred Oblation
 }
+/* v1878 [Genaro]: the action panel's HEAL chip showed the template's base % and ignored Potent Treatment,
+   which these handlers add to the base (healBonusPP). Ally panel only; codex/Amoxtli text keeps the base. */
+const POTENT_HEAL_KEYS=new Set(['ophidianMother','holyHarvest','sheWhoEatsFilth','forkedJolt','tlalliSteam','peyoteConcoction','Folk Remedy','Pulque Mending']);
+function potentHealHtml(html,key,actor){
+  if(!html||!actor||actor.isAlly===false||!POTENT_HEAL_KEYS.has(key))return html;
+  const pp=healBonusPP(actor);if(!(pp>0))return html;
+  const lbl=_sfL('heal');
+  return String(html).replace(new RegExp('(<b>'+lbl+'</b>)(\\d+(?:\\.\\d+)?)%'),function(m,b,n){return b+(Math.round((parseFloat(n)+pp*100)*10)/10)+'%';});
+}
 function lifestealMult(){return hasPassive('potentTreatment')?1.10:1.0;} // v702: oblation-aware
 function buffDur(unit){return (unit&&unit.isAlly!==false&&hasPassive('potentTreatment'))?5:4;} // v702: oblation-aware
 function applyAtkBuff(unit,stacks){
@@ -23301,7 +23310,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;
     const mults=[0,0,1.1,1.3,1.6,1.8,3.0];const hits=[0,0,1,2,3,0,0];
     addLog(isEs()?`<span class="log-ab">🎭 Apuesta de Patolli — ¡sacó <strong>${roll}</strong>!</span>`:`<span class="log-ab">🎭 Patolli Gamble — rolled <strong>${roll}</strong>!</span>`);
     if(roll===1){
-      ae.forEach(e=>{const h=applyArmorDamage(e,1,false);if(h>0){e.currentHp=Math.max(0,e.currentHp-h);animateHit(e.id,h,false,rollCrit._lc);refreshCaptureTargets();if(e.currentHp<=0)handleDeath(e);}});
+      ae.forEach(e=>{G._noDmgBucket=true;let h;try{h=applyArmorDamage(e,1,false);}finally{G._noDmgBucket=false;}if(h>0){e.currentHp=Math.max(0,e.currentHp-h);animateHit(e.id,h,false,rollCrit._lc);refreshCaptureTargets();if(e.currentHp<=0)handleDeath(e);}});
       addLog(isEs()?`<span class="log-ab">🎭 Tiro fallido — ¡1 de daño a todos los enemigos!</span>`:`<span class="log-ab">🎭 A dud — 1 damage to all enemies!</span>`);
       renderBattle();
     }else if(roll<=4){
@@ -25706,7 +25715,7 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;
     addLog(isEs()?`<span class="log-ab">🎭 Apuesta de Patolli — ¡sacó <strong>${roll}</strong>!</span>`:`<span class="log-ab">🎭 Patolli Gamble — rolled <strong>${roll}</strong>!</span>`);
     const _pgHits=[]; /* v1491: one entry per hit, in order, for the confetti bursts */
     if(roll===1){
-      aa.forEach(a=>{const h=applyArmorDamage(a,1,true);_pgHits.push(a.id);if(h>0){a.currentHp=Math.max(0,a.currentHp-h);G._animQueue.push({uid:a.id,dmg:h,isHeal:false,isCrit:rollCrit._lc});onHitContact(u,a);if(a.currentHp<=0)handleDeath(a);}});
+      aa.forEach(a=>{G._noDmgBucket=true;let h;try{h=applyArmorDamage(a,1,true);}finally{G._noDmgBucket=false;}_pgHits.push(a.id);if(h>0){a.currentHp=Math.max(0,a.currentHp-h);G._animQueue.push({uid:a.id,dmg:h,isHeal:false,isCrit:rollCrit._lc});onHitContact(u,a);if(a.currentHp<=0)handleDeath(a);}});
     }else if(roll<=4){
       const n=hits[roll];
       for(let i=0;i<n;i++){
@@ -27881,7 +27890,7 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
   if(!isEnemyAttacking&&!target.isAlly&&G._actingAllyElem==='night'){const _sd=getOfferingEffects().statusDmgPerStatus||0;if(_sd>0){const _n=statusCount(target);if(_n>0)_bp+=_sd*_n;}}
   /* v1012 Popocatepetl Ashes: specials that apply Lethargy. */
   if(!isEnemyAttacking&&!target.isAlly&&G._actingAllyLethSpec){const _ld=getOfferingEffects().lethargySpecDmg||0;if(_ld>0)_bp+=_ld;}
-  if(_bp!==0&&dmg>0)dmg=Math.max(1,Math.round(dmg*(1+_bp)));
+  if(_bp!==0&&dmg>0&&!G._noDmgBucket)dmg=Math.max(1,Math.round(dmg*(1+_bp))); /* v1878 [Genaro]: Patolli roll 1 stays a flat 1 -- no offerings/combo */
   target._armorJustBroke=false; // v327: reset per hit — see shatter branch below
   if((target.armor||0)>0){
     if(_pk.armX>1)ireChimalliFx(target.id); /* v1755 */
@@ -29755,7 +29764,7 @@ function renderActionPanel(){
        Spanish, then switched to English -> Spanish description). Read the live MINIBOSS_CAP_STATS copy
        first, which i18nExpandProse rewrites on every language change; same priority as liveAd(). */
     const _mcs=(!gd&&typeof MINIBOSS_CAP_STATS!=='undefined'&&!actor.isMiniBoss&&!actor.isBoss)?MINIBOSS_CAP_STATS[_bid]:null;
-    const specDesc=(!gd&&isTlaloqueUnit(actor)&&typeof liveAd==='function'&&liveAd(actor))||(_mcs&&_mcs.ad)||(_tpl&&_tpl.ad)||actor.ad; /* v1715 [Genaro]: a summoned Tlaloque read the raw '1.3×MAG' here -- liveAd builds its structured text, with Tlaloque Tamales' 1.6x */
+    const specDesc=potentHealHtml((!gd&&isTlaloqueUnit(actor)&&typeof liveAd==='function'&&liveAd(actor))||(_mcs&&_mcs.ad)||(_tpl&&_tpl.ad)||actor.ad,gd?gd.ak:actor.ability,actor); /* v1878: + Potent Treatment */ /* v1715 [Genaro]: a summoned Tlaloque read the raw '1.3×MAG' here -- liveAd builds its structured text, with Tlaloque Tamales' 1.6x */
     const isAoe=isAoeOrAutoSpecial(actor);
     const _aoeCapN=aoeCapFor(actor);const _aoeLbl=_aoeCapN?(' '+_aoeCapN+' targets'):(isAoe?' AoE':'');
     const ae=G.enemies.filter(u=>u.currentHp>0&&!G.captureProcessed.has(u.id));
@@ -29980,7 +29989,7 @@ function renderActionPanel(){
         if(!(actor.isGod&&G._oblationAk&&actor.id===('god_'+G.god?.id)))return '';
         const _og=(typeof GODS!=='undefined')?GODS.find(g=>g.id===G._oblationGodId):null;
         const _oName=(_og&&_og.ability)||G._oblationAbility||'';
-        const _oDesc=(_og&&_og.ad)||G._oblationAd||'';
+        const _oDesc=potentHealHtml((_og&&_og.ad)||G._oblationAd||'',G._oblationAk,actor); /* v1878 */
         if(!_oDesc)return '';
         return `<div class="dk-pane" data-dk="obl" style="color:#b09ad0">${_oDesc}</div>`; /* v1544: name is on its button */
       })()}
