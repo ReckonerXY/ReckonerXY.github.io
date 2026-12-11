@@ -8534,11 +8534,29 @@ function showContact(){
   showMo('✉',t('ui.contact.title'),t('ui.contact.body'),
     [{label:t('ui.common.close'),fn:()=>{}}]); /* v1399: ES */
 }
+function _dtCenterHub(){
+  const h=document.getElementById('tree-hub-node');if(!h||!h.ownerSVGElement)return;
+  const se=document.scrollingElement||document.documentElement;
+  let e=h.ownerSVGElement.parentElement;
+  while(e){
+    const r=(h.querySelector('rect')||h).getBoundingClientRect();if(!r.width&&!r.height)return;
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const isDoc=e===se,cs=getComputedStyle(e);
+    const er=isDoc?{left:0,top:0}:e.getBoundingClientRect();
+    const vw=isDoc?innerWidth:e.clientWidth,vh=isDoc?innerHeight:e.clientHeight;
+    if(e.scrollWidth>e.clientWidth+1&&(isDoc||/auto|scroll/.test(cs.overflowX)))e.scrollLeft+=Math.round(cx-(er.left+(isDoc?0:e.clientLeft)+vw/2));
+    if(e.scrollHeight>e.clientHeight+1&&(isDoc||/auto|scroll/.test(cs.overflowY)))e.scrollTop+=Math.round(cy-(er.top+(isDoc?0:e.clientTop)+vh/2));
+    if(isDoc)break;
+    e=e.parentElement||null;
+  }
+}
 function showDivTree(){
   document.getElementById('div-teotl-count').textContent=DT.teotl;
   showScr('screen-divinity');
   renderDivTree();
-  setTimeout(()=>{const _hub=document.getElementById('tree-hub-node');if(_hub&&_hub.scrollIntoView)_hub.scrollIntoView({block:'center',inline:'center',behavior:'auto'});},50);
+  /* v1903: Safari's scrollIntoView on the SVG hub <g> did not scroll the outer page scroller, so the
+     tree opened with the hub below the fold. Centre it by hand on every scroll ancestor instead. */
+  setTimeout(_dtCenterHub,50);setTimeout(_dtCenterHub,300);
   // First-ever DT visit intro popup
   if(!V['divtree_intro_seen']){
     V['divtree_intro_seen']='1';saveV();
