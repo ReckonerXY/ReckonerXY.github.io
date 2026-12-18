@@ -4490,13 +4490,13 @@ Object.assign(T_EN,{
   'ui.unlock.heAnswer':'He will answer as your <strong style="color:#d4af37">Patron God</strong> in future runs.',
   'ui.unlock.banner':'<strong>New Patron Unlocked</strong> — {name}, {flavor} joins the pantheon!',
   'ui.unlock.bannerF':'<strong>New Patron Unlocked</strong> — {name}, {flavor} joins the pantheon!',
-  'ui.unlock.btn.drinkDeep':'Drink Deep',
+  'ui.unlock.btn.drinkDeep':'Drink Deep','ui.unlock.btn.net':'Cast the Net', /* v1943 */
   'ui.unlock.btn.mountain':'Feel the Mountain Shake',
   'ui.unlock.btn.butterfly':'The Butterfly Spreads Her Wings',
   'ui.unlock.btn.flower':'Take the Flower',
   'ui.unlock.btn.sun':'Embrace the Sun',
   'ui.unlock.btn.hunt':'Claim the Hunt',
-  'ui.unlock.btn.soBeIt':'☠ So be it',
+  'ui.unlock.btn.soBeIt':'So be it',
   'ui.unlock.btn.blessing':'Receive Her Blessing',
   'ui.unlock.btn.remedy':'Take the Remedy',
   'ui.unlock.btn.steam':'Sit in the Steam',
@@ -5733,13 +5733,13 @@ Object.assign(T_ES,{
   'ui.unlock.heAnswer':'Responderá como tu <strong style="color:#d4af37">Dios patrón</strong> en futuras partidas.',
   'ui.unlock.banner':'<strong>Nuevo patrón desbloqueado</strong> — ¡{name}, {flavor}, se une al panteón!',
   'ui.unlock.bannerF':'<strong>Nueva patrona desbloqueada</strong> — ¡{name}, {flavor}, se une al panteón!',
-  'ui.unlock.btn.drinkDeep':'Bebe a fondo',
+  'ui.unlock.btn.drinkDeep':'Bebe a fondo','ui.unlock.btn.net':'Lanza la red', /* v1943 */
   'ui.unlock.btn.mountain':'Siente temblar la montaña',
   'ui.unlock.btn.butterfly':'La mariposa extiende sus alas',
   'ui.unlock.btn.flower':'Toma la flor',
   'ui.unlock.btn.sun':'Abraza al sol',
   'ui.unlock.btn.hunt':'Reclama la cacería',
-  'ui.unlock.btn.soBeIt':'☠ Que así sea',
+  'ui.unlock.btn.soBeIt':'Que así sea',
   'ui.unlock.btn.blessing':'Recibe su bendición',
   'ui.unlock.btn.remedy':'Toma el remedio',
   'ui.unlock.btn.steam':'Siéntate en el vapor',
@@ -9241,7 +9241,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1942'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1944'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -29107,7 +29107,7 @@ function handleDeath(dead){
     if(dead.id.startsWith('boss_tonatiuh')){
       if(!tonatiuhUnlocked()){
         V['tonatiuh_unlocked']=true;saveV();
-        setTimeout(()=>showMo('☀️',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0"><div style="${godIconHtml(GODS.find(g=>g.id==='tonatiuh')||{id:'tonatiuh',icon:'☀️',name:'tonatiuh'},56)}<div style="font-size:16px;font-weight:600;color:#ffd060;margin-bottom:.25rem">Tonatiuh</div><div style="font-size:12px;color:#c09030;margin-bottom:.75rem">${flavorDisp({flavor:'Shining God of the Fifth Sun'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.sun'),fn:()=>{}}]),400);
+        setTimeout(()=>showMo('☀️',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'tonatiuh',icon:'☀️',name:'Tonatiuh',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#ffd060;margin:.5rem 0 .25rem">Tonatiuh</div><div style="font-size:12px;color:#c09030;margin-bottom:.75rem">${flavorDisp({flavor:'Shining God of the Fifth Sun'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.sun'),fn:()=>{}}]),400);
       }else{const _fp=eventBossFlowers(50);notify(t('ui.msg.godPleased',{icon:'☀️',god:'Tonatiuh',n:_fp}),'#ffd060');}
     }
     if(dead.id.startsWith('boss_patecatl')){ // v336: Apothecary challenge win
@@ -29189,7 +29189,7 @@ function handleDeath(dead){
     if(dead.id.startsWith('boss_mixcoatl')){
       if(!mixcoatlUnlocked()){
         V['mixcoatl_unlocked']=true;saveV();
-        setTimeout(()=>showMo('🏹',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0"><div style="${godIconHtml(GODS.find(g=>g.id==='mixcoatl')||{id:'mixcoatl',icon:'🏹',name:'mixcoatl'},56)}<div style="font-size:16px;font-weight:600;color:#b090e0;margin-bottom:.25rem">Mixcoatl</div><div style="font-size:12px;color:#8070c0;margin-bottom:.75rem">${flavorDisp({flavor:'Hunter God of Thunderstorms'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.hunt'),fn:()=>{}}]),400);
+        setTimeout(()=>showMo('🏹',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'mixcoatl',icon:'🏹',name:'Mixcoatl',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#b090e0;margin:.5rem 0 .25rem">Mixcoatl</div><div style="font-size:12px;color:#8070c0;margin-bottom:.75rem">${flavorDisp({flavor:'Hunter God of Thunderstorms'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.hunt'),fn:()=>{}}]),400);
       }else{
         const _fp=eventBossFlowers(50);notify(t('ui.msg.godPleased',{icon:'🏹',god:'Mixcoatl',n:_fp}),'#b090e0');
       }
@@ -29199,14 +29199,14 @@ function handleDeath(dead){
     if(dead.id.startsWith('boss_xochi')){
       if(!xochipilliUnlocked()){
         V['xochipilli_unlocked']=true;saveV();
-        setTimeout(()=>showMo(godIconHtml(GODS.find(g=>g.id==='xochipilli')||{id:'xochipilli',icon:'🎭',name:'Xochipilli'},56),t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0"><div style="font-size:16px;font-weight:600;color:#e0a0d0;margin-bottom:.25rem">Xochipilli</div><div style="font-size:12px;color:#c07090;margin-bottom:.75rem">${flavorDisp({flavor:'Prince of Flowers \u00b7 God of Art and Games'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.challenge'),fn:()=>{}}]),400);
+        setTimeout(()=>showMo('🎭',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'xochipilli',icon:'🎭',name:'Xochipilli',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e0a0d0;margin:.5rem 0 .25rem">Xochipilli</div><div style="font-size:12px;color:#c07090;margin-bottom:.75rem">${flavorDisp({flavor:'Prince of Flowers \u00b7 God of Art and Games'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.challenge'),fn:()=>{}}]),400);
       }else{const _fp=eventBossFlowers(30);notify(t('ui.msg.xochiLaughs',{n:_fp}),'#e0a0d0');}
       G._xochipilliEventFight=false;
     }
     if(dead.id.startsWith('boss_chicomecoatl')){
       if(!chicomecoatlUnlocked()){
         V['chicomecoatl_unlocked']=true;saveV();
-        setTimeout(()=>showMo('🌽',t('ui.unlock.titleF'),`<div style="text-align:center;padding:.5rem 0"><div style="${godIconHtml(GODS.find(g=>g.id==='chicomecoatl')||{id:'chicomecoatl',icon:'🌽',name:'chicomecoatl'},56)}<div style="font-size:16px;font-weight:600;color:#70e070;margin-bottom:.25rem">Chicomecoatl</div><div style="font-size:12px;color:#a0d080;margin-bottom:.75rem">${flavorDisp({flavor:'Goddess of Maize and Agriculture'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.sheRecruit')}</div></div>`,[{label:t('ui.unlock.btn.blessing'),fn:()=>{}}]),400);
+        setTimeout(()=>showMo('🌽',t('ui.unlock.titleF'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'chicomecoatl',icon:'🌽',name:'Chicomecoatl',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#70e070;margin:.5rem 0 .25rem">Chicomecoatl</div><div style="font-size:12px;color:#a0d080;margin-bottom:.75rem">${flavorDisp({flavor:'Goddess of Maize and Agriculture'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.sheRecruit')}</div></div>`,[{label:t('ui.unlock.btn.blessing'),fn:()=>{}}]),400);
       }else{
         const _fp=eventBossFlowers(50);notify(t('ui.msg.godPleased',{icon:'🌽',god:'Chicomecoatl',n:_fp}),'#d4af37');
       }
@@ -31269,9 +31269,9 @@ function showEnding(){
         if(_eLayer===1&&!wasXolPrev&&xolUnlocked()&&gd.id!=='xolotl')
           newUnlockBan=`<div style="font-size:12px;color:#b090e0;margin-bottom:1rem;padding:.5rem;background:#1a0a2a;border:0.5px solid #5a3a8a;border-radius:8px">⚡ 🐕 ${t('ui.end.unlocked',{name:'Xolotl'})}</div>`;
         if(isL2&&layer2Unlocked()&&gd.id!=='tepeyollotl'&&!unlockedBeforeRun('tepeyollotl')) /* v1104 */
-          newUnlockBan+=`<div style="font-size:12px;color:#a0c060;margin-bottom:1rem;padding:.5rem;background:#0a1a08;border:0.5px solid #3a6a18;border-radius:8px">🐆 ${t('ui.end.unlocked',{name:'Tepeyollotl'})}</div>`;
+          newUnlockBan+=`<div style="font-size:12px;color:#a0c060;margin-bottom:1rem;padding:.5rem;background:#0a1a08;border:0.5px solid #3a6a18;border-radius:8px">${ubIco('tepeyollotl')}${t('ui.end.unlocked',{name:'Tepeyollotl'})}</div>`;
         if(isL3&&layer3Unlocked()&&gd.id!=='itzpapalotl'&&!unlockedBeforeRun('itzpapalotl')) /* v1104 */
-          newUnlockBan+=`<div style="font-size:12px;color:#b090ff;margin-bottom:1rem;padding:.5rem;background:#0d0d1a;border:0.5px solid #4a3a8a;border-radius:8px">🦋 ${t('ui.end.unlocked',{name:'Itzpapalotl'})}</div>`;
+          newUnlockBan+=`<div style="font-size:12px;color:#b090ff;margin-bottom:1rem;padding:.5rem;background:#0d0d1a;border:0.5px solid #4a3a8a;border-radius:8px">${ubIco('itzpapalotl')}${t('ui.end.unlocked',{name:'Itzpapalotl'})}</div>`;
         /* v810: Mictlantecuhtli. The layer9_<patron> flag is written by endBattle on the clear, so
            by the time this screen renders godUnlocked('mictlantecuhtli') is already true -- the
            check that matters is whether it was true BEFORE this run, which is what _preRunV
@@ -31281,18 +31281,14 @@ function showEnding(){
            had a banner line. Fired on a delay so it lands after the ending text has settled. */
         if(isL9&&!_mictPrev&&godUnlocked('mictlantecuhtli')&&gd.id!=='mictlantecuhtli'){
           const _mg=GODS.find(g=>g.id==='mictlantecuhtli');
-          setTimeout(()=>showMo('\u{1F480}',t('ui.unlock.title'),
-            `<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'mictlantecuhtli',icon:'\u{1F480}',name:'Mictlantecuhtli',isGod:true},56)}
-             <div style="font-size:16px;color:#d4af37;font-weight:700;margin-top:6px">Mictlantecuhtli</div>
-             <div style="font-size:11px;color:var(--td);font-style:italic;margin-bottom:8px">${flavorDisp({flavor:'God King of the Dead'})}</div>
-             <div style="font-size:12px;color:var(--tx)">${t('ui.unlock.mictLead')}<br>${t('ui.unlock.heAnswer')}</div>
-             ${_mg?`<div style="font-size:11px;color:#a060e0;margin-top:8px">\u2605 ${_mg.passive.split(':')[0]} \u00b7 \u{1F52E} ${_mg.ability}</div>`:''}</div>`,
+          setTimeout(()=>showMo('\u{1F480}',t('ui.unlock.title'), /* v1944 [Genaro]: same layout as the other unlock modals (no lead text or passive/special line) */
+            `<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'mictlantecuhtli',icon:'\u{1F480}',name:'Mictlantecuhtli',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#d4af37;margin:.5rem 0 .25rem">Mictlantecuhtli</div><div style="font-size:12px;color:#a08040;margin-bottom:.75rem">${flavorDisp({flavor:'God King of the Dead'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.he')}</div></div>`,
             [{label:t('ui.unlock.btn.soBeIt'),fn:()=>{}}]),900); // v836: fn is required -- showMo calls it on click
         }
         if(isL9&&!_mictPrev&&godUnlocked('mictlantecuhtli')&&gd.id!=='mictlantecuhtli')
-          newUnlockBan+=`<div style="font-size:12px;color:#d4af37;margin-bottom:1rem;padding:.5rem;background:#1a1200;border:0.5px solid #8a6a00;border-radius:8px">\u{1F480} ${t('ui.unlock.mictBanner')}</div>`;
+          newUnlockBan+=`<div style="font-size:12px;color:#d4af37;margin-bottom:1rem;padding:.5rem;background:#1a1200;border:0.5px solid #8a6a00;border-radius:8px">${ubIco('mictlantecuhtli')}${t('ui.unlock.mictBanner')}</div>`;
         if(isL4&&layer4Unlocked()&&gd.id!=='ixquimilli'&&!unlockedBeforeRun('ixquimilli')) /* v1104: was checking the LIVE flag, already written -- never fired */
-          newUnlockBan+=`<div style="font-size:12px;color:#80c8ff;margin-bottom:1rem;padding:.5rem;background:#0a1428;border:0.5px solid #2a5a8a;border-radius:8px">🧊 ${t('ui.end.unlocked',{name:'Ixquimilli'})}</div>`;
+          newUnlockBan+=`<div style="font-size:12px;color:#80c8ff;margin-bottom:1rem;padding:.5rem;background:#0a1428;border:0.5px solid #2a5a8a;border-radius:8px">${ubIco('ixquimilli')}${t('ui.end.unlocked',{name:'Ixquimilli'})}</div>`;
         if(!isL2&&!isL3&&!isL4&&!isL5&&!isL6&&!isL7&&!isL8&&!isL9){ // v804: without !isL9 the ninth layer matched the LAYER 1 case and offered 'Enter Layer 2', so the isL9 run-complete branch below was unreachable
           actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer2()" style="padding:10px 24px;background:#0e2a14;border-color:#2a6a3a;color:#50e090">${t('ui.spoils.enterLayer',{n:2})}</button>`;
         }else if(isL2){
@@ -31306,7 +31302,8 @@ function showEnding(){
         }else if(isL6){
           // v554: L6 no longer ends the run — descend to Teyōllōcuālōyān
           const wasOpoPrev=unlockedBeforeRun('opochtli'); /* v1104 */
-          if(!wasOpoPrev&&gd.id!=='opochtli')newUnlockBan+=`<div style="font-size:12px;color:#60b8d8;margin-bottom:1rem;padding:.5rem;background:#06141e;border:0.5px solid #2a6a8a;border-radius:8px">🎣 ${t('ui.unlock.banner',{name:'Opochtli',flavor:flavorDisp({flavor:'Swift God of Fishing'})})}</div>`;
+          if(!wasOpoPrev&&gd.id!=='opochtli')setTimeout(()=>showMo('🎣',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'opochtli',icon:'🎣',name:'Opochtli',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#60b8d8;margin:.5rem 0 .25rem">Opochtli</div><div style="font-size:12px;color:#4a90b0;margin-bottom:.75rem">${flavorDisp({flavor:'Swift God of Fishing'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.he')}</div></div>`,[{label:t('ui.unlock.btn.net'),fn:()=>{}}]),900); /* v1943 */
+          if(!wasOpoPrev&&gd.id!=='opochtli')newUnlockBan+=`<div style="font-size:12px;color:#60b8d8;margin-bottom:1rem;padding:.5rem;background:#06141e;border:0.5px solid #2a6a8a;border-radius:8px">${ubIco('opochtli')}${t('ui.unlock.banner',{name:'Opochtli',flavor:flavorDisp({flavor:'Swift God of Fishing'})})}</div>`;
           G._scaldingMiasmaActive=false;
           actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer7()" style="padding:10px 24px;background:#0a1a08;border-color:#3a6a18;color:#a0d060">${t('ui.spoils.enterLayer',{n:7})}</button>`;
          }else if(isL7){
@@ -31314,14 +31311,14 @@ function showEnding(){
           // v554: L7 = run complete: grant TEOTL (also fixes the old 'Layer 5 Complete' header typo)
           const wasMayaPrev=unlockedBeforeRun('mayahuel'); /* v1104 */
           if(!wasMayaPrev&&gd.id!=='mayahuel'){
-            newUnlockBan+=`<div style="font-size:12px;color:#a0d060;margin-bottom:1rem;padding:.5rem;background:#0a1a08;border:0.5px solid #3a6a18;border-radius:8px">🌵 ${t('ui.unlock.bannerF',{name:'Mayahuel',flavor:flavorDisp({flavor:'Maguey Goddess of Pulque'})})}</div>`;
+            newUnlockBan+=`<div style="font-size:12px;color:#a0d060;margin-bottom:1rem;padding:.5rem;background:#0a1a08;border:0.5px solid #3a6a18;border-radius:8px">${ubIco('mayahuel')}${t('ui.unlock.bannerF',{name:'Mayahuel',flavor:flavorDisp({flavor:'Maguey Goddess of Pulque'})})}</div>`;
             setTimeout(()=>showMo('🌵',t('ui.unlock.titleF'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'mayahuel',icon:'🌵',name:'Mayahuel',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#a0d060;margin:.5rem 0 .25rem">Mayahuel</div><div style="font-size:12px;color:#7ba840;margin-bottom:.75rem">${flavorDisp({flavor:'Maguey Goddess of Pulque'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.she')}</div></div>`,[{label:t('ui.unlock.btn.drinkDeep'),fn:()=>{}}]),900); // v564
           }
           // v568 (Pass 6): Patecatl reunion — Mayahuel joins the RUN as a free god-vassal (locked §9)
           if(gd.id==='patecatl'&&!(G.party||[]).includes('mayahuel')){
             G.party.push('mayahuel');
             G.levels['god_mayahuel']=Math.max(G.levels['god_mayahuel']||1,getLevel('god_patecatl')||1);markJoin('god_mayahuel',getLevel('god_mayahuel'));
-            newUnlockBan+=`<div style="font-size:12px;color:#c0e060;margin-bottom:1rem;padding:.5rem;background:#0c1406;border:0.5px solid #4a6a18;border-radius:8px">🍶🌵 ${t('ui.end.reunited',{lv:G.levels['god_mayahuel']})}</div>`;
+            newUnlockBan+=`<div style="font-size:12px;color:#c0e060;margin-bottom:1rem;padding:.5rem;background:#0c1406;border:0.5px solid #4a6a18;border-radius:8px">${ubIco('patecatl')}${ubIco('mayahuel')}${t('ui.end.reunited',{lv:G.levels['god_mayahuel']})}</div>`;
           }
            actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer8()" style="padding:10px 24px;background:#06141e;border-color:#2a5a8a;color:#60b8d8">${t('ui.spoils.enterLayer',{n:8})}</button>`;
          }else if(isL8){
@@ -31330,7 +31327,7 @@ function showEnding(){
               run-completion body moved down to the isL9 branch below. */
            const wasTlazPrev=unlockedBeforeRun('tlazolteotl'); /* v1104 */
            if(!wasTlazPrev&&gd.id!=='tlazolteotl'){
-             newUnlockBan+=`<div style="font-size:12px;color:#e070b0;margin-bottom:1rem;padding:.5rem;background:#1a0a14;border:0.5px solid #6a2a4a;border-radius:8px">🌺 ${t('ui.end.unlockedPatronF',{name:'<strong>Tlazolteotl</strong>'})}</div>`;
+             newUnlockBan+=`<div style="font-size:12px;color:#e070b0;margin-bottom:1rem;padding:.5rem;background:#1a0a14;border:0.5px solid #6a2a4a;border-radius:8px">${ubIco('tlazolteotl')}${t('ui.end.unlockedPatronF',{name:'<strong>Tlazolteotl</strong>'})}</div>`;
              setTimeout(()=>showMo('🌺',t('ui.unlock.titleF'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'tlazolteotl',icon:'🌺',name:'Tlazolteotl',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e070b0;margin:.5rem 0 .25rem">Tlazolteotl</div><div style="font-size:12px;color:#b05a88;margin-bottom:.75rem">${flavorDisp({flavor:'Forgiving Goddess of Filth and Lust'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.she')}</div></div>`,[{label:t('ui.unlock.btn.giveIt'),fn:()=>{}}]),900); // v731: match the Xolotl/Mayahuel unlock layout
            }
            /* v916: Xbalanque's unlock announcement. The block above only ever knew about
@@ -31341,11 +31338,11 @@ function showEnding(){
            const wasXbalPrev=unlockedBeforeRun('xbalanque'); /* v1104 */
            /* v1614: Camazotz's unlock, same shape as Xbalanque's below */
            if(G._l8Swap==='camazotz'&&!unlockedBeforeRun('camazotz')){
-             newUnlockBan+=`<div style="font-size:12px;color:#d080a0;margin-bottom:1rem;padding:.5rem;background:#1a0a10;border:0.5px solid #6a2040;border-radius:8px">\u{1F987} ${t('ui.end.unlockedPatron',{name:'<strong>Camazotz</strong>'})}</div>`;
+             newUnlockBan+=`<div style="font-size:12px;color:#d080a0;margin-bottom:1rem;padding:.5rem;background:#1a0a10;border:0.5px solid #6a2040;border-radius:8px">${ubIco('camazotz')}${t('ui.end.unlockedPatron',{name:'<strong>Camazotz</strong>'})}</div>`;
              setTimeout(()=>showMo('\u{1F987}',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'camazotz',icon:'\u{1F987}',name:'Camazotz',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e07090;margin-top:.5rem">Camazotz</div><div style="font-size:12px;color:#a05060;margin-top:.25rem">${flavorDisp({flavor:'Death Bat God of Xibalba',flavorEs:'Dios Murci\u00e9lago de la Muerte de Xibalb\u00e1'})}</div><div style="font-size:12px;color:var(--td);margin-top:.75rem">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.house')}]),900);
            }
            if(G._xbalanqueDone&&!wasXbalPrev&&gd.id!=='xbalanque'){
-             newUnlockBan+=`<div style="font-size:12px;color:#d0a060;margin-bottom:1rem;padding:.5rem;background:#1a1206;border:0.5px solid #6a5220;border-radius:8px">\u{1F406} ${t('ui.end.unlockedPatron',{name:'<strong>Xbalanque</strong>'})}</div>`;
+             newUnlockBan+=`<div style="font-size:12px;color:#d0a060;margin-bottom:1rem;padding:.5rem;background:#1a1206;border:0.5px solid #6a5220;border-radius:8px">${ubIco('xbalanque')}${t('ui.end.unlockedPatron',{name:'<strong>Xbalanque</strong>'})}</div>`;
              setTimeout(()=>showMo('\u{1F406}',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'xbalanque',icon:'\u{1F406}',name:'Xbalanque',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e0b070;margin-top:.5rem">Xbalanque</div><div style="font-size:12px;color:#a08050;margin-top:.25rem">${flavorDisp({flavor:'Twin Jaguar God Killer'})}</div><div style="font-size:12px;color:var(--td);margin-top:.75rem">${t('ui.unlock.he')}</div></div>`,[{label:t('ui.unlock.btn.court')}]),900);
            }
            actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer9()" style="padding:10px 24px;background:#1a0a1e;border-color:#6a2a8a;color:#c080e0">${t('ui.spoils.enterLayer',{n:9})}</button>`;
@@ -34084,6 +34081,8 @@ function riteChooseUnit(i){
     r.pending=null;riteChima(k,0.5);notify(t('ui.trite.gotChima',{name:riteKeyName(k)}),'#60c0e0');riteDone();riteGainFx(_cc,_cr,'gchima',[k]);}}));
   acts.forEach((a,j)=>{a.cls='rite-pu';a.html=riteKeyTile(keys[j]);}); /* v1940 [Genaro]: art tiles; Cancel removed, the X closes it */
   showMo('<svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg>',t('ui.trite.pickTitle'),'<div style="text-align:center">'+t('ui.trite.pickBody')+'</div>',acts);}
+/* v1943 [Genaro]: layer-end unlock banners show the god's pixel art, not the old emoji */
+function ubIco(id){const g=GODS.find(x=>x.id===id);return g?'<span style="display:inline-block;vertical-align:middle;margin-right:5px">'+godIconHtml(g,24)+'</span>':'';}
 function riteKeyTile(k){let art='';try{
     if(String(k).startsWith('god_')){const g=GODS.find(x=>'god_'+x.id===k);if(g)art=godIconHtml(g,48);}
     else{const cu=(G.captured||[]).find(c=>capKey(c)===k);if(cu)art=unitIconHtml(cu,48);}}catch(e){}
