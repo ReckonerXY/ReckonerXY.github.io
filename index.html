@@ -539,6 +539,169 @@ body.fx-min #screen-god.gt-intro *,body.fx-min #screen-god.gt-intro .god-head-c:
 #screen-shop .sub-row .tz-ra{white-space:nowrap;padding:5px 14px;min-height:0;max-height:54px}
 #panel-mercs .sub-legacy,#panel-mercs #mercs-header{display:none!important}
 #panel-mercs.sv-tz #mercs-list,#panel-mercs.sv-mc #temazcal-list,#panel-mercs.sv-mc #tz-acts{display:none!important}
+/* v1918 [Genaro, Altar rework]: Teocalli Rite cards -- the rarity shows as the tag colour and the card's glow */
+.rite-card .rite-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;border-radius:4px;padding:1px 8px;margin-bottom:2px;color:#e8e0d0;background:rgba(200,190,170,.18);border:1px solid #8a8070}
+.rite-card.rar-r .rite-tag{color:#8ff0c0;background:rgba(40,140,100,.22);border-color:#3a9a70}
+.rite-card.rar-l .rite-tag,.rite-card.rar-g .rite-tag{color:#ffe08a;background:rgba(212,175,55,.2);border-color:#d4af37}
+.rite-card.rar-god .rite-tag{color:#9fd0ff;background:rgba(40,70,110,.35);border-color:#3a5a80}
+.rite-card.rar-r{box-shadow:0 0 12px rgba(60,200,140,.35)}
+.rite-card.rar-l,.rite-card.rar-g{box-shadow:0 0 16px rgba(212,175,55,.55)}
+.rite-card .rite-art{font-size:52px;line-height:1;color:#d4af37}
+.rite-card .rite-art{font-size:40px;overflow:hidden} /* v1928 [Genaro]: emoji art overlapped the card text */
+.rite-card .rite-art .ic{width:48px;height:48px} /* v1928: Element Boon's element icon */
+/* v1940 [Genaro]: Great Chimalli unit picker -- square tiles with the unit's art */
+#mo-actions .btn.rite-pu{width:96px;height:96px;padding:6px 4px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.1;vertical-align:top}
+#mo-actions .btn.rite-pu .pu-art{height:48px;display:flex;align-items:center;justify-content:center}
+#mo-actions .btn.rite-pu .pu-art img{max-width:48px;max-height:48px}
+#mo-actions .btn.rite-pu .pu-n{font-size:12px;white-space:normal;word-break:break-word}
+.rite-card .rite-art .st,.rite-card .rite-art .tl{width:60px;height:60px}
+.rite-card .rite-art .rite-plus{font-size:44px;font-weight:700;color:#ffe08a}
+/* v1941 */
+.rite-ward,.rite-slotart{display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.rite-slotart{gap:10px}
+.rite-card .rite-art .rite-ward .tl,.rite-ward .tl{width:30px;height:30px;margin:0}
+.rite-ward .tl:nth-child(2){transform:translateY(-6px)}
+.rite-vslot{display:inline-flex;width:46px;height:46px;box-sizing:border-box;align-items:center;justify-content:center;background:#21160b;border:1px dashed #6a5a40;border-radius:6px;color:#6a5a40;font-size:20px;line-height:1}
+.rite-card .rite-art .rite-slotart .rite-plus{font-size:36px}
+.rite-card .rite-desc{font-size:11px;color:var(--td);line-height:1.35;white-space:normal;margin:2px 0 6px}
+.rite-card.rite-back .rite-art{font-size:64px;opacity:.75}
+.rite-card.rite-back{filter:brightness(.85)}
+.rite-plate .btn{margin-left:10px;font-size:12px;padding:4px 12px}
+/* v1919 [Genaro]: before the rite only the offer line + a big Perform button, so Ian's altar stays in view */
+.rg-plate.rite-idle{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 18px 12px;font-size:15px;color:#e8d5b0}
+.rg-plate.rite-idle .btn.rite-go{margin:0;font-size:22px;font-weight:700;padding:14px 36px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.rg-plate.rite-idle .btn.rite-go .tl{width:1.15em;height:1.15em}
+.rg-plate.rite-idle .btn.rite-go.rite-ready{animation:riteGlow 1.4s ease-in-out infinite alternate}
+@keyframes riteGlow{0%{box-shadow:0 0 6px rgba(255,216,74,.45),0 0 0 1px rgba(255,216,74,.5)}100%{box-shadow:0 0 22px 4px rgba(255,216,74,.9),0 0 0 2px #ffd84a;filter:brightness(1.15)}}
+/* v1919 [Genaro]: the cards rise from the altar face down and turn one by one; the higher the rarity, the bigger the burst */
+.rite-stage.rite-anim .rite-card{opacity:0;animation:riteIn .55s cubic-bezier(.2,.8,.3,1.15) var(--d) forwards,riteFlip .5s ease-in-out var(--f)}
+.rite-stage.rite-anim .rite-card.rar-l{animation:riteIn .55s cubic-bezier(.2,.8,.3,1.15) var(--d) forwards,riteFlipL .8s ease-in-out var(--f)}
+@keyframes riteIn{0%{opacity:0;transform:translateY(140px) scale(.2)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes riteFlip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes riteFlipL{0%{transform:scaleX(1)}30%{transform:scaleX(0) scaleY(1.06)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.rite-card .rite-cover,.rite-card .rite-burst{display:none}
+.rite-stage.rite-anim .rite-card{position:relative}
+.rite-stage.rite-anim .rite-cover{display:flex;position:absolute;inset:6px;z-index:5;align-items:center;justify-content:center;pointer-events:none;border-radius:4px;
+  background:radial-gradient(circle,#2a1f12,#15100a 75%);animation:riteCov .01s linear calc(var(--f) + .25s) forwards}
+.rite-stage.rite-anim .rite-card.rar-l .rite-cover{animation-delay:calc(var(--f) + .24s)}
+.rite-cover .tl{width:72px;height:72px;color:#d4af37;opacity:.8}
+@keyframes riteCov{to{opacity:0;visibility:hidden}}
+.rite-stage.rite-anim .rite-burst{display:block;position:absolute;left:50%;top:45%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:6;pointer-events:none;opacity:0;
+  --bc:rgba(232,224,208,.9);box-shadow:0 0 0 4px var(--bc),0 0 30px 10px var(--bc);animation:riteBurst .7s ease-out calc(var(--f) + .25s) forwards}
+.rite-card.rar-r .rite-burst{--bc:rgba(80,240,170,.95);animation-duration:.9s}
+.rite-card.rar-god .rite-burst{--bc:rgba(61,255,200,.95);animation-duration:.9s}
+.rite-card.rar-l .rite-burst{--bc:rgba(255,216,74,1);animation-duration:1.2s}
+.rite-card.rar-g .rite-burst{--bc:rgba(255,216,74,.95);animation-duration:.9s}
+@keyframes riteBurst{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(26)}}
+.rite-stage.rite-anim .rite-card.rar-l::before{content:'';position:absolute;left:50%;top:45%;width:460px;height:460px;margin:-230px 0 0 -230px;z-index:-1;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(rgba(255,216,74,.55) 0 8deg,rgba(255,216,74,0) 8deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 68%);mask-image:radial-gradient(circle,#000 18%,transparent 68%);
+  animation:riteRays 2.4s ease-out calc(var(--f) + .25s) forwards}
+@keyframes riteRays{0%{opacity:0;transform:rotate(0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:rotate(90deg) scale(1.1)}}
+.rite-stage.rite-anim.rite-fin .rite-card{animation:none!important;opacity:1}
+.rite-stage.rite-fin .rite-cover,.rite-stage.rite-fin .rite-burst,.rite-stage.rite-fin .rite-card::before{display:none!important}
+body.tgs-draw #panel-altar .rg-stage{opacity:1}
+/* v1932: free Rite chest */
+#rchest{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 48%,rgba(70,46,8,.9),rgba(0,0,0,.94) 70%);opacity:0;transition:opacity .3s;overflow:hidden}
+#rchest.on{opacity:1}
+#rchest .rc-head{text-align:center;z-index:3;animation:rcFade .6s .2s both}
+#rchest .rc-title{font-family:var(--fd,inherit);font-size:30px;font-weight:700;color:#ffe08a;text-shadow:0 0 14px rgba(255,200,60,.6),0 2px 0 #000}
+#rchest .rc-sub{font-size:14px;color:#e8d8a8;margin-top:4px}
+#rchest .rc-box{position:relative;width:200px;height:150px;z-index:2;animation:rcDrop .65s cubic-bezier(.3,1.5,.5,1) both}
+#rchest .rc-base{position:absolute;bottom:0;left:0;right:0;height:92px;background:linear-gradient(#8a5418,#3a2006);border:4px solid #d4af37;border-radius:6px;box-shadow:inset 0 0 0 5px #5a380c,0 10px 30px rgba(0,0,0,.7)}
+#rchest .rc-lid{position:absolute;top:6px;left:-8px;right:-8px;height:60px;background:linear-gradient(#b07a22,#5a3408);border:4px solid #d4af37;border-radius:34px 34px 6px 6px;transform-origin:50% 100%;z-index:2;box-shadow:inset 0 0 0 5px #6a420e}
+#rchest .rc-band{position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(90deg,#c9a030,#ffe08a,#c9a030)}
+#rchest .rc-emb{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;color:#ffe08a;filter:drop-shadow(0 0 6px #ffd84a)}
+#rchest .rc-glow{position:absolute;left:-30px;right:-30px;top:-30px;bottom:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,110,.55),transparent 65%);opacity:0;transition:opacity .4s}
+#rchest .rc-box.rc-shk{animation:rcShake .45s ease-in-out 3}
+#rchest .rc-box.rc-shk .rc-glow{opacity:1;animation:rcPulse .45s ease-in-out 3}
+#rchest.rc-open .rc-lid{animation:rcLid .7s cubic-bezier(.2,.8,.3,1) forwards}
+#rchest.rc-open .rc-glow{opacity:1}
+#rchest .rc-rays{position:absolute;left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,220,120,.16) 0 7deg,transparent 7deg 18deg);opacity:0;z-index:1;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+#rchest.rc-open .rc-rays{animation:rcRays 1s ease-out forwards,rcSpin 24s linear infinite}
+#rchest.rc-t2.rc-open .rc-rays{background:repeating-conic-gradient(rgba(255,215,80,.32) 0 7deg,transparent 7deg 18deg)}
+#rchest .rc-flash{position:absolute;inset:0;background:#fff7d8;opacity:0;pointer-events:none;z-index:4}
+#rchest.rc-open .rc-flash{animation:rcFlash .6s ease-out}
+#rchest.rc-t2.rc-open .rc-flash{animation:rcFlash .9s ease-out}
+#rchest .rc-row{display:none;gap:14px;flex-wrap:wrap;justify-content:center;z-index:3;max-width:96vw}
+#rchest.rc-cards .rc-row{display:flex}
+#rchest.rc-cards .rc-box{position:absolute;left:50%;top:50%;margin:-75px 0 0 -100px;animation:rcSink .45s ease-in forwards}
+#rchest .rc-card{background:linear-gradient(#2a1c0a,#1a1006)!important;width:210px;animation:rcCard .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*.18s + .3s)}
+#rchest .rc-card.rar-l{animation-name:rcCardL}
+#rchest .rc-card .tc-name{font-size:13px;line-height:1.2;white-space:normal}
+#rchest:not(.rc-done) .rc-card button{opacity:.4;pointer-events:none}
+#rchest .rc-card.rc-pick{animation:rcPick .55s ease-in forwards}
+@keyframes rcFade{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes rcDrop{0%{transform:translateY(-260px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rcShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg) translateY(-3px)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg) translateY(-2px)}80%{transform:rotate(3deg)}}
+@keyframes rcPulse{50%{transform:scale(1.12)}}
+@keyframes rcLid{0%{transform:none}40%{transform:translateY(-30px) rotate(-12deg)}100%{transform:translateY(-170px) rotate(-38deg);opacity:0}}
+@keyframes rcRays{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes rcSpin{to{rotate:360deg}}
+@keyframes rcFlash{0%{opacity:.95}100%{opacity:0}}
+@keyframes rcSink{to{transform:translateY(40px) scale(.6);opacity:0}}
+@keyframes rcCard{0%{transform:translateY(140px) scale(.2) rotateY(180deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes rcCardL{0%{transform:translateY(140px) scale(.2) rotateY(180deg);opacity:0;filter:brightness(3)}60%{opacity:1;filter:brightness(2) drop-shadow(0 0 24px #ffd84a)}100%{transform:none;opacity:1;filter:none}}
+@keyframes rcPick{30%{transform:translateY(-16px) scale(1.08);filter:brightness(1.6) drop-shadow(0 0 18px #ffd84a)}100%{transform:translateY(-60px) scale(.3);opacity:0}}
+@media (max-width:600px){#rchest .rc-card{width:44vw}#rchest .rc-title{font-size:22px}#rchest{justify-content:flex-start;padding-top:40px;overflow-y:auto}}
+#altar-gods-list .rite-card .rite-art .tl{width:48px;height:48px;vertical-align:middle;margin:0} /* v1920 [Genaro]: the altar's 1.35em glyph rule made the Blessing quincunx ~70px, over the text */
+#altar-gods-list .rite-cover .tl{width:64px;height:64px;margin:0}
+/* v1920 [Genaro]: Altar intro page 2 shows a draw -- several gifts, keep one */
+.pa-rcards{display:flex;gap:6px;align-items:flex-end}
+.pa-rc{position:relative;width:62px;height:96px;border:1px solid #8a8070;border-radius:6px;background:#1e1408;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px 5px;
+  animation:paRc 2.8s ease-in-out infinite}
+.pa-rc:nth-child(1){transform:rotate(-6deg);animation-delay:0s}.pa-rc:nth-child(2){transform:rotate(-2deg) translateY(-4px);animation-delay:.7s}
+.pa-rc:nth-child(3){transform:rotate(2deg) translateY(-4px);animation-delay:1.4s}.pa-rc:nth-child(4){transform:rotate(6deg);animation-delay:2.1s}
+.pa-rc i{font-style:normal;font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #8a8070;border-radius:3px;padding:0 3px;color:#e8e0d0;white-space:nowrap}
+.pa-rc .ic{flex:1;display:flex;align-items:center;justify-content:center;font-size:26px;color:#d4af37;line-height:1}
+.pa-rc .ic img{width:44px;height:44px;image-rendering:pixelated}.pa-rc .ic .st,.pa-rc .ic .tl{width:32px;height:32px;margin:0}
+.pa-rc .ic b{font-size:24px;color:#ffe08a}
+.pa-rc span{font-size:7.5px;line-height:1.1;text-align:center;color:var(--tx)}
+.pa-rc.rar-god{border-color:#3a5a80}.pa-rc.rar-god i{color:#9fd0ff;border-color:#3a5a80}
+.pa-rc.rar-g,.pa-rc.rar-l{border-color:#d4af37;box-shadow:0 0 10px rgba(212,175,55,.45)}.pa-rc.rar-g i,.pa-rc.rar-l i{color:#ffe08a;border-color:#d4af37}
+.pa-rc.rar-r{border-color:#3a9a70}.pa-rc.rar-r i{color:#8ff0c0;border-color:#3a9a70}
+@keyframes paRc{0%,70%,100%{filter:none}20%{filter:brightness(1.35) drop-shadow(0 0 8px #ffd84a)}}
+.pa-keep{font-size:9px;color:#ffe08a;margin-top:3px;text-align:center}
+@media (max-width:480px){.pa-rflw{display:none!important}.pa-rc{width:46px;height:84px;padding:3px 2px 4px}.pa-rcards{gap:3px}.pa-rc .ic img{width:34px;height:34px}.pa-rc .ic .st,.pa-rc .ic .tl{width:26px;height:26px}.pa-rc i{font-size:5.5px;padding:0 2px}.pa-rc span{font-size:6.5px}}
+#tg-summon.td-c,#tg-summon.td-r,#tg-summon.td-l{z-index:0}
+/* v1921 [Genaro]: wider paged popup for the Altar intro so the gift fan fits */
+#mo.pgw-mode .mb{max-width:min(600px,100%)!important}
+/* v1924 [Genaro]: Rite boons -- an icon on the offering bar with the stacked totals, a fly-in when a boon is chosen */
+.relic.rite-relic{color:#d4af37;line-height:1!important;border-color:#4a4030!important}
+#relic-bar-shop .relic.rite-relic,#relic-bar .relic.rite-relic,.relic-bar .relic.rite-relic{font-size:14px!important} /* v1930: emoji boons fit the icon box; v1941 [Genaro]: back to the offering size (was 11px) */
+.relic.rite-relic.rite-max{border:2px solid #ffd84a!important;box-shadow:0 0 9px rgba(255,216,74,.8)} /* v1930: maxed boon */
+.relic.rite-relic .st,.relic.rite-relic .ic{width:100%;height:100%;margin:0} /* v1941: fill the box like an offering */
+.relic.rite-relic .tl{width:100%;height:100%;margin:0}
+.relic.rite-relic.rite-pop{animation:riteRelicPop .7s ease-out}
+@keyframes riteRelicPop{0%{transform:scale(1)}35%{transform:scale(1.6);box-shadow:0 0 18px 6px rgba(255,216,74,.9)}100%{transform:scale(1)}}
+.rite-fly{position:fixed!important;z-index:9500;pointer-events:none;margin:0!important;transform-origin:50% 50%}
+.rite-gain{position:fixed;z-index:9501;pointer-events:none;transform:translate(-50%,-50%);font-size:26px;font-weight:800;color:#ffe08a;white-space:nowrap;
+  text-shadow:0 3px 0 #1a1009,0 0 12px #d4af37,0 0 4px #000;animation:riteGain 1.3s ease-out forwards}
+.rite-gain .st,.rite-gain .tl{width:1em;height:1em;vertical-align:-.15em;margin:0 .15em 0 0}
+@keyframes riteGain{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-90%) scale(1)}100%{opacity:0;transform:translate(-50%,-130%) scale(1)}}
+/* v1922: Forsake -- a small X on each Rite card while forsakes remain */
+.rite-card{position:relative}
+.rite-card .rite-fs{position:absolute;top:6px;right:6px;z-index:4;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid #8a4040;background:rgba(40,12,12,.85);color:#e08080;font-size:11px;line-height:20px;cursor:pointer}
+.rite-card .rite-fs:hover{background:#5a1a1a;color:#ffb0b0}
+.rite-stage.rite-anim:not(.rite-fin) .rite-fs{visibility:hidden}
+.rite-fsleft{margin-left:10px;font-size:11px;color:#e08080}
+/* v1921 [Genaro]: run-1 Nemini step -- only the offering shows; everything else greys out until it is sacrificed */
+body.tut-sac-focus #altar-sacrifice-list>*:not(.tut-box):not(.tut-grid),body.tut-sac-focus #altar-acts{display:none!important}
+body.tut-sac-focus #screen-shop .shop-sticky .res-bar,body.tut-sac-focus #shop-party-chips,body.tut-sac-focus #continue-btn,body.tut-sac-focus #screen-shop .shop-mods,
+body.tut-sac-focus #screen-shop .tab-row .tab:not(#tab-altar),body.tut-sac-focus #sub-rec,body.tut-sac-focus #party-remind,body.tut-sac-focus #screen-shop .tab-row~.ftue-tip{filter:grayscale(1) brightness(.45);opacity:.55;transition:filter .3s,opacity .3s}
+body.tut-sac-focus #tab-altar{box-shadow:0 0 12px rgba(212,175,55,.6)}
+/* v1921 [Genaro]: a new ally slot from the Rite pops in on the party strip */
+.party-chip.slot-new .ps-pi{animation:slotNew 1.8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes slotNew{0%{transform:scale(0);opacity:0}35%{transform:scale(1.35);opacity:1;box-shadow:0 0 0 3px #ffd84a,0 0 26px 8px rgba(255,216,74,.9);color:#ffe08a}70%{transform:scale(1);box-shadow:0 0 0 2px #ffd84a,0 0 14px 4px rgba(255,216,74,.6)}100%{transform:scale(1);box-shadow:none}}
+.ps-cnt.slot-new{animation:cntPop 1s ease-out}
+@keyframes cntPop{0%{transform:scale(1)}30%{transform:scale(1.4);color:#ffe08a;text-shadow:0 0 10px #ffd84a}100%{transform:scale(1)}} /* the draw scene stays behind the UI (like the altar art), so the cards are always in front */
+#tg-summon.td-l .ts-pil i{background:linear-gradient(90deg,rgba(255,216,74,0),rgba(255,216,74,.45) 18%,rgba(255,250,220,.98) 50%,rgba(255,216,74,.45) 82%,rgba(255,216,74,0));-webkit-mask-image:linear-gradient(to top,#000 65%,transparent);mask-image:linear-gradient(to top,#000 65%,transparent)}
+#tg-summon.td-l .ts-pil b{background:radial-gradient(closest-side,rgba(255,250,220,.95),rgba(255,216,74,.6) 55%,rgba(255,216,74,0))}
+#tg-summon.td-c .ts-pil{opacity:.6}
+#td-fl{position:fixed;left:0;right:0;top:0;bottom:0;z-index:8000;background:#fff6d0;opacity:0;pointer-events:none}
+#td-fl.on{animation:tdFlash .7s ease-out forwards}
+@keyframes tdFlash{0%{opacity:.85}100%{opacity:0}}
+body.td-shake #screen-shop{animation:tdShake .45s linear}
+@keyframes tdShake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}}
 /* v1726: the Altar's three views + the Oblacion sagrada switch (on the Reclutar dioses row only) */
 #panel-altar .sub-legacy{display:none!important}
 #panel-altar:not(.av-sac) .av-s-sac,#panel-altar:not(.av-rec) .av-s-rec,#panel-altar:not(.av-chi) .av-s-chi,#panel-altar:not(.av-rec) #altar-acts{display:none!important}
@@ -3095,7 +3258,7 @@ body.fx-min .bless-spark{display:none}
       <div class="sub-tabs">
         <div class="tab sub-tab active" id="sub-sac" onclick="setSubView('altar','sac')"><svg class="tl tl-skull"><use href="#tl-skull"/></svg> <span data-i18n="ui.sub.sacrifice">Sacrifice</span></div>
         <div class="tab sub-tab" id="sub-rec" onclick="setSubView('altar','rec')"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> <span data-i18n="ui.sub.recruit">Recruit Gods</span></div>
-        <div class="tab sub-tab" id="sub-chi" onclick="setSubView('altar','chi')"><svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg> <span data-i18n="ui.sub.chimalli">Chimalli Armor</span></div>
+        <div class="tab sub-tab" id="sub-chi" style="display:none" onclick="setSubView('altar','chi')"><svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg> <span data-i18n="ui.sub.chimalli">Chimalli Armor</span></div>
       </div>
       <div class="sub-acts" id="altar-acts"></div>
     </div>
@@ -3509,7 +3672,36 @@ Object.assign(T_EN,{
   'ui.altar.anAllyGod':'An ally god',
   'ui.altar.gained':'Gained:',
   'ui.altar.oneOblation':'Only one oblation may be made per run.',
-  'ui.sub.sacrifice':'Sacrifice','ui.sub.recruit':'Recruit Gods','ui.sub.chimalli':'Chimalli Armor', /* v1726 */
+  'ui.sub.sacrifice':'Sacrifice','ui.sub.recruit':'Teocalli Rite', /* v1918 */
+  'ui.trite.title':'Teocalli Rite','ui.trite.boonsT':'Teocalli Rite boons','ui.trite.boonsNone':'No boons yet this run.','ui.trite.boonsSub':'Active for the rest of this run:','ui.trite.forsake':'Forsake','ui.trite.fsT':'Forsake this gift?','ui.trite.fsAsk':'<b>{name}</b> will be replaced and won\u2019t appear again this run.<br><span style="color:var(--td);font-size:12px">Forsakes left this run: {n}</span>','ui.trite.fsDone':'{name} forsaken for this run','ui.trite.fsLeft':'Forsake: {n} left','ui.trite.sub':'Offer Flowers, keep 1 of {n} gifts','ui.trite.offer':'Offer Flowers for the Rite','ui.trite.perform':'Perform the Rite',
+  'ui.trite.choose':'The gods offer their gifts. Choose one.','ui.trite.reroll':'Reroll (free)','ui.trite.take':'Choose',
+  'ui.trite.godTag':'Ally god','ui.trite.godDesc':'Joins your party at Lv1',
+  'ui.trite.rar.c':'Common','ui.trite.rar.r':'Rare','ui.trite.rar.l':'Legendary','ui.trite.rar.g':'Guaranteed',
+  'ui.trite.empty':'The gods have nothing more to offer this run.',
+  'ui.trite.gift':'{name} waits at the altar as a free recruit.','ui.trite.giftBtn':'Accept',
+  'ui.trite.b.hp':'HP Boon','ui.trite.b.tp':'TP Boon','ui.trite.b.atk':'ATK Boon','ui.trite.b.mag':'MAG Boon','ui.trite.b.def':'DEF Boon','ui.trite.b.res':'RES Boon','ui.trite.b.crit':'CRIT Boon',
+  'ui.trite.b.blood':'Blood Tithe','ui.trite.b.cacao':'Cacao Tithe','ui.trite.b.gchima':'Great Chimalli','ui.trite.b.wchima':'Chimalli Ward',
+  'ui.trite.b.surge':'Soul Surge Boon','ui.trite.b.offer':'Offering','ui.trite.b.bless':'Teocalli Blessing','ui.trite.b.slot':'+1 Ally Slot',
+  'ui.trite.chestT':'The gods reward your victory','ui.trite.chestS':'A free Teocalli Rite. Choose one gift.',
+  'ui.trite.b.teyolia':'Teyolia Regen','ui.trite.b.tonalli':'Tonalli Heat','ui.trite.b.warpath':"Warrior's Path",'ui.trite.b.pfavor':"Pochteca's Favor",'ui.trite.b.talon':'Cuauhtli Talon','ui.trite.b.fury':'Ocelotl Fury','ui.trite.b.elem':'Element Boon','ui.trite.b.bloom':'Cempasuchil Bloom','ui.trite.b.song':'Cuicatl Song','ui.trite.b.omen':'Tonalpohualli Omen','ui.trite.b.breath':'Second Breath','ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.teyolia':'Battle Codex units heal {v}% max HP at the start of each round (total {tot}%)','ui.trite.d.tonalli':'Battle Codex units regain {v} TP at the start of each round (total {tot})',
+  'ui.trite.d.warpath':'+{v}% Blood from battles (total +{tot}%)','ui.trite.d.pfavor':'+{v}% Cacao from battles (total +{tot}%)',
+  'ui.trite.d.talon':'A unit that captures an enemy gains Chimalli equal to {v}% of its max HP (total {tot}%)','ui.trite.d.fury':'Slaying an enemy raises your combo by +{v} (total +{tot})',
+  'ui.trite.d.elem':'{el} units deal +{v}% damage (total +{tot}%)','ui.trite.d.bloom':'+{v}% Flowers from sacrifices (total +{tot}%)',
+  'ui.trite.d.song':'Combo damage +{v}% more per combo step (total +{tot}%)','ui.trite.d.omen':'+{v} points to Rare and Legendary card odds (total +{tot})',
+  'ui.trite.d.breath':'Once per battle, the first ally to fall gets back up at 25% HP','ui.trite.d.xiuh':'The Rite price resets to 5 Flowers, then climbs again from there','ui.trite.gotXiuh':'Xiuhmolpilli: the next Rite costs {n} Flowers',
+  'ui.trite.d.hp':'+{v} max HP to every Battle Codex unit (total +{tot})','ui.trite.d.tp':'+{v} max TP to every Battle Codex unit (total +{tot})',
+  'ui.trite.d.atk':'+{v} ATK to every Battle Codex unit (total +{tot})','ui.trite.d.mag':'+{v} MAG to every Battle Codex unit (total +{tot})',
+  'ui.trite.d.def':'+{v} DEF to every Battle Codex unit (total +{tot})','ui.trite.d.res':'+{v} RES to every Battle Codex unit (total +{tot})',
+  'ui.trite.d.crit':'+{v}% CRIT to every Battle Codex unit (total +{tot}%)',
+  'ui.trite.d.blood':'+{n} Blood, two battles\' worth','ui.trite.d.cacao':'+{n} Cacao, two battles\' worth',
+  'ui.trite.d.gchima':'One unit you choose gains Chimalli equal to 50% of its max HP','ui.trite.d.wchima':'Every Battle Codex unit gains Chimalli equal to 10% of its max HP',
+  'ui.trite.d.surge':'+3 Soul Surges for a random Battle Codex unit','ui.trite.d.offer':'A random uncommon or rare offering.',
+  'ui.trite.d.bless':'+3 Soul Surges to your patron for every god summoned this run (now {n}), and 3 more for each new one',
+  'ui.trite.d.slot':'One more ally slot in the Battle Codex for this run ({a} \u2192 {b})',
+  'ui.trite.gotSlot':'Battle Codex: {n} ally slots','ui.trite.gotSurge':'{name} gains {n} Soul Surges','ui.trite.gotChima':'Chimalli for {name}',
+  'ui.trite.gotWard':'Chimalli Ward on the Battle Codex','ui.trite.pickTitle':'Great Chimalli','ui.trite.pickBody':'Choose the unit that receives it.',
+  'ui.sub.recruitOld':'Recruit Gods','ui.sub.chimalli':'Chimalli Armor', /* v1726 */
   'ui.altar.oblSwitch':'Sacred Oblation','ui.altar.oblDone':'OBLATION COMPLETE','ui.altar.oblBack':'Back to Recruit Gods',
   'ui.altar.soNone':'No ally god in your party can be offered yet.',
   'ui.altar.oblMade':'Oblation made', /* v1729 */
@@ -3543,7 +3735,7 @@ Object.assign(T_EN,{
   'ui.ev.giveNothing':'Give nothing',
   'ui.ev.keepFlowers':'<div>Keep your Flowers and walk on</div><div style="margin-top:3px;font-style:italic;opacity:.75">She does not seem surprised.</div>',
   'ui.ev.herbBath':'Herb Bath',
-  'ui.ev.xihuitlSteam':'<div>🌿 <b>Xihuitl Steam</b> — the Altar’s Chimalli cap is doubled for the rest of the run</div><div style="margin-top:3px;font-style:italic;opacity:.75">“Green things first. They remember being alive.”</div>',
+  'ui.ev.xihuitlSteam':'<div>🌿 <b>Xihuitl Steam</b> — a free Chimalli Ward (10% max HP to every ally) at every battle start</div><div style="margin-top:3px;font-style:italic;opacity:.75">“Green things first. They remember being alive.”</div>',
   'ui.ev.stoneBath':'Stone Bath',
   'ui.ev.tecpatlSteam':'<div>🪨 <b>Tecpatl Steam</b> — your party starts every battle with DEF/RES UP ×2</div><div style="margin-top:3px;font-style:italic;opacity:.75">“Stone holds heat longer than flesh holds fear.”</div>',
   'ui.ev.vapourBath':'Vapour Bath',
@@ -4516,17 +4708,18 @@ Object.assign(T_EN,{
   'ui.ob.poch3T':'Find Him Under ✨ Special',
   'ui.ob.poch3B':'Open the <strong>✨ Special</strong> tab in the Tianguis to see what he brought.',
   'ui.ob.altar1B':'Sacrifice the allies you capture to earn <span style="color:#d4af37;font-weight:500"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flowers</span>. Higher-level allies give more.',
-  'ui.ob.altar2T':'What Flowers Buy',
-  'ui.ob.altar2B':'<ul class="pg-list"><li><span class="bul">◆</span><span><strong>Recruit Ally Gods</strong> — Bring new deities to your cause.</span></li><li><span class="bul">◆</span><span><strong>Purchase <svg class="tl tl-chimalli" style="color:#60c0e0"><use href="#tl-chimalli"/></svg> Chimalli Armor</strong> — Protect your units with additional HP.</span></li></ul>',
+  'ui.ob.altar2T':'The Teocalli Rite',
+  'ui.ob.altar2B':'<strong style="color:#d4af37"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>Offer Flowers</strong> to the gods in exchange for powerful bonuses for your run.', /* v1921 [Genaro]: one line */
+  'ui.ob.keep1':'Keep 1','ui.trite.guide':'Now perform the Teocalli Rite',
   'ui.ob.flowers':'Flowers','ui.ob.flowersN':'{n} Flowers','ui.ob.allyGods':'Ally Gods',
   'ui.ob.defeat':'DEFEAT',
   'ui.ob.dt1B':'At the end of each run you earn <span style="color:#60c0ff;font-weight:600"><svg class="tl tl-teotl"><use href="#tl-teotl"/></svg> TEOTL</span> — the sacred power of the gods — based on how far you advance.',
   'ui.ob.dt2T':'Grow Stronger',
   'ui.ob.dt2B':'Spend TEOTL here on permanent upgrades for your next runs.',
   'ui.ob.dt3T':'Every Run Counts',
-  'ui.ob.dt3B':'Upgrades stay with you in every future run — like a 3rd ally slot, or seeing your damage before you attack.<br><br><span style="color:#d4af37;font-size:12px;font-style:italic">The gods reward those who persist.</span>',
+  'ui.ob.dt3B':'Upgrades stay with you in every future run — like an extra gift at the Teocalli Rite, or seeing your damage before you attack.<br><br><span style="color:#d4af37;font-size:12px;font-style:italic">The gods reward those who persist.</span>',
   'ui.ob.dt3Strike':'13–17 🗡️ ATK','ui.ob.dt3Spec':'21 ✨ MAG · 18 TP',
-  'ui.ob.new':'NEW',
+  'ui.ob.new':'NEW','ui.dt.visionT':'Altar Vision','ui.dt.visionB':'Your Ally Slot upgrades are now <b>Altar Vision</b>: each one adds a gift card to every Teocalli Rite.<br><br>Extra ally slots are now won during a run, as a Teocalli Rite gift.',
   /* v1415: FX labels + altar empty state */
   'ui.fx.cleansed':'CLEANSED','ui.fx.immune':'IMMUNE','ui.fx.chimalliEquipped':'CHIMALLI EQUIPPED','ui.fx.restored':'RESTORED',
   'ui.fx.captured':'CAPTURED','ui.fx.resurrected':'RESURRECTED','ui.fx.blessed':'BLESSED',
@@ -4659,7 +4852,36 @@ Object.assign(T_ES,{
   'ui.altar.anAllyGod':'Un dios aliado',
   'ui.altar.gained':'Obtuviste:',
   'ui.altar.oneOblation':'Solo se puede hacer una oblación por partida.',
-  'ui.sub.sacrifice':'Sacrificar','ui.sub.recruit':'Reclutar dioses','ui.sub.chimalli':'Armadura Chimalli', /* v1726 */
+  'ui.sub.sacrifice':'Sacrificar','ui.sub.recruit':'Rito del Teocalli', /* v1918 */
+  'ui.trite.title':'Rito del Teocalli','ui.trite.boonsT':'Dones del Rito del Teocalli','ui.trite.boonsNone':'A\u00fan no hay dones en esta partida.','ui.trite.boonsSub':'Activos el resto de esta partida:','ui.trite.forsake':'Repudiar','ui.trite.fsT':'\u00bfRepudiar este don?','ui.trite.fsAsk':'<b>{name}</b> se reemplazar\u00e1 y no volver\u00e1 a aparecer en esta partida.<br><span style="color:var(--td);font-size:12px">Repudios restantes en la partida: {n}</span>','ui.trite.fsDone':'{name} repudiado en esta partida','ui.trite.fsLeft':'Repudiar: quedan {n}','ui.trite.sub':'Ofrece Flores y qu\u00e9date con 1 de {n} dones','ui.trite.offer':'Ofrece Flores para el Rito','ui.trite.perform':'Celebrar el Rito',
+  'ui.trite.choose':'Los dioses ofrecen sus dones. Elige uno.','ui.trite.reroll':'Renovar (gratis)','ui.trite.take':'Elegir',
+  'ui.trite.godTag':'Dios aliado','ui.trite.godDesc':'Se une a tu grupo en Nv1',
+  'ui.trite.rar.c':'Com\u00fan','ui.trite.rar.r':'Raro','ui.trite.rar.l':'Legendario','ui.trite.rar.g':'Garantizado',
+  'ui.trite.empty':'Los dioses no tienen nada m\u00e1s que ofrecer en esta partida.',
+  'ui.trite.gift':'{name} te espera en el altar como recluta gratuita.','ui.trite.giftBtn':'Aceptar',
+  'ui.trite.b.hp':'Don de PV','ui.trite.b.tp':'Don de PT','ui.trite.b.atk':'Don de ATQ','ui.trite.b.mag':'Don de MAG','ui.trite.b.def':'Don de DEF','ui.trite.b.res':'Don de RES','ui.trite.b.crit':'Don de CRIT',
+  'ui.trite.b.blood':'Tributo de Sangre','ui.trite.b.cacao':'Tributo de Cacao','ui.trite.b.gchima':'Gran Chimalli','ui.trite.b.wchima':'Muro de Chimalli',
+  'ui.trite.b.surge':'Don de Oleada de Alma','ui.trite.b.offer':'Ofrenda','ui.trite.b.bless':'Bendici\u00f3n del Teocalli','ui.trite.b.slot':'+1 Espacio de Aliado',
+  'ui.trite.chestT':'Los dioses premian tu victoria','ui.trite.chestS':'Un Rito del Teocalli gratis. Elige un don.',
+  'ui.trite.b.teyolia':'Regeneraci\u00f3n Teyolia','ui.trite.b.tonalli':'Calor Tonalli','ui.trite.b.warpath':'Senda del Guerrero','ui.trite.b.pfavor':'Favor Pochteca','ui.trite.b.talon':'Garra de Cuauhtli','ui.trite.b.fury':'Furia de Ocelotl','ui.trite.b.elem':'Don Elemental','ui.trite.b.bloom':'Flor de Cempas\u00fachil','ui.trite.b.song':'Canto Cuicatl','ui.trite.b.omen':'Augurio del Tonalpohualli','ui.trite.b.breath':'Segundo Aliento','ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.teyolia':'Las unidades del C\u00f3dice de Batalla curan {v}% de PV m\u00e1x. al inicio de cada ronda (total {tot}%)','ui.trite.d.tonalli':'Las unidades del C\u00f3dice de Batalla recuperan {v} PT al inicio de cada ronda (total {tot})',
+  'ui.trite.d.warpath':'+{v}% de Sangre de las batallas (total +{tot}%)','ui.trite.d.pfavor':'+{v}% de Cacao de las batallas (total +{tot}%)',
+  'ui.trite.d.talon':'Una unidad que captura a un enemigo gana Chimalli igual al {v}% de su PV m\u00e1x. (total {tot}%)','ui.trite.d.fury':'Abatir a un enemigo sube tu combo +{v} (total +{tot})',
+  'ui.trite.d.elem':'Las unidades {el} hacen +{v}% de da\u00f1o (total +{tot}%)','ui.trite.d.bloom':'+{v}% de Flores de los sacrificios (total +{tot}%)',
+  'ui.trite.d.song':'Da\u00f1o de combo +{v}% extra por paso de combo (total +{tot}%)','ui.trite.d.omen':'+{v} puntos a la probabilidad de cartas Raras y Legendarias (total +{tot})',
+  'ui.trite.d.breath':'Una vez por batalla, el primer aliado en caer se levanta con 25% de PV','ui.trite.d.xiuh':'El precio del Rito vuelve a 5 Flores y sube de nuevo desde ah\u00ed','ui.trite.gotXiuh':'Xiuhmolpilli: el pr\u00f3ximo Rito cuesta {n} Flores',
+  'ui.trite.d.hp':'+{v} PV m\u00e1x. a cada unidad del C\u00f3dice de Batalla (total +{tot})','ui.trite.d.tp':'+{v} PT m\u00e1x. a cada unidad del C\u00f3dice de Batalla (total +{tot})',
+  'ui.trite.d.atk':'+{v} ATQ a cada unidad del C\u00f3dice de Batalla (total +{tot})','ui.trite.d.mag':'+{v} MAG a cada unidad del C\u00f3dice de Batalla (total +{tot})',
+  'ui.trite.d.def':'+{v} DEF a cada unidad del C\u00f3dice de Batalla (total +{tot})','ui.trite.d.res':'+{v} RES a cada unidad del C\u00f3dice de Batalla (total +{tot})',
+  'ui.trite.d.crit':'+{v}% CRIT a cada unidad del C\u00f3dice de Batalla (total +{tot}%)',
+  'ui.trite.d.blood':'+{n} Sangre, lo de dos batallas','ui.trite.d.cacao':'+{n} Cacao, lo de dos batallas',
+  'ui.trite.d.gchima':'Una unidad que elijas gana Chimalli igual al 50% de sus PV m\u00e1x.','ui.trite.d.wchima':'Cada unidad del C\u00f3dice de Batalla gana Chimalli igual al 10% de sus PV m\u00e1x.',
+  'ui.trite.d.surge':'+3 Oleadas de Alma para una unidad al azar del C\u00f3dice de Batalla','ui.trite.d.offer':'Una ofrenda poco com\u00fan o rara al azar.',
+  'ui.trite.d.bless':'+3 Oleadas de Alma para tu patr\u00f3n por cada dios invocado en esta partida (ahora {n}), y 3 m\u00e1s por cada nuevo',
+  'ui.trite.d.slot':'Un espacio de aliado m\u00e1s en el C\u00f3dice de Batalla en esta partida ({a} \u2192 {b})',
+  'ui.trite.gotSlot':'C\u00f3dice de Batalla: {n} espacios de aliado','ui.trite.gotSurge':'{name} gana {n} Oleadas de Alma','ui.trite.gotChima':'Chimalli para {name}',
+  'ui.trite.gotWard':'Muro de Chimalli en el C\u00f3dice de Batalla','ui.trite.pickTitle':'Gran Chimalli','ui.trite.pickBody':'Elige la unidad que lo recibe.',
+  'ui.sub.recruitOld':'Reclutar dioses','ui.sub.chimalli':'Armadura Chimalli', /* v1726 */
   'ui.altar.oblSwitch':'Oblación sagrada','ui.altar.oblDone':'OBLACIÓN COMPLETA','ui.altar.oblBack':'Volver a Reclutar dioses',
   'ui.altar.soNone':'Ningún dios aliado de tu grupo puede ofrecerse todavía.',
   'ui.altar.oblMade':'Oblación hecha', /* v1729 */
@@ -4693,7 +4915,7 @@ Object.assign(T_ES,{
   'ui.ev.giveNothing':'No dar nada',
   'ui.ev.keepFlowers':'<div>Conserva tus Flores y sigue tu camino</div><div style="margin-top:3px;font-style:italic;opacity:.75">No parece sorprendida.</div>',
   'ui.ev.herbBath':'Baño de hierbas',
-  'ui.ev.xihuitlSteam':'<div>🌿 <b>Vapor de Xihuitl</b> — el tope de Chimalli del Altar se duplica por el resto de la partida</div><div style="margin-top:3px;font-style:italic;opacity:.75">Las hierbas se abren en el vapor.</div>',
+  'ui.ev.xihuitlSteam':'<div>🌿 <b>Vapor de Xihuitl</b> — una Guarda Chimalli gratis (10% de PV máx. a cada aliado) al inicio de cada batalla</div><div style="margin-top:3px;font-style:italic;opacity:.75">Las hierbas se abren en el vapor.</div>',
   'ui.ev.stoneBath':'Baño de piedra',
   'ui.ev.tecpatlSteam':'<div>🪨 <b>Vapor de Tecpatl</b> — tu equipo empieza cada batalla con AUMENTO DEF/RES ×2</div><div style="margin-top:3px;font-style:italic;opacity:.75">La piedra guarda el calor mucho después del fuego.</div>',
   'ui.ev.vapourBath':'Baño de vaho',
@@ -5729,17 +5951,18 @@ Object.assign(T_ES,{
   'ui.ob.poch3T':'Búscalo en ✨ Especial',
   'ui.ob.poch3B':'Abre la pestaña <strong>✨ Especial</strong> del Tianguis para ver lo que trajo.',
   'ui.ob.altar1B':'Sacrifica a los aliados que captures para obtener <span style="color:#d4af37;font-weight:500"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flores</span>. Los aliados de mayor nivel dan más.',
-  'ui.ob.altar2T':'Para qué sirven las Flores',
-  'ui.ob.altar2B':'<ul class="pg-list"><li><span class="bul">◆</span><span><strong>Reclutar dioses aliados</strong> — Suma nuevas deidades a tu causa.</span></li><li><span class="bul">◆</span><span><strong>Comprar <svg class="tl tl-chimalli" style="color:#60c0e0"><use href="#tl-chimalli"/></svg> Armadura Chimalli</strong> — Protege a tus unidades con PV adicionales.</span></li></ul>',
+  'ui.ob.altar2T':'El Rito del Teocalli',
+  'ui.ob.altar2B':'<strong style="color:#d4af37"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>Ofrece Flores</strong> a los dioses a cambio de poderosas bonificaciones para tu partida.', /* v1921 */
+  'ui.ob.keep1':'Qu\u00e9date con 1','ui.trite.guide':'Ahora celebra el Rito del Teocalli',
   'ui.ob.flowers':'Flores','ui.ob.flowersN':'{n} Flores','ui.ob.allyGods':'Dioses aliados',
   'ui.ob.defeat':'DERROTA',
   'ui.ob.dt1B':'Al final de cada partida ganas <span style="color:#60c0ff;font-weight:600"><svg class="tl tl-teotl"><use href="#tl-teotl"/></svg> TEOTL</span> — el poder sagrado de los dioses — según qué tan lejos llegues.',
   'ui.ob.dt2T':'Hazte más fuerte',
   'ui.ob.dt2B':'Gasta TEOTL aquí en mejoras permanentes para tus próximas partidas.',
   'ui.ob.dt3T':'Cada partida cuenta',
-  'ui.ob.dt3B':'Las mejoras te acompañan en todas tus partidas futuras — como un tercer espacio de aliado, o ver tu daño antes de atacar.<br><br><span style="color:#d4af37;font-size:12px;font-style:italic">Los dioses recompensan a quienes perseveran.</span>',
+  'ui.ob.dt3B':'Las mejoras te acompañan en todas tus partidas futuras — como un don extra en el Rito del Teocalli, o ver tu daño antes de atacar.<br><br><span style="color:#d4af37;font-size:12px;font-style:italic">Los dioses recompensan a quienes perseveran.</span>',
   'ui.ob.dt3Strike':'13–17 🗡️ ATQ','ui.ob.dt3Spec':'21 ✨ MAG · 18 PT',
-  'ui.ob.new':'NUEVO',
+  'ui.ob.new':'NUEVO','ui.dt.visionT':'Visi\u00f3n del Altar','ui.dt.visionB':'Tus mejoras de Espacio de Aliado ahora son <b>Visi\u00f3n del Altar</b>: cada una a\u00f1ade una carta de don a cada Rito del Teocalli.<br><br>Los espacios de aliado extra ahora se ganan durante la partida, como don del Rito del Teocalli.',
   /* v1415: FX labels + altar empty state */
   'ui.fx.cleansed':'LIMPIEZA','ui.fx.immune':'INMUNE','ui.fx.chimalliEquipped':'CHIMALLI EQUIPADO','ui.fx.restored':'RESTAURACIÓN',
   'ui.fx.captured':'CAPTURA','ui.fx.resurrected':'RESURRECCIÓN','ui.fx.blessed':'BENDICIÓN', /* v1416: noun forms -- gender-neutral for gods and goddesses */
@@ -5994,10 +6217,10 @@ const TREE_NODES=[
   {id:'pantheon_boost',label:'Divine Tribute',labelEs:'Tributo Divino',desc:'Gods that continue a combo pay their normal TP',descEs:'Los dioses que continúan un combo pagan sus PT normales' /* v1812 [Genaro]: Divine Combos are free from run 1; this slot takes the god-TP half of Divine Relay. v1790: was Pantheon Boost */,cost:700,cat:'gods',req:['synergy_unlock'],tier:3,x:357,y:114},
   {id:'pantheon_boost_2',label:'Divine Relay',labelEs:'Relevo Divino',desc:'Vassals and Guardians that carry on a god\u2019s combo heal 10% HP and recover 5% TP',descEs:'Los vasallos y Guardianes que siguen el combo de un dios curan 10% de PV y recuperan 5% de PT' /* v1812: the god-TP half moved to Divine Tribute. v1790: was Pantheon Boost II */,cost:2500,cat:'gods',req:['pantheon_boost'],tier:4,x:357,y:32},
   // ═══ SOUTH — ALLIES ═══
-  {id:'ally_slot_3',label:'3 Ally Slots',labelEs:'3 Espacios de Aliado',desc:'Unlocks a 3rd ally slot on the battle codex.',descEs:'Desbloquea un 3er espacio de aliado en el códice de batalla.',cost:2,cat:'allies',req:['hub'],tier:1,x:450,y:442},
-  {id:'ally_slot_4',label:'4 Ally Slots',labelEs:'4 Espacios de Aliado',desc:'Unlocks a 4th ally slot on the battle codex.',descEs:'Desbloquea un 4º espacio de aliado en el códice de batalla.',cost:245,cat:'allies',req:['ally_slot_3'],tier:2,x:450,y:520},
+  {id:'ally_slot_3',label:'Altar Vision I',labelEs:'Visión del Altar I',desc:'Every Teocalli Rite offers 3 gifts instead of 2.',descEs:'Cada Rito del Teocalli ofrece 3 dones en vez de 2.',/* v1918: was 3 Ally Slots -- slots come from the Rite now */cost:2,cat:'allies',req:['hub'],tier:1,x:450,y:442},
+  {id:'ally_slot_4',label:'Altar Vision II',labelEs:'Visión del Altar II',desc:'Every Teocalli Rite offers 4 gifts.',descEs:'Cada Rito del Teocalli ofrece 4 dones.',/* v1918 */cost:245,cat:'allies',req:['ally_slot_3'],tier:2,x:450,y:520},
   {id:'vassal_affinity',label:'Vassal Affinity',labelEs:'Afinidad de Vasallos',desc:'50% chance each non-boss battle guarantees at least one enemy of the same element as your patron god (replaces one enemy slot)',descEs:'50% de probabilidad en cada batalla sin jefe de garantizar al menos un enemigo del mismo elemento que tu dios patrón (reemplaza un espacio de enemigo)',cost:550,cat:'allies',req:['ally_slot_4'],tier:2,x:312,y:520},
-  {id:'ally_slot_5',label:'5 Ally Slots',labelEs:'5 Espacios de Aliado',desc:'Unlocks a 5th ally slot on the battle codex.',descEs:'Desbloquea un 5º espacio de aliado en el códice de batalla.',cost:4200,cat:'allies',req:['ally_slot_4'],tier:3,x:374,y:594},
+  {id:'ally_slot_5',label:'Altar Vision III',labelEs:'Visión del Altar III',desc:'Every Teocalli Rite offers 5 gifts.',descEs:'Cada Rito del Teocalli ofrece 5 dones.',/* v1918 */cost:4200,cat:'allies',req:['ally_slot_4'],tier:3,x:374,y:594},
   {id:'ally_special_up',label:'Vassal & Guardian HP Boost I',labelEs:'Aumento de PV de Vasallos y Guardianes I',desc:'Increase all Vassal and Guardian HP by 10%',descEs:'Aumenta los PV de todos los vasallos y Guardianes en 10%',cost:350,cat:'allies',req:['ally_slot_4'],tier:3,x:545,y:594},
   // ═══ ECONOMY — STARTERS ═══
   {id:'blood_starter_1',label:'Blood Starter I',labelEs:'Sangre Inicial I',desc:'Start each run with +100 Blood',descEs:'Empieza cada partida con +100 de Sangre',cost:200,cat:'qol',req:['cost_reduce_1'],tier:2,x:130,y:510},
@@ -6005,7 +6228,7 @@ const TREE_NODES=[
   {id:'blood_starter_2',label:'Blood Starter II',labelEs:'Sangre Inicial II',desc:'Start each run with another +150 Blood (total +250)',descEs:'Empieza cada partida con otros +150 de Sangre (total +250)' /* v1334 */,cost:2000,cat:'qol',req:['blood_starter_1'],tier:3,x:25,y:510},
   {id:'cacao_starter_2',label:'Cacao Starter II',labelEs:'Cacao Inicial II',desc:'Start each run with another +100 Cacao (total +150)',descEs:'Empieza cada partida con otros +100 de Cacao (total +150)' /* v1334 */,cost:2000,cat:'qol',req:['cacao_starter_1'],tier:3,x:25,y:580},
   {id:'minion_rebirth',label:'Minion Rebirth',labelEs:'Renacimiento de Súbdito',desc:'Patron starts the run with one free same-element ally (L1 B1, persists to roster)',descEs:'El patrón empieza la partida con un aliado gratis de su mismo elemento (Nv1 B1, se conserva en el roster)',cost:3200,cat:'allies',req:['vassal_affinity'],tier:4,x:294,y:662},
-  {id:'ally_slot_6',label:'6 Ally Slots',labelEs:'6 Espacios de Aliado',desc:'Unlocks a 6th ally slot on the battle codex.',descEs:'Desbloquea un 6º espacio de aliado en el códice de batalla.',cost:12500,cat:'allies',req:['ally_slot_5'],tier:4,x:458,y:662},
+  {id:'ally_slot_6',label:'Altar Reroll',labelEs:'Renovar el Altar',desc:'Once per Tianguis, reroll the gifts of a Teocalli Rite for free.',descEs:'Una vez por Tianguis, renueva gratis los dones de un Rito del Teocalli.',cost:10000,/* v1918: was 12500 */cat:'allies',req:['ally_slot_5'],tier:4,x:458,y:662},
   {id:'minion_rebirth_2',label:'Double Rebirth',labelEs:'Doble Renacimiento',desc:'Patron starts the run with TWO free same-element allies (L1 B1, persist to roster)',descEs:'El patrón empieza la partida con DOS aliados gratis de su mismo elemento (Nv1 B1, se conservan en el roster)',cost:6000,cat:'allies',req:['minion_rebirth'],tier:5,x:294,y:725},
   // ═══ EAST — COMBAT ═══
   {id:'dmg_preview',label:'Combat Insight',labelEs:'Visión de Combate',desc:'Shows damage range on Strike and Special actions',descEs:'Muestra el rango de daño en las acciones de Golpe y Especial' /* v1332 */,cost:5,cat:'combat',req:['hub'],tier:1,x:565,y:360},
@@ -6024,14 +6247,19 @@ const TREE_NODES=[
   {id:'battle_bonus',label:'Blood Surge',labelEs:'Oleada de Sangre',desc:'[Merged into Blood Surge — the second Bloodlust rank now carries this]',descEs:'[Fusionado en Oleada de Sangre — el segundo rango de Sed de Sangre ahora lo incluye]',cost:0,cat:'combat',req:['bloodlust2'],tier:6,x:635,y:630,hidden:true},
   {id:'cacao_bonus',label:'Cacao Flow',labelEs:'Flujo de Cacao',desc:'[Merged into Cacao Flow — the second Theobroma rank now carries this]',descEs:'[Fusionado en Flujo de Cacao — el segundo rango de Deseo de Theobroma ahora lo incluye]',cost:0,cat:'combat',req:['theobroma2'],tier:6,x:835,y:630,hidden:true},
   // ═══ WEST — ECONOMY ═══
-  {id:'trade_route' /* v1326: was Trade Route (unlocked the Pochteca). The Pochteca is now free from run 1; this node lets Flowers pay for Offerings. Id kept so owned saves and the three req chains stay intact. Name is a placeholder. */,label:'Flower Barter',labelEs:'Trueque de Flores',desc:'The Pochteca accepts <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flowers \u2014 pay for Offerings with Flowers as well as Cacao.',descEs:'El Pochteca acepta <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flores \u2014 paga las Ofrendas con Flores además de Cacao.',cost:12,cat:'qol',req:['hub'],tier:1,x:340,y:360},
-  {id:'offering_surplus',label:'Offering Surplus',labelEs:'Excedente de Ofrendas',desc:'Reroll the Pochteca\u2019s wares for Cacao (cost rises with each reroll)',descEs:'Vuelve a tirar la mercancía del Pochteca con Cacao (el costo sube con cada tirada)' /* v1334: the old '+25 each' text predated the v922/v923 layer + growth bands */,cost:64,cat:'qol',req:['trade_route'],tier:1,x:235,y:450},
-  {id:'codex_services',label:'Codex Services',labelEs:'Servicios de Códice',desc:'Unlocks the Tlacuilo — a wandering scribe who records and clones vassals in the Tianguis. (Appears with the Pochteca)',descEs:'Desbloquea al Tlacuilo — un escriba errante que registra y clona vasallos en el Tianguis. (Aparece con el Pochteca)',cost:30,cat:'qol',req:['trade_route'],tier:1,x:340,y:450},
-  {id:'cost_reduce_1',label:'Cheaper Blood I',labelEs:'Sangre más Barata I',desc:'Level-up Blood costs reduced by 10%',descEs:'Los costos de Sangre para subir de nivel se reducen 10%',cost:25,cat:'qol',req:['trade_route'],tier:1,x:235,y:360},
-  {id:'cost_reduce_2',label:'Cheaper Blood II',labelEs:'Sangre más Barata II',desc:'Level-up Blood costs reduced by another 15% (total -25%)',descEs:'Los costos de Sangre para subir de nivel se reducen otro 15% (total −25%)',cost:550, /* v871: 600 -> 550 */cat:'qol',req:['cost_reduce_1'],tier:2,x:130,y:294},
-  {id:'flower_reduce',label:'Flower Discount',labelEs:'Descuento de Flores',desc:'God recruit and Chimalli cost reduced by 15%',descEs:'El costo de reclutar dioses y de Chimalli se reduce 15%',cost:450,cat:'qol',req:['cost_reduce_1'],tier:2,x:130,y:430},
-  {id:'chima_1',label:'Chimalli Armor I',labelEs:'Armadura Chimalli I',desc:'Buy a 3rd Chimalli stack \u2014 +5% max HP armor (up to 15% total)',descEs:'Compra una 3ª carga de Chimalli — +5% de armadura de PV máx. (hasta 15% en total)',cost:1800,cat:'qol',req:['flower_reduce'],tier:3,x:25,y:430},
-  {id:'chima_2',label:'Chimalli Armor II',labelEs:'Armadura Chimalli II',desc:'Buy a 4th Chimalli stack \u2014 +5% max HP armor (up to 20% total)',descEs:'Compra una 4ª carga de Chimalli — +5% de armadura de PV máx. (hasta 20% en total)',cost:2600,cat:'qol',req:['chima_1'],tier:4,x:25,y:426,hidden:true},
+  {id:'trade_route' /* v1933 [Genaro]: was Flower Barter (v1326). Now Tlamacazqui's Favor I, one step left of Cheaper Blood I. Id kept so owned saves keep it; Flower Barter moved to flower_barter. */,label:"Tlamacazqui's Favor I",labelEs:'Favor del Tlamacazqui I',desc:'The Teocalli Rite price climbs \u00d71.5 per Rite instead of \u00d71.6.',descEs:'El precio del Rito del Teocalli sube \u00d71.5 por Rito en vez de \u00d71.6.',cost:300,cat:'qol',req:['cost_reduce_1'],tier:1,x:235,y:360},
+  {id:'tlama_2',label:"Tlamacazqui's Favor II",labelEs:'Favor del Tlamacazqui II',desc:'The Teocalli Rite price climbs \u00d71.4 per Rite.',descEs:'El precio del Rito del Teocalli sube \u00d71.4 por Rito.',cost:2500,cat:'qol',req:['trade_route'],tier:2,x:130,y:360},
+  {id:'flower_barter',label:'Flower Barter',labelEs:'Trueque de Flores',desc:'The Pochteca accepts <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flowers \u2014 pay for Offerings with Flowers as well as Cacao.',descEs:'El Pochteca acepta <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flores \u2014 paga las Ofrendas con Flores adem\u00e1s de Cacao.',cost:1500,cat:'qol',req:['cost_reduce_2'],tier:2,x:130,y:294},
+  {id:'offering_surplus',label:'Offering Surplus',labelEs:'Excedente de Ofrendas',desc:'Reroll the Pochteca\u2019s wares for Cacao (cost rises with each reroll)',descEs:'Vuelve a tirar la mercancía del Pochteca con Cacao (el costo sube con cada tirada)' /* v1334: the old '+25 each' text predated the v922/v923 layer + growth bands */,cost:64,cat:'qol',req:['cost_reduce_1'],tier:1,x:235,y:450},
+  {id:'codex_services',label:'Codex Services',labelEs:'Servicios de Códice',desc:'Unlocks the Tlacuilo — a wandering scribe who records and clones vassals in the Tianguis. (Appears with the Pochteca)',descEs:'Desbloquea al Tlacuilo — un escriba errante que registra y clona vasallos en el Tianguis. (Aparece con el Pochteca)',cost:30,cat:'qol',req:['cost_reduce_1'],tier:1,x:340,y:450},
+  {id:'cost_reduce_1',label:'Cheaper Blood I',labelEs:'Sangre más Barata I',desc:'Level-up Blood costs reduced by 10%',descEs:'Los costos de Sangre para subir de nivel se reducen 10%',cost:25,cat:'qol',req:['hub'],tier:1,x:340,y:360},
+  {id:'cost_reduce_2',label:'Cheaper Blood II',labelEs:'Sangre más Barata II',desc:'Level-up Blood costs reduced by another 15% (total -25%)',descEs:'Los costos de Sangre para subir de nivel se reducen otro 15% (total −25%)',cost:550, /* v871: 600 -> 550 */cat:'qol',req:['cost_reduce_1'],tier:2,x:235,y:294},
+  {id:'flower_reduce',label:'Flower Discount',labelEs:'Descuento de Flores',desc:'Teocalli Rite price reduced by 15%',descEs:'El precio del Rito del Teocalli se reduce 15%',cost:450,cat:'qol',req:['cost_reduce_1'],tier:2,x:130,y:430},
+  {id:'chima_1',label:'Chimalli Armor I',labelEs:'Armadura Chimalli I',desc:'While a unit holds Chimalli, it takes 10% less damage.',descEs:'Mientras una unidad conserve su Chimalli, recibe 10% menos da\u00f1o.',/* v1922 [Genaro]: was a 3rd Chimalli stack */cost:1800,cat:'qol',req:['flower_reduce'],tier:3,x:25,y:430},
+  {id:'chima_2',label:'Chimalli Armor II',labelEs:'Armadura Chimalli II',desc:'While a unit holds Chimalli, it takes 20% less damage (replaces Chimalli Armor I).',descEs:'Mientras una unidad conserve su Chimalli, recibe 20% menos da\u00f1o (reemplaza Armadura Chimalli I).',/* v1922: was a hidden 4th stack */cost:2600,cat:'qol',req:['chima_1'],tier:4,x:-80,y:430},
+  {id:'forsake_1',label:'Forsake I',labelEs:'Repudiar I',desc:'Once per run, forsake a Teocalli Rite gift: it is replaced and never appears again that run.',descEs:'Una vez por partida, repudia un don del Rito del Teocalli: se reemplaza y no vuelve a aparecer en esa partida.',/* v1922 */cost:1500,cat:'allies',req:['ally_slot_4'],tier:3,x:700,y:594},
+  {id:'forsake_2',label:'Forsake II',labelEs:'Repudiar II',desc:'A 2nd forsake per run.',descEs:'Un 2.\u00ba repudio por partida.',cost:5000,cat:'allies',req:['forsake_1'],tier:4,x:700,y:662},
+  {id:'forsake_3',label:'Forsake III',labelEs:'Repudiar III',desc:'A 3rd forsake per run.',descEs:'Un 3.er repudio por partida.',cost:15000,cat:'allies',req:['forsake_2'],tier:5,x:700,y:735},
 ];
 // v382: decramp — push the GODS branch north and the ALLIES branch south (hub stays centered).
 // Leaves the WEST/ECONOMY zone open (x < 25) for the future Tlacuilo unlock + Pochteca upgrade nodes.
@@ -6055,6 +6283,9 @@ function loadDT(){
     if(d){const p=JSON.parse(d);DT.teotl=p.teotl||0;DT.unlocked=new Set(p.unlocked||[]);DT.tecpatl_level=p.tecpatl_level||0;DT.tecpatlBeaten=p.tecpatlBeaten||0;DT.pochFreeUsed=!!p.pochFreeUsed; /* v1372 */DT.tecpatl_seen=new Set(p.tecpatl_seen||[]);DT.godTecpatl=p.godTecpatl||{};DT.champions=p.champions||{};DT.blessedGod=p.blessedGod||null;DT.blessedUsed=!!p.blessedUsed;DT.fxMode=p.fxMode||null;DT.bossLoss=(p.bossLoss&&typeof p.bossLoss==='object')?p.bossLoss:null; /* v1409 */} /* v1019 */ // v830 · v937: loadDT rebuilds DT from a fixed whitelist, so anything absent here is silently dropped on reload -- which is exactly how the blessing vanished
     // v303 migration: dmg_preview became Strike Boost's prereq — grant it free to saves that already own strike_boost
     if(DT.unlocked.has('strike_boost')&&!DT.unlocked.has('dmg_preview'))DT.unlocked.add('dmg_preview');
+    /* v1933: Flower Barter left trade_route (now Tlamacazqui's Favor I, behind Cheaper Blood I). Owners keep Flower Barter, and the new parent comes free. */
+    let _mk33=false;try{_mk33=!!(JSON.parse(localStorage.getItem('teotlan_dt')||'{}')||{}).v1933;}catch(_e){}
+    if(DT.unlocked.has('trade_route')&&!_mk33){DT.unlocked.add('flower_barter');DT.unlocked.add('cost_reduce_1');}
     // No auto-unlocks: player must interact with Divinity Tree
   }catch(e){
     /* v1039: this used to hard-reset DT, destroying TEOTL, unlocks, penance progress AND the whole
@@ -6073,7 +6304,7 @@ function loadDT(){
     DT.fxMode=p.fxMode||null;
   } // v830
 }
-function saveDT(){try{localStorage.setItem('teotlan_dt',JSON.stringify({teotl:DT.teotl,unlocked:[...DT.unlocked],tecpatl_level:DT.tecpatl_level,tecpatlBeaten:DT.tecpatlBeaten||0,tecpatl_seen:[...DT.tecpatl_seen],godTecpatl:DT.godTecpatl,champions:DT.champions,blessedGod:DT.blessedGod||null,blessedUsed:!!DT.blessedUsed,fxMode:DT.fxMode||null,pochFreeUsed:!!DT.pochFreeUsed,bossLoss:DT.bossLoss||null}));}catch(e){}} /* v1372: pochFreeUsed */ /* v1186: fxMode was set by cycleFxMode and then dropped here, so the Battle FX toggle reset on every reload -- the same whitelist trap the v937 note flags for blessedGod */
+function saveDT(){try{localStorage.setItem('teotlan_dt',JSON.stringify({v1933:1,teotl:DT.teotl,unlocked:[...DT.unlocked],tecpatl_level:DT.tecpatl_level,tecpatlBeaten:DT.tecpatlBeaten||0,tecpatl_seen:[...DT.tecpatl_seen],godTecpatl:DT.godTecpatl,champions:DT.champions,blessedGod:DT.blessedGod||null,blessedUsed:!!DT.blessedUsed,fxMode:DT.fxMode||null,pochFreeUsed:!!DT.pochFreeUsed,bossLoss:DT.bossLoss||null}));}catch(e){}} /* v1372: pochFreeUsed */ /* v1186: fxMode was set by cycleFxMode and then dropped here, so the Battle FX toggle reset on every reload -- the same whitelist trap the v937 note flags for blessedGod */
 loadDT();
 /* v1187: the v1186 touch-device auto-seed is gone. Genaro's call -- Full is the intended
    presentation and should be what an iPad player sees by default. The persistence fix and the
@@ -6224,7 +6455,7 @@ const OFFERINGS={
   tecuitlatl_cake:{name:t('ui.ev.tecuitlatlCake'),nameEs:'Pastel de Tecuitlatl',tier:'event',icon:'🍵',desc:'+20% max TP, −10% TP cost',descEs:'+20% de PT máx., −10% de costo de PT',flavor:t('ui.ev.cakeDesc'),flavorEs:'Tu espíritu se aviva.',eff:{tpMult:1.20,tpCostMult:0.90}},
   warriors_xocolatl:{name:t('ui.ev.warriorXocolatl'),nameEs:'Xocolatl del Guerrero',tier:'event',icon:'🍫',desc:'Battle-start ATK/MAG UP ×1',descEs:'AUMENTO ATQ/MAG ×1 al inicio de la batalla',flavor:t('ui.ev.xocolatlDesc'),flavorEs:'El fuego prende en tu sangre.',eff:{battleStartAtkBuff:true}},
   /* v1073: the three Temazcal baths. One per run -- the event offers a single choice. */
-  xihuitl_steam:{name:'Xihuitl Steam',nameEs:'Vapor de Xihuitl',tier:'event',icon:'🌿',desc:'Altar Chimalli cap doubled',descEs:'El límite de Chimalli del Altar se duplica',flavor:'Herbs on hot stone. The steam sets like a second skin.',flavorEs:'Hierbas sobre piedra caliente. El vapor se asienta como una segunda piel.',eff:{chimaCapMult:2}},
+  xihuitl_steam:{name:'Xihuitl Steam',nameEs:'Vapor de Xihuitl',tier:'event',icon:'🌿',desc:'Chimalli Ward at every battle start: every ally gets Chimalli worth 10% of max HP',descEs:'Guarda Chimalli al inicio de cada batalla: cada aliado recibe Chimalli por 10% de sus PV máx.',flavor:'Herbs on hot stone. The steam sets like a second skin.',flavorEs:'Hierbas sobre piedra caliente. El vapor se asienta como una segunda piel.',eff:{startChimalliAll:0.10}}, /* v1923 [Genaro]: was chimaCapMult:2 -- the Altar's Chimalli shop is gone since v1918 */
   tecpatl_steam:{name:'Tecpatl Steam',nameEs:'Vapor de Tecpatl',tier:'event',icon:'🪨',desc:'Battle-start DEF/RES UP ×2',descEs:'AUMENTO DEF/RES ×2 al inicio de la batalla',flavor:'Stone drawn from the fire, still ticking as it cools.',flavorEs:'Piedra sacada del fuego, aún crujiendo mientras se enfría.',eff:{battleStartDefBuff:2}},
   ihiyotl_steam:{name:'Ihiyotl Steam',nameEs:'Vapor de Ihiyotl',tier:'event',icon:'💨',desc:'First offensive action each battle deals 1.5× damage',descEs:'La primera acción ofensiva de cada batalla hace 1.5× de daño',flavor:'You breathe out, and the vapour goes with you.',flavorEs:'Exhalas, y el vaho se va contigo.',eff:{ihiyotlSteam:1.5}},
   // Event-exclusive — Teocuitlapizque Forge
@@ -6359,6 +6590,7 @@ function getOfferingEffects(){
     if(f.flatMagByElement)Object.keys(f.flatMagByElement).forEach(el=>e.flatMagByElement[el]=(e.flatMagByElement[el]||0)+f.flatMagByElement[el]);
     if(f.battleStartAtkBuff)e.battleStartAtkBuff=true;
     if(f.chimaCapMult)e.chimaCapMult=(e.chimaCapMult||1)*f.chimaCapMult; /* v1073 */
+    if(f.startChimalliAll)e.startChimalliAll=(e.startChimalliAll||0)+f.startChimalliAll; /* v1923 */
     if(f.battleStartDefBuff)e.battleStartDefBuff=Math.max(e.battleStartDefBuff||0,f.battleStartDefBuff); /* v1073 */
     if(f.ihiyotlSteam)e.ihiyotlSteam=Math.max(e.ihiyotlSteam||0,f.ihiyotlSteam); /* v1073 */
     /* v807 */
@@ -6669,6 +6901,10 @@ function applyOfferings(){
     _gh.forEach(u=>grantChimalli(u,oe.guardianStartChimalli,'Tlahuiztli Suit'));
     if(_gh.length)addLog(isEs()?`<span class="log-sh">\u{1FAB6} Traje Tlahuiztli: ${_gh.length} ${_gh.length>1?'Guardianes':'Guardián'} +Chimalli</span>`:`<span class="log-sh">\u{1FAB6} Tlahuiztli Suit: ${_gh.length} Guardian${_gh.length>1?'s':''} +Chimalli</span>`);
   }
+  /* v1923 [Genaro]: Xihuitl Steam -- a free Chimalli Ward (10% max HP) on every ally at battle start */
+  if(oe.startChimalliAll>0){const hit=(G.units||[]).filter(u=>u&&u.isAlly&&u.currentHp>0&&!u._sacVictim);
+    hit.forEach(u=>grantChimalli(u,oe.startChimalliAll,'Xihuitl Steam'));
+    if(hit.length)addLog(isEs()?`<span class="log-sh">\u{1F33F} Vapor de Xihuitl: Guarda Chimalli para ${hit.length} ${hit.length>1?'aliados':'aliado'}</span>`:`<span class="log-sh">\u{1F33F} Xihuitl Steam: Chimalli Ward on ${hit.length} ${hit.length>1?'allies':'ally'}</span>`);}
   /* v881: Tecciztecatl Conch — Chimalli to EVERY unit of an element (Moctezuma Shield picks one at random). */
   Object.keys(oe.startChimalliByElement||{}).forEach(el=>{
     const amt=oe.startChimalliByElement[el];if(!(amt>0))return;
@@ -6928,6 +7164,7 @@ function offeringStatLayer(base,element,isGod,type,turquoise,isTlaloqueU,isPatro
     if(f.critMultBonus)hit=true;
     if(f.battleStartAtkBuff)hit=true;
     if(f.chimaCapMult&&f.chimaCapMult!==1)hit=true; /* v1073 */
+    if(f.startChimalliAll)hit=true; /* v1923 */
     if(f.battleStartDefBuff)hit=true; /* v1073 */
     if(f.ihiyotlSteam)hit=true; /* v1073 */
     if(f.fireKnife&&_M('fire'))hit=true;
@@ -7051,7 +7288,9 @@ function renderRelicBar(){
     const _cnt=_left>=1?`<span class="relic-count">${_left}</span>`:'';
     const _note=_note0; // v373: 'Exhausted for this battle/run' or 'N rounds left' · v1077: reuse the hoisted call
     return `<div class="relic${_spent?' relic-spent':''}" data-relic="${id}" aria-label="${String(L(o,'name')).replace(/"/g,'&quot;')}" onmouseenter="relicTip(event,'${id}')" onmousemove="relicTip(event,'${id}')" onmouseleave="relicTipHide()" onclick="showOfferingInfo('${id}')">${o.icon}${_cnt}</div>`;}).join('')):'';
-  ['relic-bar','relic-bar-shop'].forEach(bid=>{const el=document.getElementById(bid);if(el)el.innerHTML=html;});
+  let _rh='';try{_rh=riteRelicHtml();}catch(e){} /* v1924: Teocalli Rite boons, stacked */
+  const html2=_rh?(held.length?html+_rh:'<span class="relic-lbl">'+t('ui.tianguis.offerings')+'</span>'+_rh):html;
+  ['relic-bar','relic-bar-shop'].forEach(bid=>{const el=document.getElementById(bid);if(el)el.innerHTML=html2;});
 }
 function relicTip(e,id){_tipOwn(e);const o=OFFERINGS[id];if(!o)return;const tt=document.getElementById('relic-tooltip');if(!tt)return;
   const _n=offeringStatusNote(id);
@@ -7801,7 +8040,7 @@ const SPEC_FMT_U={
   mw2:{ty:'MAG',pow:'1.3\u00d7',tg:1,fx:'Heals itself for the damage dealt.',fxEs:'Se cura por el da\u00f1o infligido.'},
   mw3:{ty:'SUP',heal:'18%',cleanse:1},
   mw4:{ty:'MAG',pow:'1.4\u00d7',tg:3,upTo:1},
-  me1:{ty:'ATK',pow:'0.5\u00d7',perHit:1,hits:3,random:1,fx:'+10% crit chance.',fxEs:'+10% de probabilidad de cr\u00edtico.'},
+  me1:{ty:'ATK',pow:'0.5\u00d7',perHit:1,hits:5,random:1,fx:'+10% crit chance.',fxEs:'+10% de probabilidad de cr\u00edtico.'},
   me2:{ty:'ATK',pow:'1.4\u00d7',tg:3,upTo:1},
   me3:{ty:'SUP',heal:'16%',fx:'All allies gain {st:defup} \u00d71.',fxEs:'Todos los aliados ganan {st:defup} \u00d71.'},
   me4:{ty:'ATK',pow:'1.7\u00d7',tg:1,fx:'Applies {st:slow}.',fxEs:'Aplica {st:slow}.'},
@@ -8374,7 +8613,8 @@ function getDTEffects(){
     /* v1787: duplicate cacaoBonus key removed -- the later one below always won (audit D4) */
     vassalAffinity:u.has('vassal_affinity'),
     godlyCompassion:u.has('godly_compassion'),
-    maxAllies:u.has('ally_slot_6')?6:u.has('ally_slot_5')?5:u.has('ally_slot_4')?4:u.has('ally_slot_3')?3:2,
+    maxAllies:2, /* v1918: every run starts at 2; more slots only come from the Teocalli Rite (G.rite.slots) */
+    riteCards:2+(u.has('ally_slot_3')?1:0)+(u.has('ally_slot_4')?1:0)+(u.has('ally_slot_5')?1:0),riteReroll:u.has('ally_slot_6'), /* v1918: the old ally-slot nodes, same ids */
     minionRebirth:u.has('minion_rebirth'),
     minionRebirth2:u.has('minion_rebirth_2'),
     godStatsMult:1+(u.has('god_stats_1')?0.05:0)+(u.has('god_stats_2')?0.05:0), /* v1782: ranks add (+10% total, as the text says) */
@@ -8393,6 +8633,8 @@ function getDTEffects(){
     chimaArmorPerStack:0.05,
     chimaMaxStacks:u.has('chima_2')?4:u.has('chima_1')?3:2,
     chimaImmune:u.has('chima_2'),
+    chimaDR:u.has('chima_2')?0.2:u.has('chima_1')?0.1:0, /* v1922: damage taken while Chimalli holds */
+    riteForsake:(u.has('forsake_1')?1:0)+(u.has('forsake_2')?1:0)+(u.has('forsake_3')?1:0), /* v1922 */
     cacaoBonus:(1+(u.has('theobroma')?0.10:0)+(u.has('theobroma2')?0.15:0)), // v820 · v1789: Layer 3+ x0.7 removed -- mercenary cost and unitCacaoValue follow the v1788 reward change
     /* v1790: combo nodes in the old synergy / pantheon slots (same ids). Effects land with the combo builds. */
     resonance1:u.has('synergy_unlock'),   // Patron Resonance I: +10% damage on patron-element combos
@@ -8401,7 +8643,8 @@ function getDTEffects(){
     divineRelay:u.has('pantheon_boost_2'),// Divine Relay: relay heal/TP for vassals and Guardians
     linkedBounty:(u.has('linked_bounty_1')?10:0)+(u.has('linked_bounty_2')?10:0), // v1826 Linked Bounty I/II: +10 each to the combo spoils cap
     unbrokenChain:u.has('god_affinity'),  // Unbroken Chain: one same-element strike per combo doesn't break it
-    offeringFlowerPay:u.has('trade_route'), /* v1326: was pochtecaUnlocked -- the node now gates Flower payment, not the vendor */
+    offeringFlowerPay:u.has('flower_barter'), /* v1933: moved off trade_route */
+    riteGrowth:1.6-(u.has('trade_route')?0.1:0)-(u.has('tlama_2')?0.1:0), /* v1933: Tlamacazqui's Favor I/II */ /* v1326: was pochtecaUnlocked -- the node now gates Flower payment, not the vendor */
     offeringRerollUnlocked:u.has('offering_surplus'),
     tlacuiloUnlocked:u.has('codex_services'),
   };
@@ -8571,6 +8814,9 @@ function showDivTree(){
   if(!V['divtree_intro_seen']){
     V['divtree_intro_seen']='1';saveV();
     setTimeout(showDivTreeIntro,300); /* v1413: paged */
+  }else if(!V['dt_vision_notice']&&DT.unlocked.has('ally_slot_3')){ /* v1922: the slot nodes changed meaning in v1918 */
+    V['dt_vision_notice']='1';saveV();
+    setTimeout(()=>showMo('<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>',t('ui.dt.visionT'),t('ui.dt.visionB'),[{label:t('ui.common.understood'),fn:()=>{}}]),350);
   }
 }
 
@@ -8779,7 +9025,7 @@ function tryUnlockNode(node){
   if(!canUnlock){notify(t('ui.msg.prereqFirst'),'#e07070');return;}
   if(node.free||node.cost===0){DT._justUnlocked=node.id;AUD.play('divtree_buy');/* v1901 */DT.unlocked.add(node.id);saveDT();document.getElementById('div-teotl-count').textContent=DT.teotl;renderDivTree();notify(t('ui.msg.nodeUnlocked',{name:node.label}),'#50e090');return;}
   if(DT.teotl<node.cost){notify(t('ui.msg.needTeotl',{n:node.cost,have:DT.teotl}),'#e07070');return;}
-  showMo('✦',node.label,node.desc+'\n\n'+t('ui.dt.confirmBody',{n:node.cost,have:DT.teotl}),[ /* v1399: ES */
+  showMo('<svg class="tl tl-teotl" style="width:44px;height:44px"><use href="#tl-teotl"/></svg>',node.label,node.desc+'\n\n'+t('ui.dt.confirmBody',{n:node.cost,have:DT.teotl}),[ /* v1399: ES */
     {label:t('ui.dt.unlockBtn',{n:node.cost}),cls:'btn-teotl',fn:()=>{DT._justUnlocked=node.id;AUD.play('divtree_buy');/* v1901 */DT.teotl-=node.cost;DT.unlocked.add(node.id);saveDT();document.getElementById('div-teotl-count').textContent=DT.teotl;renderDivTree();notify(t('ui.msg.nodeUnlocked',{name:node.label}),'#50e090');}},
     {label:t('ui.common.cancel'),fn:()=>{}}
   ]);
@@ -8995,7 +9241,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1917'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1942'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -9946,7 +10192,7 @@ const MICTLAN_CAPS=[
   {id:'mw3',name:'River Wind',nameEs:'Viento del Río',icon:'🪶',element:'wind',type:'MAG',hp:70,atk:0,mag:13,def:3,res:14,np:25,npCost:12,ability:'Gust Mend',abilityEs:'Ráfaga Sanadora',ad:'Heal all allies 18% HP + cleanse',adEs:'Cura 18% de PV a todos los aliados + Limpieza',acd:11,fv:3},
   {id:'mw4',name:'Grit Wraith',nameEs:'Espectro de Arenilla',icon:'⛈',element:'wind',type:'MAG',hp:78,atk:0,mag:16,def:3,res:16,np:28,npCost:12,ability:'Howling Gust',abilityEs:'Ráfaga Aullante',ad:'1.4×MAG to 3 targets',adEs:'1.4×MAG a 3 enemigos',acd:11,fv:4},
   // EARTH — PHYS units: high DEF, low RES → magic strikes are better against them
-  {id:'me1',name:'Bone Walker',nameEs:'Andante de Huesos',icon:'🦴',element:'earth',type:'PHYS',hp:110,atk:11,mag:0,def:18,res:4,np:25,npCost:9,ability:'Bone Crush',abilityEs:'Trituración de Huesos',ad:'0.5×ATK, 3 hits to random enemies, +20% crit chance',adEs:'0.5×ATQ, 3 golpes a enemigos al azar, +20% de probabilidad de crítico',acd:12,fv:4},
+  {id:'me1',name:'Bone Walker',nameEs:'Andante de Huesos',icon:'🦴',element:'earth',type:'PHYS',hp:110,atk:14,mag:0,def:16,res:3,np:25,npCost:9,ability:'Bone Crush',abilityEs:'Trituración de Huesos',ad:'0.5×ATK, 5 hits to random enemies, +20% crit chance',adEs:'0.5×ATQ, 5 golpes a enemigos al azar, +20% de probabilidad de crítico',acd:12,fv:4},
   {id:'me2',name:'Stone Serpent',nameEs:'Serpiente de Piedra',icon:'🗿',element:'earth',type:'PHYS',hp:100,atk:12,mag:0,def:16,res:4,np:22,npCost:12,ability:'Coil Crush',abilityEs:'Constricción',ad:'1.4×ATK to 3 targets',adEs:'1.4×ATQ a 3 enemigos',acd:10,fv:3},
   {id:'me3',name:'Cempoal Wraith',nameEs:'Espectro Cempoal',icon:'🌺',element:'earth',type:'MAG',hp:95,atk:0,mag:10,def:6,res:9,np:28,npCost:15,ability:'Death Bloom',abilityEs:'Floración Mortal',ad:'Heal all 16% + {{st:defup}}×1 all',adEs:'Cura 16% a todos + {{st:defup}} ×1 a todos',acd:11,fv:3},
   {id:'me4',name:'Obsidian Skull',nameEs:'Cráneo de Obsidiana',icon:'💀',element:'earth',type:'PHYS',hp:115,atk:13,mag:0,def:18,res:4,np:22,npCost:9,ability:'Bone Shard',abilityEs:'Esquirla de Hueso',ad:'1.7×ATK to 1 target + {{st:slow}} ×1',adEs:'1.7×ATQ a 1 enemigo + {{st:slow}} ×1',acd:9,fv:4},
@@ -12995,7 +13241,7 @@ function debugJumpBoss(layer,slot){ /* v1409: slot 5 = mid-boss, default 8 */
   G.l5BossChoice=null;G._scaldingMiasmaActive=false;
   G.chosenDifficulty=null;G.pendingEnemies=null;G.cachedEasy=null;G.cachedHard=null;
   G.pendingEvent=null;G._pendingEventRolled=true;
-  if(!DT.unlocked.has('trade_route'))DT.unlocked.add('trade_route'); // runtime unlock so the Pochteca is testable here
+  if(!DT.unlocked.has('flower_barter'))DT.unlocked.add('flower_barter'); // runtime unlock so the Pochteca is testable here (v1933: Flower Barter's own id)
   if(!DT.unlocked.has('codex_services'))DT.unlocked.add('codex_services'); // runtime unlock so the Tlacuilo is testable here
   G._pochtecaGuarantee=true; // guarantee the stall in this debug Tianguis
   G.dte=getDTEffects();
@@ -13315,7 +13561,7 @@ function initG(){
   bumpBattleEpoch(); // a new run invalidates every callback from the old one
   const dte=getDTEffects();
   G={res:{blood:(dte.bloodStartBonus||0),cacao:(dte.cacaoStartBonus||0),flower:0},god:null,party:[],deadGods:[],captured:[],deplSel:[],
-    levels:{},surge:{},shields:{},shieldsBought:0,godsBought:0,offeringsBought:0,offeringRerolls:0,offeringRerollCD:[],
+    levels:{},surge:{},shields:{},shieldsBought:0,godsBought:0,rite:{n:0,boons:{},slots:0,pending:null}, /* v1918: Teocalli Rite */offeringsBought:0,offeringRerolls:0,offeringRerollCD:[],
     layer:1,battleNum:1,chosenDifficulty:null,cachedEasy:null,cachedHard:null,pendingEnemies:null,
     /* v1200: which L5 boss this run actually faced. Distinct from l5BossChoice, which is
        LAYER-scoped and wiped by layerTransition on the way to L6; this one is RUN-scoped so the
@@ -13670,7 +13916,7 @@ function notify(msg,col){const n=document.getElementById('notif');
   /* v1178: innerHTML, not textContent -- offering icons can be tl- SVG tokens (Moctezuma
      Shield) and were being printed as raw tags. All callers build from internal strings. */
   n.innerHTML=msg;n.style.color=col||'#50c080';if(col==='#e05050'||col==='#e07070')AUD.play('ui_error',{gap:250}); /* v1901: red notices = a refused action */n.style.display='block';clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',2400);}
-function showMo(icon,title,body,actions,onDismiss){if(window._cxHoldMo){(window._cxMoQ=window._cxMoQ||[]).push([icon,title,body,actions,onDismiss]);return;} /* v1366: held while the victory plays */ /* v785: onDismiss also fires when the modal is closed via its X or by clicking the backdrop -- both of those call hideMo() directly and never reach an action callback, which soft-locked the Cipactli cutscene */_pgReset(); /* v1413: a plain popup never inherits a paged popup's art, dots or step counter */document.getElementById('mo-icon').innerHTML=icon;document.getElementById('mo-title').textContent=title;document.getElementById('mo-body').innerHTML=body.replace(/\n/g,'<br>');const ac=document.getElementById('mo-actions');ac.innerHTML='';actions.forEach(a=>{const b=document.createElement('button');b.className='btn '+(a.cls||'');if(/^<svg /.test(a.label||''))b.innerHTML=a.label;else b.textContent=a.label; /* v1872: icon labels */b.onclick=()=>{if(typeof G!=='undefined'&&G)G._moDismiss=null;hideMo();if(typeof a.fn==='function')a.fn();}; /* v836: a label-only action is a reasonable thing to write; it should close the modal, not throw */ac.appendChild(b);});document.getElementById('mo').classList.add('open');if(typeof G!=='undefined'&&G)G._moDismiss=onDismiss||null;try{if(title===t('ui.unlock.title')||title===t('ui.unlock.titleF')||title===t('ui.unlock.titleN'))AUD.play('god_unlock');}catch(_e){} /* v1901 */}
+function showMo(icon,title,body,actions,onDismiss){if(window._cxHoldMo){(window._cxMoQ=window._cxMoQ||[]).push([icon,title,body,actions,onDismiss]);return;} /* v1366: held while the victory plays */ /* v785: onDismiss also fires when the modal is closed via its X or by clicking the backdrop -- both of those call hideMo() directly and never reach an action callback, which soft-locked the Cipactli cutscene */_pgReset(); /* v1413: a plain popup never inherits a paged popup's art, dots or step counter */const _unlMo=!!title&&(title===t('ui.unlock.title')||title===t('ui.unlock.titleF')||title===t('ui.unlock.titleN')); /* v1925 [Genaro]: patron unlocks show the pixel art only, no emoji */document.getElementById('mo-icon').innerHTML=_unlMo?'':icon;if(_unlMo)document.getElementById('mo-icon').style.display='none';document.getElementById('mo-title').textContent=title;document.getElementById('mo-body').innerHTML=body.replace(/\n/g,'<br>');const ac=document.getElementById('mo-actions');ac.innerHTML='';actions.forEach(a=>{const b=document.createElement('button');b.className='btn '+(a.cls||'');if(a.html)b.innerHTML=a.html;else if(/^<svg /.test(a.label||''))b.innerHTML=a.label;else b.textContent=a.label; /* v1940: a.html = markup label */ /* v1872: icon labels */b.onclick=()=>{if(typeof G!=='undefined'&&G)G._moDismiss=null;hideMo();if(typeof a.fn==='function')a.fn();}; /* v836: a label-only action is a reasonable thing to write; it should close the modal, not throw */ac.appendChild(b);});document.getElementById('mo').classList.add('open');if(typeof G!=='undefined'&&G)G._moDismiss=onDismiss||null;try{if(title===t('ui.unlock.title')||title===t('ui.unlock.titleF')||title===t('ui.unlock.titleN'))AUD.play('god_unlock');}catch(_e){} /* v1901 */}
 /* ═══ v1413: showPaged -- multi-step onboarding popup on the shared #mo ═══════
    o = {icon, glow, pages:[{art:()=>html, tall, title, body, onShow}], done:{label, fn}}
    Closing early (X / backdrop) runs done.fn too, so a player who skips the pages
@@ -13680,12 +13926,13 @@ function _pgStopFx(){if(window._pgTpT){clearInterval(window._pgTpT);window._pgTp
 function _pgReset(){_pgStopFx();
   const a=document.getElementById('mo-art'),st=document.getElementById('mo-step'),d=document.getElementById('mo-dots'),ic=document.getElementById('mo-icon'),mb=document.querySelector('#mo .mb');
   if(a)a.innerHTML='';if(st)st.textContent='';if(d)d.innerHTML='';if(ic)ic.style.display='flex';if(mb)mb.classList.remove('pg-out');
-  const _mo=document.getElementById('mo');if(_mo)_mo.classList.remove('ssm-mode','obl-mode','cmbtut');} /* v1523: a plain popup never inherits the Soul Surge layout */
+  const _mo=document.getElementById('mo');if(_mo)_mo.classList.remove('ssm-mode','obl-mode','cmbtut','pgw-mode');} /* v1523: a plain popup never inherits the Soul Surge layout */
 function showPaged(o){
   if(window._cxHoldMo){setTimeout(()=>showPaged(o),400);return;}
   let i=0,done=false;const n=o.pages.length;
   const fin=()=>{if(done)return;done=true;_pgStopFx();if(o.done&&typeof o.done.fn==='function')o.done.fn();};
   showMo(o.icon||'','','',[],fin);
+  if(o.wide){const _m=document.getElementById('mo');if(_m)_m.classList.add('pgw-mode');} /* v1921 */
   const $=id=>document.getElementById(id),mb=document.querySelector('#mo .mb');
   const paint=()=>{
     const p=o.pages[i];_pgStopFx();
@@ -13743,19 +13990,44 @@ function showPochtecaIntro(xochi){
    They now receive a Lv 5 Nemini OFFERING -- the same unit page 1 already uses as its example. It lives in
    G.tutOffer, NOT in G.captured, so it is sacrifice-only by construction (no party, training, spare, events,
    Tlacuilo -- none of the ~180 G.captured sites can see it). Continue stays gated until it is sacrificed. */
-function tutOfferNeeded(){return !(G.captured||[]).some(cu=>!(G.deplSel.includes(capKey(cu))||isInSacSlot(capKey(cu))));}
+function tutOfferNeeded(){const _fl=(G.res.flower||0)+(G.captured||[]).filter(cu=>!(G.deplSel.includes(capKey(cu))||isInSacSlot(capKey(cu)))).reduce((s,cu)=>s+sacFP(cu),0);return _fl<5;} /* v1918: the offering now comes whenever the player can't reach the first 5-Flower Rite (was: only with nothing to sacrifice) */
 function doTutOfferSac(){
   const o=G.tutOffer;if(!o)return;const _fl0=G.res.flower;
   /* v1737 [Genaro]: the tutorial offering plays the same altar rite as any sacrifice (was the old card burst) */
   const _rite=!!(window.tgsRite&&window.tgsRite([{cu:tplById(o.baseId)||{icon:'?'},fv:o.fv}],1,_fl0));
   if(!_rite)sacrificeFx('tutoffer',o.fv); /* before renderAltar tears the card down */
-  G.tutOffer=null;G.res.flower+=o.fv;if(G.runStats)G.runStats.sacrificed++;
+  G.tutOffer=null;G.res.flower+=o.fv;if(G.runStats)G.runStats.sacrificed++;document.body.classList.remove('tut-sac-focus'); /* v1921 */
   notify(t('ui.msg.plusFlowers',{n:o.fv}),'#d4af37');
   if(typeof ftueArrowClear==='function')ftueArrowClear();
   renderRes('rb-shop');renderPartyChips();renderAltar();
   if(_rite){const _c=document.querySelector('#rb-shop .tl-quincunx');const _v=_c&&_c.closest('.res')&&_c.closest('.res').querySelector('.res-val');if(_v)_v.textContent=String(_fl0);} /* v1737: climbs as the knife falls */
   else animateResGain('rb-shop','Flowers',_fl0,G.res.flower);
   ftueGateUpdate();try{saveRun();}catch(e){}
+  G._riteGuide=true;riteGuideStart(); /* v1920 [Genaro]: Sacrifice -> Teocalli Rite tab -> Perform the Rite */
+}
+/* v1920: gold arrow walks the player from the sacrifice to the Rite: Altar tab (if they left it), the Teocalli Rite
+   sub-tab, then the Perform button. Hidden while a popup or an altar scene plays; ends once the rite is performed
+   or the player leaves the Tianguis. */
+let _riteGuideIv=null,_rgA=null,_rgKey='';
+function riteGuideStop(){if(_riteGuideIv){clearInterval(_riteGuideIv);_riteGuideIv=null;}if(_rgA&&_rgA.parentNode)_rgA.parentNode.removeChild(_rgA);_rgA=null;_rgKey='';}
+function riteGuideStart(){
+  if(_riteGuideIv)return;
+  _riteGuideIv=setInterval(function(){try{
+    const scr=document.getElementById('screen-shop');
+    if(!G._riteGuide||!scr||!scr.classList.contains('active')){G._riteGuide=false;riteGuideStop();return;}
+    const r=riteSt();if(r.pending&&r.pending.length){G._riteGuide=false;riteGuideStop();return;}
+    if(!_rgA){_rgA=document.createElement('div');_rgA.className='ftue-arrow';_rgA.setAttribute('aria-hidden','true');_rgA.textContent='\u27a4';_rgA.style.display='none';document.body.appendChild(_rgA);}
+    const mo=document.getElementById('mo'),bc=document.body.classList;
+    if((mo&&mo.classList.contains('open'))||bc.contains('tgs-rite')||bc.contains('tgs-draw')||bc.contains('tgs-summon')||G.tutOffer){_rgA.style.display='none';return;}
+    const pa=document.getElementById('panel-altar');let el,pr,k;
+    if(!pa||!pa.classList.contains('active')){el=document.getElementById('tab-altar');pr=['right','below','left'];k='tab';}
+    else if(subViewOf('altar')!=='rec'){el=document.getElementById('sub-rec');pr=['right','below','left'];k='sub';}
+    else{el=document.querySelector('#altar-gods-list .rite-go');pr=['below','left','right','above'];k='go';}
+    if(!el||!el.offsetParent||el.disabled){_rgA.style.display='none';return;}
+    if(k!==_rgKey){_rgKey=k;try{if(typeof _asFullyVisible==='function'&&!_asFullyVisible(el))el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+      if(k==='go')notify(t('ui.trite.guide'),'#d4af37');}
+    _rgA.style.display='none';_gaPlace(_rgA,el,pr,[]);
+  }catch(e){}},400);
 }
 function tutOfferPoint(){try{setSubView('altar','sac');}catch(e){} /* v1726 */setTimeout(()=>{const b=document.getElementById('tut-offer-btn');if(!b)return;try{b.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}setTimeout(()=>ftuePointAt(b),350);},120);}
 /* v1719 [Genaro, GCMX day 2 #3]: players ignored Soul Surge after the bare picker popup. The patron's first
@@ -13771,14 +14043,20 @@ function showSurgeIntro(key){
 }
 function showAltarIntro(){
   const nem=tplById('mw1'),fv=sacFPAtLv(nem,5); /* live yield: a template retune can't make the example lie */
-  if(!G.tutOffer&&!G._tutOfferGiven&&tutOfferNeeded()){G.tutOffer={baseId:'mw1',lv:5,fv:fv};G._tutOfferGiven=true;ftueGateUpdate();try{saveRun();}catch(e){}} /* v1711 */
+  if(!G.tutOffer&&!G._tutOfferGiven){G.tutOffer={baseId:'mw1',lv:5,fv:fv};G._tutOfferGiven=true;ftueGateUpdate();try{saveRun();}catch(e){}} /* v1711 */
   const _off=!!G.tutOffer,_gd=G.god||{};
   const _offPage=_off?[{art:()=>'<div class="pa-unit"><span class="lv">'+lvAb()+' 5</span><img class="pa-spr" src="'+_pgSpr('mw1')+'" style="transform:rotate(-8deg)">'+L(nem,'name')+'</div><div class="pa-arrow">➜</div><div class="pa-col"><img class="pa-spr" src="'+_pgSpr(_gd.id)+'">'+L(_gd,'name')+'</div>',
      title:t('ui.tutOffer.title'),body:t('ui.tutOffer.body',{name:L(nem,'name'),god:L(_gd,'name'),fv:fv})}]:[];
-  showPaged({icon:_pgQX,glow:'#2a2408',done:{label:_off?t('ui.tutOffer.go'):t('ui.common.understood'),fn:()=>{switchTab('altar');if(G.tutOffer)tutOfferPoint();}},pages:[
+  showPaged({icon:_pgQX,glow:'#2a2408',wide:true,done:{label:_off?t('ui.tutOffer.go'):t('ui.common.understood'),fn:()=>{switchTab('altar');if(G.tutOffer)tutOfferPoint();}},pages:[
     {art:()=>'<div class="pa-unit" id="pg-sac-unit"><span class="lv">'+lvAb()+' 5</span><img class="pa-spr" src="'+_pgSpr('mw1')+'">'+L(nem,'name')+'</div><div class="pa-arrow">➜</div><div class="pa-gain" id="pg-sac-gain">'+_pgQX+'<span>'+t('ui.ob.flowersN',{n:fv})+'</span></div>',
      title:t('ui.altarIntro.title'),body:t('ui.ob.altar1B'),onShow:_pgSacStart},
-    {art:()=>'<div class="pa-col" style="color:#d4af37">'+_pgQX+'<span>'+t('ui.ob.flowers')+'</span></div><div class="pa-arrow">➜</div><div class="pa-col"><img class="pa-spr" src="'+_pgSpr((G.god&&G.god.id==='tlaloc')?'quetzalcoatl':'tlaloc')+'">'+t('ui.ob.allyGods')+'</div><div class="pa-sep">/</div><div class="pa-col" style="color:#60c0e0"><svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg><span>Chimalli</span></div>',
+    {art:()=>{const _ag=(G.god&&G.god.id==='tlaloc')?'quetzalcoatl':'tlaloc',_agd=GODS.find(g=>g.id===_ag)||{};
+      const rc=(c,tag,ic,nm)=>'<div class="pa-rc '+c+'"><i>'+tag+'</i><div class="ic">'+ic+'</div><span>'+nm+'</span></div>';
+      return '<div class="pa-col pa-rflw" style="color:#d4af37">'+_pgQX+'<span>'+t('ui.ob.flowers')+'</span></div><div class="pa-arrow pa-rflw">➜</div><div><div class="pa-rcards">'
+        +(riteEarlyR1()?['hp','atk','gchima','blood'].map(id=>rc('rar-c',t('ui.trite.rar.c'),riteIcon(id),t('ui.trite.b.'+id))).join('') /* v1939: run 1 before Xochitonal draws Commons only */
+        :rc('rar-god',t('ui.trite.godTag'),'<img src="'+_pgSpr(_ag)+'">',L(_agd,'name'))+rc('rar-g',t('ui.trite.rar.g'),'<b>+1</b>',t('ui.trite.b.slot'))
+        +rc('rar-c',t('ui.trite.rar.c'),stIco('hp'),t('ui.trite.b.hp'))+rc('rar-l',t('ui.trite.rar.l'),'<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>',t('ui.trite.b.bless')))
+        +'</div><div class="pa-keep">'+t('ui.ob.keep1')+'</div></div>';},
      title:t('ui.ob.altar2T'),body:t('ui.ob.altar2B')}
   ].concat(_offPage)}); /* v1711: 'Un alma se ofrece' is the last page, only when an offering was given */
 }
@@ -13787,12 +14065,12 @@ function showDivTreeIntro(){
   const quetz=GODS.find(g=>g.id==='quetzalcoatl');
   const slot=(k,cls,extra)=>'<span class="pa-slot'+(cls?' '+cls:'')+'"'+(extra||'')+'><img src="'+_pgSpr(k)+'"></span>';
   const s3=_pgNode('ally_slot_3'),ci=_pgNode('dmg_preview');
-  showPaged({icon:'<svg class="tl tl-teotl" style="width:1.6em;height:1.6em"><use href="#tl-teotl"/></svg>',glow:'#0e1e30',done:{label:t('ui.dtIntro.ok'),fn:()=>{}},pages:[
+  showPaged({icon:'<svg class="tl tl-teotl" style="width:1.6em;height:1.6em"><use href="#tl-teotl"/></svg>',glow:'#0e1e30',wide:true /* v1942: page 3 art was cut off */,done:{label:t('ui.dtIntro.ok'),fn:()=>{}},pages:[
     {art:()=>'<div class="pa-defeat"><svg class="tl tl-skull"><use href="#tl-skull"/></svg><span>'+t('ui.ob.defeat')+'</span></div><div class="pa-arrow">➜</div><div class="pa-big" style="color:#60c0ff;--glow2:#60c0ff88">'+_pgTE+'</div>',
      title:t('ui.dtIntro.title'),body:t('ui.ob.dt1B')},
-    {tall:true,art:()=>'<div class="pa-tree"><span></span>'+nd('synergy_unlock')+'<span></span>'+nd('trade_route')+'<span class="pa-node hub">'+_pgTE+' '+String(L(_pgNode('hub'),'label')).toUpperCase()+'</span>'+nd('dmg_preview')+'<span></span>'+nd('ally_slot_3')+'<span></span></div>',
+    {tall:true,art:()=>'<div class="pa-tree"><span></span>'+nd('synergy_unlock')+'<span></span>'+nd('cost_reduce_1')+'<span class="pa-node hub">'+_pgTE+' '+String(L(_pgNode('hub'),'label')).toUpperCase()+'</span>'+nd('dmg_preview')+'<span></span>'+nd('ally_slot_3')+'<span></span></div>',
      title:t('ui.ob.dt2T'),body:t('ui.ob.dt2B')},
-    {tall:true,art:()=>'<div class="pa-row"><span class="pa-rlbl">'+L(s3,'label')+'<b>'+_pgTE+s3.cost+'</b></span>'+slot('quetzalcoatl','pat')+slot('me1')+slot('mq1')+slot('mw1','new',' data-new="'+t('ui.ob.new')+'"')+'</div>'
+    {tall:true,art:()=>'<div class="pa-row"><span class="pa-rlbl">'+L(s3,'label')+'<b>'+_pgTE+s3.cost+'</b></span>'+'<span class="pa-slot" style="width:42px;height:58px"><img src="'+_pgSpr('tlaloc')+'" style="width:34px;height:34px"></span><span class="pa-slot" style="width:42px;height:58px">'+stIco('hp')+'</span><span class="pa-slot new" style="width:42px;height:58px;color:#d4af37" data-new="'+t('ui.ob.new')+'"><svg class="tl tl-quincunx" style="width:26px;height:26px;margin:0"><use href="#tl-quincunx"/></svg></span></div>'
       +'<div class="pa-row"><span class="pa-rlbl">'+L(ci,'label')+'<b>'+_pgTE+ci.cost+'</b></span><div class="pa-acts"><button class="btn btn-strike" tabindex="-1"><div>💥 '+t('ui.battle.strike')+' 🗡️</div><div style="font-size:10px;color:#c0a050;margin-top:1px">'+t('ui.ob.dt3Strike')+'</div></button><button class="btn btn-special" tabindex="-1"><div>🔮 '+L(quetz,'ability')+' 🪄</div><div style="font-size:10px;color:#a060e0;margin-top:1px">'+t('ui.ob.dt3Spec')+'</div></button></div></div>',
      title:t('ui.ob.dt3T'),body:t('ui.ob.dt3B')}
   ]});
@@ -13859,10 +14137,8 @@ function shopCanSpend(){
     if(pt&&pt.style.display!=='none'){const fp=getDTEffects().offeringFlowerPay,free=pochFreeAvail();
       for(const it of (G._pochtecaStock||[])){if(!it||it.sold)continue;if(free||ca>=offeringCacaoCost(it))return true;
         if(fp&&fl>=Math.round((it.flowerPrice||it.price)*offeringPriceMult('flower',(OFFERINGS[it.id]||{}).tier)))return true;}}
-    const rc=godCost();for(const gd of (G.altarGodPool||[])){if(!gd)continue;if(fl>=((gd.id==='cihuacoatl'&&G.cihuaFreeSummon)?0:rc))return true;}
-    if(fl>=shCost()){const aps=G.dte.chimaArmorPerStack,mx=(G.dte.chimaMaxStacks||2)*aps*(getOfferingEffects().chimaCapMult||1);
-      const ks=(G.party||[]).map(id=>'god_'+id).concat((G.captured||[]).map(cu=>capKey(cu)));
-      for(const k of ks){if(armorFracFor(k)<mx-1e-9)return true;}}
+    if(G.cihuaFreeSummon)return true;
+    {const _rs=riteSt();if(_rs.pending&&_rs.pending.length)return true;if(fl>=ritePrice()&&riteHasGifts())return true;} /* v1918: the Rite replaces recruits + Chimalli */
     return false;
   }catch(e){return true;}
 }
@@ -15267,7 +15543,7 @@ function _sacFPBase(cu,lv,altar){
      unconditionally here, because the Ball Game Ring offering also calls _sacFPBase -- to pay 10%
      of a slain enemy's Flower value on KILL -- and that is not a sacrifice. Applied before the
      floor below, so a 5 FP vassal pays 6 rather than rounding the bonus away. */
-  if(altar&&typeof hasPassive==='function'&&hasPassive('floralSepulture'))v*=1.20;
+  {let _fm=0;if(altar&&typeof hasPassive==='function'&&hasPassive('floralSepulture'))_fm+=0.20;if(altar)_fm+=0.10*riteLv('bloom');if(_fm)v*=1+_fm;} /* v1927: + Cempasuchil Bloom, additive with Floral Sepulture */
   return Math.max(1,Math.floor(v));
 }
 function sacFP(cu){return _sacFPBase(cu,getLevel(capKey(cu)),true);}
@@ -15369,7 +15645,7 @@ function applyAff(units){
      deployed god) removed. Their DT slots now hold Divine Combos, Divine Relay and Unbroken Chain. */
 }
 
-function getMaxAllies(){return G.dte.maxAllies||2;}
+function getMaxAllies(){return Math.min(6,Math.max(G.dte.maxAllies||2,2+((G.rite&&G.rite.slots)||0)));} /* v1918: Rite slot cards; dte.maxAllies keeps a v1917 save's wider codex until it shrinks */
 function getAllyPool(){
   const gods=G.party.filter(id=>id!==G.god.id).map(id=>{const gd=GODS.find(g=>g.id===id);return gd?{id:'god_'+id,name:gd.name,icon:gd.icon,element:gd.element,isGod:true,godData:gd,level:getLevel('god_'+id)}:null;}).filter(Boolean);
   // FIX v38: forward _captureId so buildEditPartyRows can match deplSel entries,
@@ -16226,13 +16502,13 @@ function eCntL3(bn){if(bn===8)return 5;if(bn>=6)return 5;if(bn===5)return 5;if(b
 function eCntL4(bn){return eCntL3(bn);} // same count, difficulty from higher stats + BURN/WOUND
 function eCntL5(bn){if(bn<3)return 4;return eCntL3(bn);} // v496: B1-2 base 4 (Hard 5)
 function eCntL6(bn){return eCntL3(bn)+1;} // v496: +1 across L6 regulars (B1-2:4,B3-4:5,B6-7:6)
-function eLvL6(bn){var T={1:48,2:49,3:50,4:51,5:55,6:56,7:58,8:60};return (T[bn]||48)+(getTecpatlEffects().enemyLvBonus||0);} // L6 explicit per-battle level table + Tecpatl
-function eLvL8(bn){var T={1:71,2:72,3:73,4:74,5:77,6:78,7:79,8:80};return (T[bn]||71)+(getTecpatlEffects().enemyLvBonus||0);} // v792: recurved, see eLvL7
+function eLvL6(bn){var T={1:48,2:49,3:50,4:51,5:55,6:56,7:58,8:60};return (T[bn]||48)+(getTecpatlEffects().enemyLvBonus||0)+1;} // L6 explicit per-battle level table + Tecpatl
+function eLvL8(bn){var T={1:71,2:72,3:73,4:74,5:77,6:78,7:79,8:80};return (T[bn]||71)+(getTecpatlEffects().enemyLvBonus||0)+1;} // v792: recurved, see eLvL7
 function eCntL8(bn){return eCntL7(bn)+1;} // v725: +1 enemy across all L8 regulars (was = L6/L7 schedule)
 /* v775: L9 curves. The table steps +14 over L8, the same gap L8 took over L7. Without these
    the layer fell through to eLv(bn) -- the LAYER 1 curve -- which is why Mictlantecuhtli
    arrived at Lv13 in the boss test. Count is L8+1 per design doc section 3.1. */
-function eLvL9(bn){var T={1:81,2:82,3:83,4:84,5:87,6:88,7:90,8:92};return (T[bn]||81)+(getTecpatlEffects().enemyLvBonus||0);} // v792: recurved, see eLvL7
+function eLvL9(bn){var T={1:81,2:82,3:83,4:84,5:87,6:88,7:90,8:92};return (T[bn]||81)+(getTecpatlEffects().enemyLvBonus||0)+1;} // v792: recurved, see eLvL7
 /* v777: the two boss waves are levelled explicitly rather than off the B8 table entry, which
    put both at 102. Phase 1 is a single unit and sits below the layer's regular curve; phase 2
    is six units at once and sits just under it. Tecpatl's enemyLvBonus and hard-mode still
@@ -16250,17 +16526,20 @@ const L9_REG_CNT={1:6,2:6,3:6,4:7,6:7,7:8},L9_REG_HP=0.65,L9_P1_HP_V1827=2.774, 
    and fell far behind at Lv87, so they get an echo boost in this fight only */
 const L9_TAUNT_HP=1.00,L9_TAUNT_EARLY={boss_xolotl:1,boss_tepy:1,boss_itzpap:1},L9_TAUNT_EARLY_DMG=1.35,L9_TAUNT_EARLY_HP=1.20;
 const L9_PHASE1_LV=92, L9_PHASE2_LV=95; /* v792: phase 1 now matches the B8 curve and phase 2 sits above everything, so the finale is the high point instead of dipping below the trash preceding it */
-function l9BossLv(base){return base+(getTecpatlEffects().enemyLvBonus||0)+hardLvBonus();}
+function l9BossLv(base){return base+(getTecpatlEffects().enemyLvBonus||0)+hardLvBonus()+1;} /* v1935 */
 function eCntL9(bn){return eCntL8(bn)+1;}
 function eCntL7(bn){return eCntL6(bn);} // v554: L7 reuses the L6 count schedule (B1-2:4,B3-4:5,B6-7:6)
-function eLvL7(bn){var T={1:62,2:63,3:64,4:65,5:68,6:69,7:70,8:72};return (T[bn]||62)+(getTecpatlEffects().enemyLvBonus||0);} /* v792: late-game curve flattened so the finale reads as the peak rather than a dip. Ends: L7 62-72, L8 71-80, L9 81-92. Each keeps the +3 jump at the B5 miniboss and the step up into B8. */
+function eLvL7(bn){var T={1:62,2:63,3:64,4:65,5:68,6:69,7:70,8:72};return (T[bn]||62)+(getTecpatlEffects().enemyLvBonus||0)+1;} /* v792: late-game curve flattened so the finale reads as the peak rather than a dip. Ends: L7 62-72, L8 71-80, L9 81-92. Each keeps the +3 jump at the B5 miniboss and the step up into B8. */
+/* v1935 [Genaro]: every fight from L1 B5 (Xochitonal) onward is +1 level -- regular enemies, Guardians, bosses, escorts.
+   Fights that scale off the patron's level (L9 god unlocks, Cocijo, Tlaltecuhtli) are untouched. Mercenaries subtract it back. */
+function diffLvBump(){return ((G.layer||1)>1||(G.battleNum||0)>=6)?1:0;} /* v1937 [Genaro]: starts at L1 B6, so Xochitonal stays Lv5 and his capture keeps the free Soul Surge */
 function layerLvBonus(){
   const isL2=G.layer===2,isL3=G.layer===3,isL4=G.layer===4,isL5=G.layer===5,isL6=G.layer===6,isL7=G.layer===7,isL8=G.layer===8,post=G.battleNum>5; // v721: isL8
   const tp=getTecpatlEffects();
   // v340 balance pass: gentler late-layer curve. Per-layer base +9/+18/+26/+35; +1 post-midboss.
   // Resulting start / miniboss(B5) / boss(B8): L1 1/5/10 · L2 10/14/19 · L3 19/23/28 · L4 27/31/36 · L5 36/40/45.
   const isL9=G.layer===9; // v791
-  return (isL2?9:0)+(isL3?18:0)+(isL4?26:0)+(isL5?35:0)+(isL6?44:0)+(isL7?53:0)+(isL8?62:0)+(isL9?72:0)+(post?1:0)+(G.layer>=3?1:0)+(G.layer>=4?2:0)+(tp.enemyLvBonus||0); // v387: +1 past L2, +2 more past L3 (stacked)
+  return (isL2?9:0)+(isL3?18:0)+(isL4?26:0)+(isL5?35:0)+(isL6?44:0)+(isL7?53:0)+(isL8?62:0)+(isL9?72:0)+(post?1:0)+(G.layer>=3?1:0)+(G.layer>=4?2:0)+(tp.enemyLvBonus||0)+diffLvBump(); // v387: +1 past L2, +2 more past L3 (stacked)
 }
 
 /* v1509 [Genaro]: B5 / B8 escort HP. Regular battles scale enemy HP by battle number, the per-layer bonus
@@ -16273,7 +16552,16 @@ function layerLvBonus(){
    built from boss templates (L6 trio, L7 Ometochtli) already carried bossHpMult; Mictlampehecatl (L4) did not.
    Two more Surge bugs found while here, fixed below: Miniboss Surge never reached the minibosses (they took Boss
    Surge instead), and Boss Surge never reached the L1-L5 layer bosses. */
+/* v1935 [Genaro]: Guardian (B5) and layer boss (B8) fights, escorts included, get +10% HP, ATK and MAG on every layer. */
+const BOSS_FIGHT_MULT=1.10;
 function buildEnemySet(bn,diff){
+  const set=_buildEnemySetCore(bn,diff);
+  if((bn===5||bn===8)&&Array.isArray(set))set.forEach(e=>{if(!e||e._bfBuff)return;e._bfBuff=1;
+    const h=Math.max(1,Math.round((e.maxHp||0)*BOSS_FIGHT_MULT));e.maxHp=h;e.currentHp=h;
+    if(e.atk)e.atk=Math.round(e.atk*BOSS_FIGHT_MULT);if(e.mag)e.mag=Math.round(e.mag*BOSS_FIGHT_MULT);});
+  return set;
+}
+function _buildEnemySetCore(bn,diff){
   const set=_buildEnemySetRaw(bn,diff);
   if((bn!==5&&bn!==8)||!Array.isArray(set)||(G.layer||1)>=9)return set;
   try{
@@ -16808,7 +17096,7 @@ function meztliPct(){return Math.min(PERK.ireCap,PERK.ireStep*Math.max(1,G.round
    Special Boost and vice versa. Kind 'auto' (Belic Rush cascades) gets no actor-side boost, as before. */
 function dmgKindOf(isEnemyAttacking){return isEnemyAttacking?(G._enemyDmgKind||null):(G._allyDmgKind||null);}
 function actorBonusPct(a,kind){
-  if(!a)return 0;let p=0;
+  if(!a)return 0;let p=riteElemPct(a); /* v1927: Element Boon, every damage kind */
   if(kind==='special'){
     if(a.isAlly)p+=((G.dte&&G.dte.specialBoostMult)||1)-1;   /* Special Boost I/II (player only) */
     p+=sunDmgMult(a)-1;                                       /* Sun's Price (both sides) */
@@ -17164,7 +17452,11 @@ function mkGod(gdId,b1){
   }
   return _u;
 }
+/* v1931: species whose base stats were rebalanced -- captured copies (stat snapshots) are synced to the live template */
+const LIVE_STAT_IDS=new Set(['me1']);
+function syncCapStats(cu){try{const sp=cu&&(cu.baseId||cu.id);if(!LIVE_STAT_IDS.has(sp))return;const t=tplById(sp);if(!t)return;['hp','atk','mag','def','res'].forEach(k=>{if(typeof t[k]==='number')cu[k]=t[k];});if(t.ad){cu.ad=t.ad;cu.adEs=t.adEs;}}catch(e){}}
 function mkCap(cu,slot,b1){
+  syncCapStats(cu); /* v1931 */
   const ck=capKey(cu); // unique key per captured instance
   const lv=getLevel(ck);
   const sb=surgeBonus(ck); // v309: Soul Surge flat bonuses
@@ -17291,7 +17583,7 @@ function renderDeploy(){refreshStaleEventFight(); /* v1606 */
     // Roll event once per battle slot
     if(!G._pendingEventRolled){
       // Events only unlock after the player has spent at least one DT upgrade
-      const eventsUnlocked=[...DT.unlocked].length>0;
+      const eventsUnlocked=evSlotsOpen();
       G.pendingEvent=eventsUnlocked?rollEvent(G.layer,G.battleNum):null;
       G._pendingEventRolled=true;
       G._altPathNew=!!G.pendingEvent; /* v1809: announce a freshly rolled event once ("You discover an alternate path!") */
@@ -17450,6 +17742,12 @@ function bnEligible(id,layer,bn){
 function rollEvent(layer,bn){
   if(bn===5||bn===8)return null;
   if(layer===1&&bn===1)return null;
+  /* v1935 [Genaro]: run 1, L1 B6 always offers an event -- The Hungry Xolo (Xolo Guide) if the player has the 10 Blood,
+     else Xochipilli's Shrine (a random game). */
+  if(layer===1&&bn===6&&run1Fresh()){
+    if(G.res.blood>=10&&!hasOffering('xolo_guide')&&!G.eventHistory.includes('l1_xolo'))return 'l1_xolo';
+    if(!isEventExcluded('u_xochipilli')&&!G.eventHistory.includes('u_xochipilli')&&(G.xochipilliGames||[]).length<4)return 'u_xochipilli';
+    return null;}
   // v510: Midwife Shrine — deterministic, earned unlock: once armed it FORCES the next event slot
   // (B5/B8 never roll events, so it fires at the next eligible battle instead)
   updateMidwifeCondition();
@@ -17500,6 +17798,9 @@ function rollEvent(layer,bn){
   return pool[pool.length-1];
 }
 function pickEvent(eventId){showEvent(eventId);}
+/* v1935/v1936 [Genaro]: events used to need a Divinity Tree node (a stand-in for 'not the first run'). Now they roll
+   normally on every run after run 1, and on run 1 from Layer 2 on (run1Fresh() is Layer 1 only) plus the forced L1 B6 event. */
+function evSlotsOpen(){return !run1Fresh()||G.battleNum===6;}
 
 // ── Event Screen ──────────────────────────────────────────────────────────────
 /* v1519 [Genaro]: event resource feedback. Many outcomes add to G.res without repainting the bar, so the
@@ -18638,7 +18939,7 @@ function evUPochteca(el){
       G.party.push(picked.id); // join party directly — free recruit
       G.levels['god_'+picked.id]=1;
       smartAutoSel(); // preserve existing deplSel, only fill empty slots
-      G.godsBought=(G.godsBought||0)+1;
+      G.godsBought=(G.godsBought||0)+1;try{riteBlessHook();}catch(e){} /* v1918 */
       const el2=document.getElementById('event-content');
       evResult(el2,'💎',(isEs()?`El mercader desenvuelve el bulto: ${picked.icon} <strong>${picked.name}</strong>!<br><em style="color:#d4af37">Ya forma parte de tu grupo — despliega a tu nueva deidad desde el Tianguis Sagrado.</em>`:`The merchant unwraps the bundle: ${picked.icon} <strong>${picked.name}</strong>!<br><em style="color:#d4af37">They join your party — deploy them from the Sacred Tianguis.</em>`),afterEvent);
     }));
@@ -19275,7 +19576,7 @@ function evUToci(el){
     fin(icon,msg);
   };
   el.appendChild(evOpt('\u{1F33F}',t('ui.ev.herbBath'),t('ui.ev.free'),t('ui.ev.xihuitlSteam'),false,'',()=>{
-    takeBath('xihuitl_steam','\u{1F33F}',(isEs()?'Baño de hierbas \u2014 el vapor se asienta como una segunda piel. El límite de Chimalli del Altar se duplica.':'Herb Bath \u2014 the steam sets like a second skin. Altar Chimalli cap doubled.'));
+    takeBath('xihuitl_steam','\u{1F33F}',(isEs()?'Baño de hierbas \u2014 el vapor se asienta como una segunda piel. Guarda Chimalli al inicio de cada batalla.':'Herb Bath \u2014 the steam sets like a second skin. Chimalli Ward at every battle start.'));
   }));
   el.appendChild(evOpt('\u{1FAA8}',t('ui.ev.stoneBath'),t('ui.ev.free'),t('ui.ev.tecpatlSteam'),false,'',()=>{
     takeBath('tecpatl_steam','\u{1FAA8}',(isEs()?'Baño de piedra \u2014 el calor se asienta en tus huesos. AUMENTO DEF/RES \u00d72 al inicio de cada batalla.':'Stone Bath \u2014 the heat settles in your bones. DEF/RES UP \u00d72 at every battle start.'));
@@ -19895,7 +20196,7 @@ function l9TauntSummon(done){ /* v1000: done() replaces the hardcoded buildRound
 function startBattle(){ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
   if(G.pendingEvent&&G.chosenDifficulty!=='boss'){if(!G.eventHistory.includes(G.pendingEvent))G.eventHistory.push(G.pendingEvent);G.pendingEvent=null;}
   G._fromChoice=false;G._afterEv=false;G._altPathNew=false;
-  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
+  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
   try{_amoxSeenB=new Set();amoxScanBound();}catch(_amx){} /* v1440: per-battle Glimpsed reset; roster joins from shop/events */
   // v610: silent safety net — no glow class survives into a new battle (diagnostic warn removed; it fired on v609's own soft glow, since retired)
   document.querySelectorAll('.uc.ftue-glow,.uc.ftue-glow-soft').forEach(e=>e.classList.remove('ftue-glow','ftue-glow-soft'));
@@ -20094,6 +20395,7 @@ function startBattle(){ /* v1809: choosing Battle over an event dismisses it, as
   // Apothecary run-boosts (persist for the whole run; chosen in evUPatecatl). maxHp/maxNP recompute each
   // battle, so re-applying ×mult here every battle is consistent (no compounding).
   applyOfferings();
+  try{riteApplyBoons();}catch(e){console.error(e);} /* v1918 */
   if(G.runBoosts){
     if(G.runBoosts.hp)G.units.forEach(u=>{addPct(u,'hp',0.25);}); /* v1782 */
     /* v1021: same fix as oe.tpMult above -- a +20% TP boost must not leave the unit at 83% of it. */
@@ -20558,6 +20860,7 @@ function buildRoundQueue(){
   const aE=G.enemies.filter(u=>u.currentHp>0&&!G.captureProcessed.has(u.id));
   if(!aP.length){endBattle(false);return;}
   if(!aE.length){endBattle(true);return;}
+  const _tp0=new Map(aP.map(u=>[u.id,u.currentNP||0])); /* v1930 [Genaro]: show the round-start TP restore */
 
   // ── End-of-round effects (skip for very first round, roundNum===0 means not yet started) ──
   G._curKiller=null; // v377: round-end passive ticks must not credit the last actor's kill offerings
@@ -20649,6 +20952,8 @@ function buildRoundQueue(){
     }
   }
   /* v761: enemies never enter actedIds, so own-side turn order needs its own counter. */
+  try{riteRoundTick(G.units.filter(u=>u&&u.isAlly&&u.currentHp>0));}catch(_rt){}
+  try{aP.forEach(u=>{const d=(u.currentNP||0)-(_tp0.get(u.id)||0);if(d>0&&u.currentHp>0)animateTpGain(u.id,d);});}catch(_tg){} /* v1930: one +TP number per ally: universal round TP + Tonalli Heat + any other round-start TP */ /* v1927 Teyolia Regen / Tonalli Heat · v1930 [Genaro: TP not seen]: every round start, round 1 included, with a +TP pop */
   G.qIdx=0;G.actedIds=new Set();G._belicQueue=new Set();G._belicActing=null; /* v1045 */G._enemyActedCount=0;G._enemyActedIds=new Set();G._bonusActedRestoreId=null;G._kukulkanPending=false;G._belicRushRound=null;G.roundNum++; /* v885 */ /* v853/v856: markers are round-scoped, like actedIds */
   camazotzEnemyRound(); /* v1614 */
   /* v806: Sak Tahn Waax Calendar. The count is a RUN counter, not a battle counter -- it
@@ -22591,7 +22896,7 @@ const FEATHER_EMBRACE_MULT=2.0; /* tunable. Was 2.2 -- but measured against a BA
    screen then adds Hard, Ometeotl, Swift/Perfect offerings, Perfect, Blessed Crops, offerings and Tribute
    as shares of the same base (_rb/_rc on each row). Multiplicative on purpose: Feather
    Embrace's 2x, flat Mercy. */
-function rwDt(res){return res==='blood'?((DT.unlocked.has('bloodlust')?0.10:0)+(DT.unlocked.has('bloodlust2')?0.15:0)):((DT.unlocked.has('theobroma')?0.10:0)+(DT.unlocked.has('theobroma2')?0.15:0));}
+function rwDt(res){return (res==='blood'?((DT.unlocked.has('bloodlust')?0.10:0)+(DT.unlocked.has('bloodlust2')?0.15:0)):((DT.unlocked.has('theobroma')?0.10:0)+(DT.unlocked.has('theobroma2')?0.15:0)))+riteRewPct(res);} /* v1927: + Warrior's Path / Pochteca's Favor */
 /* v1891 [Genaro, run-1 tutorial]: run 1 teaches one currency per Tianguis. run1Fresh() is the same
    first-run test ftueGateActive uses (TEOTL is only banked at run end, so it holds for the whole run). */
 function run1Fresh(){try{return (G&&G.layer===1)&&DT.teotl===0&&DT.unlocked.size===0&&(DT.tecpatl_level||0)===0;}catch(e){return false;}}
@@ -22741,6 +23046,7 @@ function resolveCap(enemyId,doCapture){
     if(!G._spoilIdx)G._spoilIdx=0;
     G.spoils.captured.push({unit:dead,blood:bR,cacao:cR,_rb:_rw.rb,_rc:_rw.rc,mercyBonus:mercy&&mb>0,boosts:_rw.boosts,_idx:++G._spoilIdx});
     if(G.runStats)G.runStats.captured++; // v829
+    riteOnCapture(dead,null); /* v1927: Cuauhtli Talon */
     const label=dead.isMiniBoss?(isEs()?'¡Botín de Guardián!':'Guardian spoils!'):(isEs()?'¡Captura!':'Captured!'); /* v1434: ES */
     addLog(isEs()?`<span class="log-cp">${dead.icon} ${liveName(dead)} — ${label}${mercy?' (+Piedad)':''}</span> <span class="log-gain">+${bR} <svg class="tl tl-blood"><use href="#tl-blood"/></svg> +${cR} <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg></span>`:`<span class="log-cp">${dead.icon} ${dead.name} — ${label}${mercy?' (+Mercy)':''}</span> <span class="log-gain">+${bR} <svg class="tl tl-blood"><use href="#tl-blood"/></svg> +${cR} <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg></span>`);
     flashResGain(bR,cR);renderRes('rb-battle');
@@ -22800,6 +23106,7 @@ function resolveCap(enemyId,doCapture){
       if(_baM>1)_boosts.push({icon:'\u{1FA78}',label:'Bloody Arrow',pct:Math.round((_baM-1)*100),col:'#e07070',res:'blood'});
       if(_cbM>1)_boosts.push({icon:'\u{1F3F9}',label:'Camaxtli Memento',pct:Math.round((_cbM-1)*100),col:'#e0a060',res:'cacao'}); /* v1012 */
       G.spoils.killed.push({unit:dead,blood:_gB,cacao:_gC,_rb:_bty*rwPen('blood'),_rc:_bty*0.6*rwPen('cacao'),_idx:sidx,boosts:_boosts});
+      riteOnSlay(); /* v1927: Ocelotl Fury */
       if(G.runStats)G.runStats.slain++; // v829: counted here rather than in handleDeath -- a slain enemy passes through both, and counting in both would double every kill
       addLog(isEs()?`<span class="log-ca">Abaten a ${dead.icon} ${liveName(dead)}.</span> <span class="log-gain">+${_gB} <svg class="tl tl-blood"><use href="#tl-blood"/></svg> +${_gC} <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg></span>`:`<span class="log-ca">${dead.icon} ${dead.name} slain.</span> <span class="log-gain">+${_gB} <svg class="tl tl-blood"><use href="#tl-blood"/></svg> +${_gC} <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg></span>`);
       flashResGain(_gB,_gC);renderRes('rb-battle');
@@ -22906,7 +23213,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
         if(!G._spoilIdx)G._spoilIdx=0;
         G.spoils.captured.push({unit:pickT,blood:bR,cacao:cR,_rb:_rw.rb,_rc:_rw.rc,mercyBonus:_rw.mercy&&_rw.mb>0,featherBonus:true,boosts:_rw.boosts,_idx:++G._spoilIdx});
         captureTpRefund(); /* v1103: Feather Snake Helmet fires on this capture too */
-        if(G.runStats)G.runStats.captured++; /* v1103: FE captures were never counted */
+        if(G.runStats)G.runStats.captured++; /* v1103: FE captures were never counted */riteOnCapture(pickT,u); /* v1927 */
         G._kukulkanPending=true; /* v856: deferred to advanceTurn -- see the note there */
         addLog(isEs()?`<span class="log-cp">🐍 Abrazo de Plumas — <span style="color:#60e0c0">¡CAPTURA AUTOMÁTICA! ${pickT.isMiniBoss?'¡Guardián! ':''}¡Recompensa 2×!</span></span>`:`<span class="log-cp">🐍 Feather Embrace — <span style="color:#60e0c0">AUTO-CAPTURE! ${pickT.isMiniBoss?'Mini-boss! ':''}2× reward!</span></span>`);
         notify(t('ui.msg.autoCaptured',{name:pickT.name}),'#60e0c0');
@@ -22931,7 +23238,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
            exactly twice an ordinary slay, which is what "the 2x boost, no capture effects" means. */
         const _feB=unitBounty(pickT)*FEATHER_EMBRACE_MULT;
         G.spoils.killed.push({unit:pickT,blood:rwVal(_feB,'blood',0),cacao:rwVal(_feB*0.6,'cacao',0),_rb:_feB*rwPen('blood'),_rc:_feB*0.6*rwPen('cacao'),featherBonus:true,_idx:++G._spoilIdx}); // v657: bounty · v1787
-        if(G.runStats)G.runStats.slain++; /* v1109: this branch never counted, mirroring the FE capture miss fixed in v1103 */
+        riteOnSlay(); /* v1927 */if(G.runStats)G.runStats.slain++; /* v1109: this branch never counted, mirroring the FE capture miss fixed in v1103 */
         addLog(isEs()?`<span class="log-ab">🐍 ¡Abrazo de Plumas! ${dmg} — golpe fatal. <span style="color:#60e0c0">Botín 2×</span></span>`:`<span class="log-ab">🐍 Feather Embrace! ${dmg} — fatal, slain. <span style="color:#60e0c0">2× spoils</span></span>`);
       }
       animateActor(u.id);animateHit(pickT.id,dmg,false,rollCrit._lc);
@@ -22952,7 +23259,10 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
       if(dmg>0)e.currentHp=Math.max(0,e.currentHp-dmg);
       animateHit(e.id,dmg,false,rollCrit._lc);
       onHitContact(u,e);
-      if(!summoned&&prevHp>0&&e.currentHp<=0){
+      /* v1926 [Genaro: no Tepeyollotl unlock after a Deluge kill]: the Tlaloque conversion skipped handleDeath, so a
+         boss or god killed by the Deluge never set its layer flag, bossesDefeated or unlock popup. Same exemption as
+         Mictlan Clasp: gods and true bosses die normally, and the next eligible kill in the same cast becomes the Tlaloque. */
+      if(!summoned&&prevHp>0&&e.currentHp<=0&&!(e.isGod||(e.isBoss&&!e.isMiniBoss))){
         const partyFull=G.units.filter(x=>x.currentHp>0).length>=getMaxAllies()+1;
         const alreadyHasTlaloque=G.units.some(x=>x.isTlaloque)||G._tlaloqueSpawnedThisBattle;
         if(!alreadyHasTlaloque){
@@ -24148,7 +24458,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
   // BUFF
   if(ab==='Bone Crush'){
     if(!ae.length)return;
-    const hits=3+spLv;
+    const hits=5+spLv; /* v1931 [Genaro]: 3 -> 5 hits, ATK 11 -> 14, DEF 18 -> 16, RES 4 -> 3 */
     G._multiHitPending=true;
     let h=0;
     const bcHit=()=>{
@@ -26025,7 +26335,7 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.pl
   }
   if(ab==='Bone Crush'){
     if(!aa.length)return;
-    const hits=3;
+    const hits=5; /* v1931 */
     const dmgPer=Math.max(1,Math.round(bpn(u)*((u.atk||0)*0.5))); /* v1780: dropped G.dte.specialBoostMult -- the player's Special Boost was buffing the ENEMY version (additive audit B1) */
     G._multiHitPending=true;
     fireMultiHit(u,aa,hits,dmgPer,false,(total)=>{
@@ -26671,7 +26981,7 @@ function comboElTxt(el){const m=ELEM_META[el];return m?((m.icon||'')+' '+L(m,'la
    (the share the last step had), then the combo resets. Kills, paralysis and Unbroken Chain holds are not bursts.
    Both sides. The share joins the same additive damage bucket. */
 function comboBurstPct(a,kind){const b=G._comboBurst;return (b&&a&&b.uid===a.id&&(kind==='special'||kind==='strike'))?b.pct:0;}
-function comboBurstArm(side,c,u,multi){if(!c||c.n<2||!u)return 0;const pct=comboShare(c.n,!!multi);G._comboBurst={uid:u.id,pct:pct};
+function comboBurstArm(side,c,u,multi){if(!c||c.n<2||!u)return 0;const pct=comboShare(c.n,!!multi)+(side==='p'?riteSongPct({isAlly:true},c.n):0);G._comboBurst={uid:u.id,pct:pct};
   comboChipPop(side,'\u{1F4A5} <span class="x">\u00d7'+c.n+'</span> '+(isEs()?'\u00a1R\u00c1FAGA!':'COMBO BURST!')+' <span class="b">+'+Math.round(pct*100)+'%</span>','#ffd24a'); /* v1805: on the counter */
   addLog(isEs()?`<span class="log-ab">\u{1F4A5} ${side==='p'?'':'Enemigo: '}¡Ráfaga de combo! (×${c.n}) — ${liveName(u)} remata con +${Math.round(pct*100)}% de daño</span>`:`<span class="log-ab">\u{1F4A5} ${side==='p'?'':'Enemy '}Combo Burst! (×${c.n}) — ${u.name} finishes with +${Math.round(pct*100)}% damage</span>`);
   return pct;}
@@ -26688,8 +26998,8 @@ function comboHealBurstPv(a,obl){try{if(!G||!G.combo||!a||!a.isAlly)return 0;con
 /* v1805: what a burst would add if THIS actor ended the player's combo now (strike or other-element special) */
 function comboStrikeHolds(a){const c=comboState().p;return !!(c.n>0&&!c.chainUsed&&G.dte&&G.dte.unbrokenChain&&a&&c.els.indexOf(a.element)>=0);}
 function comboBurstPv(a,kind,obl){try{if(!G||!G.combo||!a||!a.isAlly)return 0;const c=comboState().p;if(c.n<2&&!(kind==='strike'&&comboStrikeHolds(a)))return 0;
-  if(kind==='strike'){if(comboStrikeHolds(a)){const st=c.n+1;return comboShare(st,false)+comboResPct(a,st,[a.element]);}return comboShare(c.n,false);} /* v1840: chain strike = next step */
-  if(comboStepFor(a,!!obl)>=2||comboHealMain(a))return 0;return comboShare(c.n,comboMultiOf(a));}catch(e){return 0;}}
+  if(kind==='strike'){if(comboStrikeHolds(a)){const st=c.n+1;return comboShare(st,false)+comboResPct(a,st,[a.element]);}return comboShare(c.n,false)+riteSongPct(a,c.n);} /* v1840: chain strike = next step */
+  if(comboStepFor(a,!!obl)>=2||comboHealMain(a))return 0;return comboShare(c.n,comboMultiOf(a))+riteSongPct(a,c.n);}catch(e){return 0;}}
 /* v1805 [Genaro: the break callouts over units were hard to track]: break / burst announce ON the side's combo counter */
 function comboChipPop(side,html,col){try{const pg=document.querySelector(side==='p'?'.cx-ally':'.cx-enemy');if(!pg)return;
   document.querySelectorAll('body>.cmb-pop[data-sd="'+side+'"]').forEach(x=>x.remove());const r=pg.getBoundingClientRect();
@@ -26788,7 +27098,7 @@ function comboKillPick(u,live){try{
 function comboShare(step,multi){const k=Math.max(0,(step||1)-1);return Math.round(k*(multi?0.05:0.10)*1e6)/1e6;}
 function comboMultiOf(u){try{return !!isAoeOrAutoSpecial(u);}catch(e){return false;}}
 function comboResPct(a,step,el){if(!(a&&a.isAlly&&step>=2&&G.dte&&G.dte.resonance1&&G.god))return 0;const pg={element:G.god.element,isPatron:true};return [].concat(el).some(x=>azHas(pg,x))?0.10:0;} /* v1798: dual patron counts both */ /* v1797 Patron Resonance I */
-function comboDmgPct(a){const c=G._comboAct;return (c&&a&&c.uid===a.id)?comboShare(c.step,c.multi)+comboResPct(a,c.step,c.el):0;}
+function comboDmgPct(a){const c=G._comboAct;return (c&&a&&c.uid===a.id)?comboShare(c.step,c.multi)+comboResPct(a,c.step,c.el)+riteSongPct(a,c.step):0;} /* v1927: + Cuicatl Song */
 /* v1802: a heal is the special's MAIN effect (hybrid rule: only the main effect takes the combo bonus) */
 function comboHealMain(u){try{if(!u)return false;if(!u.isAlly)return true;
   const gd=u.isGod?GODS.find(g=>g.id===(u.baseGodId||String(u.id).replace(/^god_/,''))):null;
@@ -26797,7 +27107,7 @@ function comboHealMain(u){try{if(!u)return false;if(!u.isAlly)return true;
 function comboSpoilsCap(){return 20+((G&&G.dte&&G.dte.linkedBounty)||0);} /* v1826: Linked Bounty I/II */
 const COMBO_HEAL_STEP=0.05; /* v1813 [Genaro]: combo healing +5% per step (was +2%) */
 function comboHealPct(unit){const c=G._comboAct;if(!c||!c.heal||!c.healMain||!unit||comboSide(unit)!==c.side)return 0; /* v1802: main-effect heals only */return Math.round((Math.max(0,c.step-1)*COMBO_HEAL_STEP+(c.burstHeal||0))*1e6)/1e6;} /* v1813: + heal burst */
-function comboPvPct(a,obl){if(!G||!G.combo||!comboOnField(a))return 0;const st=comboStepFor(a,!!obl);return comboShare(st,comboMultiOf(a))+comboResPct(a,st,comboBtnEls(a,!!obl));} /* action-panel preview: the step this special WOULD make */
+function comboPvPct(a,obl){if(!G||!G.combo||!comboOnField(a))return 0;const st=comboStepFor(a,!!obl);return comboShare(st,comboMultiOf(a))+comboResPct(a,st,comboBtnEls(a,!!obl))+riteSongPct(a,st);} /* action-panel preview: the step this special WOULD make */
 /* the element(s) a special would carry the combo in -- shared ones when continuing, its own when starting/switching */
 function comboBtnEls(a,obl){const c=comboState()[comboSide(a)],els=comboSpecEls(a,obl);const sh=els.filter(x=>c.els.indexOf(x)>=0);return sh.length?sh:els;}
 function comboBtnEl(a,obl){const L=comboBtnEls(a,obl);return L.length>1?L[Math.floor(Math.random()*L.length)]:L[0];} /* Genaro: dual -> a random one */
@@ -28082,6 +28392,7 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
   /* v1012 Popocatepetl Ashes: specials that apply Lethargy. */
   if(!isEnemyAttacking&&!target.isAlly&&G._actingAllyLethSpec){const _ld=getOfferingEffects().lethargySpecDmg||0;if(_ld>0)_bp+=_ld;}
   if(_bp!==0&&dmg>0&&!G._noDmgBucket)dmg=Math.max(1,Math.round(dmg*(1+_bp))); /* v1878 [Genaro]: Patolli roll 1 stays a flat 1 -- no offerings/combo */
+  if(isEnemyAttacking&&target&&target.isAlly&&(target.armor||0)>0&&dmg>0&&!G._noDmgBucket){const _cdr=(G.dte&&G.dte.chimaDR)||0;if(_cdr>0)dmg=Math.max(1,Math.round(dmg*(1-_cdr)));} /* v1922 [Genaro]: Chimalli Armor I/II */
   target._armorJustBroke=false; // v327: reset per hit — see shatter branch below
   if((target.armor||0)>0){
     if(_pk.armX>1)ireChimalliFx(target.id); /* v1755 */
@@ -28601,6 +28912,7 @@ function handleDeath(dead){
      DOM under the cursor -- so killing a unit you were hovering left its tooltip stranded on
      screen. Dismiss it whenever a unit stops being a unit. */
   try{relicTipHide();}catch(e){}
+  if(dead.isAlly&&riteBreath(dead))return; /* v1927: Second Breath */
   /* v776: L9 PHASE GATE. Mictlantecuhtli falling in phase 1 does not end the battle -- it
      summons Cipactli as a SECOND WAVE inside battle slot 8. Intercepted here, ahead of
      captureProcessed/spoils, so none of the death bookkeeping runs on him. The transition
@@ -28753,6 +29065,7 @@ function handleDeath(dead){
         if(_cbM>1)b.push({icon:'\u{1F3F9}',label:'Camaxtli Memento',pct:Math.round((_cbM-1)*100),col:'#e0a060',res:'cacao'});
         if(_fhBoost)b.push({icon:'\u{1FA9D}',label:'Obsidian Fishhook',pct:_fhBoost,col:'#c0a878',res:'blood'}); /* v1091: matches the slay path */
         return b;})()});
+    if(dead._killerAlly)riteOnSlay(); /* v1927 */
     if(G.runStats)G.runStats.slain++; // v829: the uncapturable path (bosses etc.) -- these never reach resolveCap
     addLog(isEs()?`<span class="log-dd">${dead.icon} ${liveName(dead)} — FUERA DE COMBATE</span> <span class="log-gain">+${_gbB} <svg class="tl tl-blood"><use href="#tl-blood"/></svg> +${_gbC} <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg></span>`:`<span class="log-dd">${dead.icon} ${dead.name} — DEFEATED</span> <span class="log-gain">+${_gbB} <svg class="tl tl-blood"><use href="#tl-blood"/></svg> +${_gbC} <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg></span>`);
     flashResGain(_gbB,_gbC);renderRes('rb-battle');
@@ -29611,6 +29924,8 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
         existing.classList.toggle('syn-on',synCardOn(u)); /* v1393: same predicate as create */
         {const _lvEl=existing.querySelector('.unit-lv');if(_lvEl){_lvEl.textContent=''+lvAb()+unitDisplayLevel(u);}} // v816: was its own getLevel chain, which ignored u.level and reset raised allies to Lv1
         existing.classList.toggle('selected-actor',isSel);
+        {const _mu=Math.max(G.units.filter(x=>x.currentHp>0).length,G.enemies.filter(x=>x.currentHp>0&&!G.captureProcessed.has(x.id)).length,1); /* v1942 [Genaro: same card, different width]: only the create branch set the size class, so a card built when fewer units stood kept card-lg */
+         existing.classList.toggle('card-xl',_mu<=1);existing.classList.toggle('card-lg',_mu===2);}
         existing.classList.toggle('selectable',isSelectable&&!isSel);
         existing.classList.toggle('ftue-glow',!!(u.isPatron&&isSelectable&&!isSel&&ftuePatronGlowActive())); // v604 · v611: !! is load-bearing — u.isPatron is undefined on vassals, and toggle(cls,undefined) FLIPS instead of removing, which made every render blink the glow onto vassal cards (root cause of the B2 ghost glow)
         existing.classList.toggle('targeting-valid',isAllyTarget);
@@ -30008,7 +30323,7 @@ function renderActionPanel(){
       'War Rhythm':{s:'atk',m:1.2},'Pack Surge':{s:'atk',m:1.2},'Battle Tonic':{s:'atk',m:1.3},
       'Cold Dash':{s:'atk',m:1.2,n:2},'Wind Lash':{s:'atk',m:0.85,n:2},'Marlin Pierce':{s:'atk',m:1.6,full:1.5},
       'Prism Daze':{s:'mag',m:0.75},
-      'Bone Crush':{s:'atk',m:0.5,n:3+_pvSp,r:1},'Skull Flame':{s:'atk',m:0.6,n:3,r:1},
+      'Bone Crush':{s:'atk',m:0.5,n:5+_pvSp,r:1},'Skull Flame':{s:'atk',m:0.6,n:3,r:1},
       'Stone Fusillade':{s:'atk',m:0.8,n:4+_pvSp,r:1},'Bone Volley':{s:'atk',m:0.6,n:4+_pvSp,r:1},
       'Static Burst':{s:'mag',m:0.7,n:4+_pvSp,r:1},'Dark Crush':{s:'atk',m:0.3,n:6,r:1},
       'Feeding Frenzy':{s:'atk',m:0.55,n:'3–4',r:1},'Trident Lunge':{s:'atk',m:0.6,n:3,r:1},
@@ -30488,6 +30803,7 @@ function endBattle(win){
     G.battlesCompleted++;
     bossHintOnWin(G._bossHintKey||null); /* v1409 */
     if(G.chosenDifficulty==='hard')G.hardBattles++;
+    if((G.enemies||[]).some(e=>e&&(e.isBoss||e.isMiniBoss))){G._riteFreeWin=true;} /* v1932: free Teocalli Rite before the spoils */
     if((G.enemies||[]).some(e=>e&&(e.isBoss||e.isMiniBoss)))G._pochtecaGuarantee=true; // v357: guarantee Pochteca next shop after a miniboss/layer-boss win
     if(G.battleNum>=8){
       /* v910: a layer is complete. Xbalanque appears only after THREE consecutive clean layers,
@@ -30533,7 +30849,7 @@ function endBattle(win){
     const drainAndEnd=()=>{
       if(G.captureQueue.length){processNextCap();setTimeout(drainAndEnd,900);return;}
       if(G.capActive){setTimeout(drainAndEnd,400);return;} // wait for player to resolve current window
-      cxVictoryThen(()=>showSpoils()); /* v1366 */
+      cxVictoryThen(()=>riteFreeThen(()=>showSpoils())); /* v1366 · v1932: free Rite chest first */
     };
     drainAndEnd();return;
   }
@@ -30555,7 +30871,7 @@ function endBattle(win){
      saveDT();}
     cxVictoryThen(()=>showConquest());return; /* v1366 */
   }
-  cxVictoryThen(()=>showSpoils()); /* v1366 */
+  cxVictoryThen(()=>riteFreeThen(()=>showSpoils())); /* v1366 · v1932: free Rite chest first */
 }
 
 /* v835: MICTLAN CONQUERED reveal. Deliberately slow -- the banner fades, then the party
@@ -31639,7 +31955,7 @@ function getMercPool(){
   const shuffled=[...avail].sort(()=>Math.random()-0.5);
   const pool=shuffled.slice(0,Math.min(3,shuffled.length)).map(u=>({...u})); // v397: clone so we never stamp _tier onto shared cap templates
   // Three mercs at -2, base, +2 levels — no tier names
-  const baseEnemyLv=eLv(G.battleNum)+layerLvBonus();
+  const baseEnemyLv=eLv(G.battleNum)+layerLvBonus()-diffLvBump(); /* v1935: merc levels unchanged */
   const offsets=[-2,0,2];
   pool.forEach((u,i)=>{
     const lv=Math.max(1,baseEnemyLv+offsets[i]);
@@ -31694,7 +32010,7 @@ function setSubView(p,v){tgSubReset();G._tgSub[p]=v;
   if(p==='altar'&&v==='rec'&&!hasV('rec_glow_seen')&&recGlowWanted()){markV('rec_glow_seen');} /* v1726: the one-time glow has done its job */
   applySubView(p);if(ftueGateActive())ftueGateUpdate();}
 /* v1726 [Genaro]: one-time glow on Reclutar dioses the first time Flowers cover a god */
-function recGlowWanted(){try{return !hasV('rec_glow_seen')&&(G.altarGodPool||[]).some(g=>g&&G.res.flower>=((g.id==='cihuacoatl'&&G.cihuaFreeSummon)?0:godCost()));}catch(e){return false;}}
+function recGlowWanted(){try{if(hasV('rec_glow_seen'))return false;const _rs=riteSt();return !!((_rs.pending&&_rs.pending.length)||((G.res.flower||0)>=ritePrice()&&riteHasGifts()));}catch(e){return false;}} /* v1918: the Rite */
 function applyRecGlow(){
   const on=recGlowWanted()&&subViewOf('altar')!=='rec';
   const sb=document.getElementById('sub-rec'),ta=document.getElementById('tab-altar'),pa=document.getElementById('panel-altar');
@@ -31715,6 +32031,7 @@ function applySubView(p){
     const pa=document.getElementById('panel-altar');if(!pa)return;
     let v=subViewOf('altar');
     if(G.tutOffer&&v!=='sac'){v='sac';G._tgSub.altar='sac';} /* the tutorial offering lives on Sacrificar */
+    if(v==='chi'){v='rec';G._tgSub.altar='rec';} /* v1918: the Chimalli shop is gone */
     ['sac','rec','chi'].forEach(function(x){pa.classList.toggle('av-'+x,v===x);const b=document.getElementById('sub-'+x);if(b)b.classList.toggle('active',v===x);});
     applyRecGlow();anchorSubRow('altar');requestAnimationFrame(rgFit);return;}
   if(p!=='mercs')return;
@@ -32094,6 +32411,7 @@ function ftueGateUpdate(){
   ['ftue-tip-training','ftue-tip-mercs','ftue-gate-hint'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove();});
   ['training','mercs'].forEach(x=>{const tb=document.getElementById('tab-'+x);if(tb)tb.classList.remove('tab-pulse');});
   const epBtn=document.getElementById('edit-party-btn');if(epBtn)epBtn.classList.remove('tab-pulse');
+  try{document.body.classList.toggle('tut-sac-focus',!!G.tutOffer);}catch(e){} /* v1921 */
   if(G.tutOffer){if(cont){cont.disabled=false;cont.style.display='';cont.classList.remove('btn-pulse');cont.classList.add('btn-ghost');cont.title=t('ui.tutOffer.must');}return;} /* v1711: greyed, click routes to the Altar */
   if(!ftueGateActive()){if(cont){cont.disabled=false;cont.style.display='';cont.classList.remove('btn-ghost');cont.removeAttribute('title');cont.classList.toggle('btn-pulse',!!G._pulseContinue);}return;} // v593: gate cleared → honor the pulse flag
   ftueAutoChecks();
@@ -32210,7 +32528,7 @@ function showShop(){
   /* v1326: one-time Pochteca explainer. Shown with the intro stall, or on a veteran's first stall
      if they never owned the old Trade Route. Keyed on G._pochtecaIntro (persisted) so a quit
      before the popup still shows it on resume. Waits out any other open modal. */
-  if(!POCHTECA_TEST_FREE&&pochHere&&!hasV('pochteca_popup_seen')&&(G._pochtecaIntro||!DT.unlocked.has('trade_route'))){
+  if(!POCHTECA_TEST_FREE&&pochHere&&!hasV('pochteca_popup_seen')&&(G._pochtecaIntro||!DT.unlocked.has('flower_barter'))){
     markV('pochteca_popup_seen');
     const _xochi=G._pochtecaIntro&&G.layer===1&&G.battleNum===5;
     let _tries=0;
@@ -32288,7 +32606,7 @@ function renderPartyChips(){
     else{const cu=G.captured.find(c=>c._captureId===sid||c.id===sid);if(cu)all.push({id:cu.id,_captureId:capKey(cu),baseId:cu.baseId,_sel:sid,name:cu.name,icon:cu.icon,element:cu.element,level:getLevel(capKey(cu)),isPatron:false,isGod:false,baseObj:cu});}
   });
   const badge=document.createElement('div');badge.className='ps-cnt';
-  badge.textContent=`${all.length}/${ma+1}`;
+  badge.textContent=`${all.length}/${ma+1}`;const _slNew=Date.now()<(window._slotNewUntil||0);if(_slNew)badge.classList.add('slot-new'); /* v1921 */
   el.appendChild(badge); /* v1721: count first, Edit Party after the slots */
   all.forEach(u=>{
     const sh=G.shields[u.id]||0;
@@ -32308,6 +32626,7 @@ d.innerHTML=`<div class="ps-pi${u.isPatron?' pat':''}">${unitIconHtml(u,u.isGod?
   for(let _sl=G.deplSel.length;_sl<ma;_sl++){ // v642: one chip per open slot (2 open → 2 chips)
     const btn=document.createElement('div');btn.className='party-chip';btn.title=t('ui.party.availSlot');
     btn.innerHTML='<div class="ps-pi open">+</div><div class="ps-lab">&nbsp;</div>'; /* v1721 */
+    if(_slNew&&_sl===ma-1)btn.classList.add('slot-new'); /* v1921 */
     btn.onclick=()=>showEditPartyModal();el.appendChild(btn);
   }
   /* v982: Tonatiuh's Sacrifice Slot. An EXTRA chip beyond the normal slots -- the unit here is
@@ -32471,12 +32790,14 @@ function showUnitTooltip(u){
   {const _revAllySide=u.isAlly||u.isGod||!u.enemyLevel;
    const _revOnM=(u.drunkStacks||0)>0&&(_revAllySide?hasPassive('inebriatedReverie'):enemyReverieActive());
    if(_revOnM){const _rp=r6(0.05*Math.min(4,u.drunkStacks));_sh4(_rp);}} /* v1782: share */
+  const _rb=riteUnitBoons(u);if(_rb){T.hp+=_rb.hp;T.tp+=_rb.tp;T.atk+=_rb.atk;T.mag+=_rb.mag;T.def+=_rb.def;T.res+=_rb.res;} /* v1924: Rite boons, flat, before buff stacks as in battle */
   if(_abM>1){T.atk=Math.round(T.atk*_abM);T.mag=Math.round(T.mag*_abM);} /* v1782: buff stacks multiply last, as in battle */
   if(_dbM>1){T.def=Math.round(T.def*_dbM);T.res=Math.round(T.res*_dbM);}
   const _oeC=getOfferingEffects();
-  const _critPct=0.10+(bo._critInnate||0)+(_oeC.critBonusParty||0)+azFlat(_oeC.critBonusByElement,u.element,!!u.isPatron)+0.05*_cbS+(G.god&&hasPassive('ueyiatlTactics')?0.15:0);
+  const _critPct=0.10+(_rb?_rb.crit:0)+(bo._critInnate||0)+(_oeC.critBonusParty||0)+azFlat(_oeC.critBonusByElement,u.element,!!u.isPatron)+0.05*_cbS+(G.god&&hasPassive('ueyiatlTactics')?0.15:0);
   const critLine=_critPct>0.101?`<span style="color:#60d080;font-weight:600">🎯 CRIT ${Math.round(_critPct*100)}%</span>`:`🎯 CRIT ${Math.round(_critPct*100)}%`;
   const _buffs=[];
+  if(_rb)_buffs.push('<svg class="tl tl-quincunx" style="color:#d4af37"><use href="#tl-quincunx"/></svg> '+t('ui.trite.boonsT')+' <span style="color:#3a8050">'+riteTotalsHtml(_rb)+'</span>'); /* v1924 */
   if(_abS>0)_buffs.push(`${t('ui.tip.atkup',{n:_abS})} <span style="color:#3a8050">+${10*_abS}%</span>`);
   if(_dbS>0)_buffs.push(`${t('ui.tip.defup',{n:_dbS})} <span style="color:#3a8050">+${10*_dbS}%</span>`);
   if(_cbS>0)_buffs.push(`${t('ui.tip.critup',{n:_cbS})} <span style="color:#3a8050">${t('ui.tip.critPct',{p:5*_cbS})}</span>`);
@@ -33316,12 +33637,12 @@ function godTypeBadge(gd){
   else if(gd.type==='MIX')type=stIco('atk')+stIco('mag'); /* v1683 */
   return (type?`<span style="font-size:11px">${type}</span> `:'')+(isHeal?'<span style="font-size:11px">'+stIco('hp')+'</span> ':'');
 }
-function doRecruitGod(godId){
+function doRecruitGod(godId,free){ /* v1918: free = picked at the Teocalli Rite */
   const gd=GODS.find(g=>g.id===godId);if(!gd)return;
   const isGift=godId==='cihuacoatl'&&G.cihuaFreeSummon; // v510: Mixcoatl reunion overflow gift
-  const cost=isGift?0:godCost();
+  const cost=(isGift||free)?0:godCost();
   if(G.res.flower<cost){notify(t('ui.msg.noFlowers'),'#e05050');return;}
-  G.res.flower-=cost;AUD.play('shop_buy');/* v1901 */if(isGift){G.cihuaFreeSummon=false;}else{G.godsBought++;}
+  G.res.flower-=cost;AUD.play('shop_buy');/* v1901 */if(isGift){G.cihuaFreeSummon=false;}else{G.godsBought++;riteBlessHook();}
   G.party.push(gd.id);G.levels['god_'+gd.id]=1;
   // FIX v43: only add to deplSel if there's an open slot — don't displace existing units
   const openSlot=G.deplSel.length<getMaxAllies()&&!G.deplSel.includes('god_'+gd.id);
@@ -33574,6 +33895,423 @@ function rgFit(){
     if(css!==cur)st.textContent=css;
   }catch(e){}}
 if(typeof window!=='undefined')window.addEventListener('resize',function(){try{rgFit();}catch(e){}});
+/* ═══ v1918 [Genaro, Altar rework, Dec 17]: TEOCALLI RITE ═══════════════════════════════════════════
+   Replaces Recruit Gods + the Chimalli stack shop. Pay Flowers, see riteCards() gifts, keep one.
+   Card 1 is always an ally god (when one is eligible); the rest come from RITE_BOONS by rarity.
+   Price: 5 x 1.6^n for the n-th Rite of the run, x Flower Discount. Stat boons level to 10 and are
+   applied to every ally at battle start (riteApplyBoons), never saved onto units.
+   Ally slots: every run starts at 2; the "+1 ally slot" card adds one, up to 6. The 3rd slot card is
+   guaranteed until taken, then common, rare, legendary.
+   State lives in G.rite = {n, boons:{id:lv}, slots, pending:[cards]|null, blessing, rerollAt}. */
+const RITE_STAT_MAX=10;
+const RITE_BOONS={
+  hp:{k:'stat',per:25,rar:'c'},tp:{k:'stat',per:20,rar:'c'},atk:{k:'stat',per:5,rar:'c'},mag:{k:'stat',per:5,rar:'c'},
+  def:{k:'stat',per:5,rar:'c'},res:{k:'stat',per:5,rar:'c'},crit:{k:'stat',per:2,rar:'c'},
+  blood:{k:'tithe',rar:'c'},cacao:{k:'tithe',rar:'c'},gchima:{k:'gchima',rar:'c'},wchima:{k:'wchima',rar:'c'},
+  surge:{k:'surge',rar:'r'},offer:{k:'offer',rar:'r'},bless:{k:'bless',rar:'l'},
+  /* v1927 [Genaro, build plan]: the extra boons. k:'lv' levels up to max; per = the step shown on the card. */
+  teyolia:{k:'lv',per:2,max:5,rar:'c'},tonalli:{k:'lv',per:5,max:5,rar:'c'},warpath:{k:'lv',per:3,max:10,rar:'c'},pfavor:{k:'lv',per:3,max:10,rar:'c'},
+  talon:{k:'lv',per:5,max:5,rar:'c'},fury:{k:'lv',per:2,max:5,rar:'c'},elem:{k:'lv',per:8,max:5,rar:'c'},
+  bloom:{k:'lv',per:10,max:3,rar:'r'},song:{k:'lv',per:5,max:3,rar:'r'},omen:{k:'lv',per:3,max:5,rar:'r'},
+  breath:{k:'once',rar:'l'},xiuh:{k:'xiuh',rar:'l'},
+  slot:{k:'slot',rar:null}}; /* slot rarity comes from the ladder (riteSlotRar) */
+const RITE_ELEMS=['fire','water','wind','earth','thunder'];
+const RITE_LV_IDS=['teyolia','tonalli','warpath','pfavor','talon','fury','elem','bloom','song','omen'];
+function riteLv(id){return (G&&G.rite&&G.rite.boons&&G.rite.boons[id])||0;}
+function riteRewPct(res){return Math.round(riteLv(res==='blood'?'warpath':'pfavor')*0.03*1e6)/1e6;}
+function riteSongPct(a,step){const lv=riteLv('song');return (lv&&a&&a.isAlly&&step>=2)?Math.round((step-1)*0.05*lv*1e6)/1e6:0;}
+function riteElemPct(a){const lv=riteLv('elem');return (lv&&a&&a.isAlly&&G.god&&a.element===G.god.element)?0.08*lv:0;}
+/* Teyolia Regen + Tonalli Heat: between rounds, with the other regen ticks */
+function riteRoundTick(aP){const hl=riteLv('teyolia'),tl=riteLv('tonalli');if(!hl&&!tl)return;let any=false;
+  aP.forEach(u=>{if(!u||u.currentHp<=0)return;
+    if(hl&&u.currentHp<u.maxHp){const h=Math.round(u.maxHp*0.02*hl);if(h>0){u.currentHp=healTo(u,h);any=true;try{animateHit(u.id,h,true);}catch(e){}}}
+    if(tl&&u.maxNP){const n0=u.currentNP||0;u.currentNP=Math.min(u.maxNP,n0+5*tl);if(u.currentNP>n0)any=true;}}); /* v1930: the +TP number is shown by buildRoundQueue with the universal restore */
+  if(any){try{renderBattle();}catch(e){}}
+  if(any)addLog(isEs()?'<span class="log-heal">'+(hl?'\u{1F497} Regeneraci\u00f3n Teyolia +'+(2*hl)+'% PV ':'')+(tl?'Calor Tonalli +'+(5*tl)+' PT':'')+'</span>':'<span class="log-heal">'+(hl?'\u{1F497} Teyolia Regen +'+(2*hl)+'% HP ':'')+(tl?'Tonalli Heat +'+(5*tl)+' TP':'')+'</span>');}
+/* Cuauhtli Talon: the capturing unit gains Chimalli */
+function riteOnCapture(dead,actor){try{const lv=riteLv('talon');if(!lv)return;let a=actor;
+  if(!a&&dead&&dead._killerId)a=(G.units||[]).find(u=>u&&u.id===dead._killerId);
+  if(!a||!a.isAlly||a.currentHp<=0)return;const n=grantChimalli(a,0.05*lv);
+  addLog(isEs()?'<span class="log-cp">\u{1F985} Garra de Cuauhtli: '+liveName(a)+' +'+n+' Chimalli</span>':'<span class="log-cp">\u{1F985} Cuauhtli Talon: '+a.name+' +'+n+' Chimalli</span>');}catch(e){}}
+/* Ocelotl Fury: a slay raises the player's running combo */
+function riteOnSlay(){try{const lv=riteLv('fury');if(!lv||!G.combo)return;const c=comboState().p;if(!(c.n>0))return;
+  c.n+=2*lv;if(c.n>(G._maxCombo||0))G._maxCombo=c.n;if(c.n>(G.runBestCombo||0))G.runBestCombo=c.n;
+  comboChipPop('p','\u{1F406} <span class="x">\u00d7'+c.n+'</span> '+(isEs()?'FURIA':'FURY')+' <span class="b">+'+(2*lv)+'</span>','#ffb84a');
+  addLog(isEs()?'<span class="log-ab">\u{1F406} Furia de Ocelotl: combo \u00d7'+c.n+'</span>':'<span class="log-ab">\u{1F406} Ocelotl Fury: combo \u00d7'+c.n+'</span>');
+  try{renderComboUI();}catch(e){}}catch(e){}}
+/* Second Breath: once per battle the first ally to fall gets back up at 25% HP */
+function riteBreath(dead){try{if(!riteLv('breath')||!dead||!dead.isAlly||dead._summonedGod||G._riteBreath)return false;
+  G._riteBreath=true;dead.currentHp=Math.max(1,Math.round((dead.maxHp||1)*0.25));
+  try{animateHit(dead.id,dead.currentHp,true);animateStatusPop(dead.id,'\u{1F32C} '+(isEs()?'SEGUNDO ALIENTO':'SECOND BREATH'),'#9ff0d0',15);}catch(e){}
+  addLog(isEs()?'<span class="log-heal">\u{1F32C} Segundo Aliento: '+liveName(dead)+' se levanta con '+dead.currentHp+' PV</span>':'<span class="log-heal">\u{1F32C} Second Breath: '+dead.name+' gets back up with '+dead.currentHp+' HP</span>');
+  try{renderBattle();}catch(e){}return true;}catch(e){return false;}}
+function riteSt(){
+  if(!G.rite||typeof G.rite!=='object')G.rite={};
+  const r=G.rite;
+  if(!(r.n>=0))r.n=0;
+  if(!r.boons||typeof r.boons!=='object')r.boons={};
+  if(!(r.slots>=0))r.slots=0;
+  if(r.pending!=null&&!Array.isArray(r.pending))r.pending=null;
+  if(!Array.isArray(r.forsaken))r.forsaken=[];if(!(r.fsUsed>=0))r.fsUsed=0; /* v1922 */
+  return r;}
+function riteForsakeLeft(){return Math.max(0,((G.dte&&G.dte.riteForsake)||0)-riteSt().fsUsed);}
+function riteFsKey(c){return c.t==='god'?'god:'+c.id:c.id;}
+function riteFsName(c){if(c.t==='god'){const g=GODS.find(x=>x.id===c.id);return g?L(g,'name'):'?';}return t('ui.trite.b.'+c.id);}
+function riteForsakeAsk(i){
+  const r=riteSt(),c=r.pending&&r.pending[i];if(!c||riteForsakeLeft()<1||c.r==='g')return;
+  showMo('\u2716',t('ui.trite.fsT'),t('ui.trite.fsAsk',{name:riteFsName(c),n:riteForsakeLeft()}),
+    [{label:t('ui.trite.forsake'),cls:'btn-sac',fn:()=>riteForsake(i)},{label:t('ui.common.cancel'),fn:()=>{}}]);}
+function riteForsake(i){
+  const r=riteSt(),c=r.pending&&r.pending[i];if(!c||riteForsakeLeft()<1||c.r==='g')return;
+  r.forsaken.push(riteFsKey(c));r.fsUsed++;
+  const inHand=new Set(r.pending.map(riteFsKey));let nc=null;
+  if(c.t==='god'){const gp=riteGodPool().filter(g=>!inHand.has('god:'+g.id));if(gp.length)nc={t:'god',id:gp[Math.floor(Math.random()*gp.length)].id};}
+  else{const early=riteEarlyR1();let guard=0;while(!nc&&guard++<40){const od=riteOdds(),x=Math.random()*(od.c+od.r+od.l),rar=early?'c':x<od.c?'c':(x<od.c+od.r?'r':'l');
+      const ok=id=>!inHand.has(id)&&riteBoonOk(id)&&(!early||RITE_EARLY_IDS.has(id));
+      let cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&riteRarOf(id)===rar);if(!cand.length)cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&(early?riteRarOf(id)==='c':riteRarOf(id)!=='g'));
+      if(!cand.length)break;const id=ritePickW(cand);nc={t:'boon',id:id,r:riteRarOf(id)};}}
+  if(nc)r.pending[i]=nc;else r.pending.splice(i,1);
+  if(!r.pending.length)r.pending=null;
+  notify(t('ui.trite.fsDone',{name:riteFsName(c)}),'#c08080');
+  try{saveRun();}catch(e){}renderAltar();}
+function riteCards(){return Math.max(2,Math.min(5,(G.dte&&G.dte.riteCards)||2));}
+function ritePrice(){return Math.max(1,Math.round(5*Math.pow((G.dte&&G.dte.riteGrowth)||1.6,riteSt().n)*((G.dte&&G.dte.flowerCostMult)||1)));}
+const RITE_SLOT_LAYER=[1,2,4,6]; /* v1932 [Genaro]: the 4th/5th/6th ally slot cards wait for Layer 2/4/6; the 3rd stays guaranteed from the first Rite */
+function riteSlotRar(){const s=riteSt().slots;if(2+s>=6)return null;if((G.layer||1)<(RITE_SLOT_LAYER[s]||99))return null;return ['g','c','r','l'][s]||null;}
+function riteRarOf(id){return id==='slot'?riteSlotRar():(RITE_BOONS[id]||{}).rar;}
+function riteGodPool(){
+  if(!G.god)return [];
+  return GODS.filter(g=>{if(g.locked&&!godUnlocked(g.id))return false;
+    return !(G.party||[]).includes(g.id)&&!(G.deadGods||[]).includes(g.id)&&g.id!==G.god.id&&!(G.rite&&Array.isArray(G.rite.forsaken)&&G.rite.forsaken.includes('god:'+g.id));});}
+/* An offering tied to an element other than the patron's is left out (Genaro, Dec 17); party-wide ones stay.
+   The element lives only in the description text ("WATER units ..."). */
+function riteOfferElems(o){const d=String((o&&o.desc)||'');return RITE_ELEMS.filter(e=>new RegExp('\\b'+e.toUpperCase()+'\\b').test(d));}
+function riteOfferPool(){
+  const pe=G.god&&G.god.element;
+  return Object.keys(OFFERINGS).filter(k=>{const o=OFFERINGS[k];if(!o||(o.tier!=='uncommon'&&o.tier!=='rare'))return false;
+    if(hasOffering(k))return false;const el=riteOfferElems(o);return !el.length||el.includes(pe);});}
+function riteBoonOk(id){
+  const b=RITE_BOONS[id];if(!b)return false;const r=riteSt();
+  if(r.forsaken.includes(id))return false; /* v1922: Forsake */
+  if(b.k==='stat')return (r.boons[id]||0)<RITE_STAT_MAX;
+  if(b.k==='lv')return (r.boons[id]||0)<b.max;
+  if(b.k==='once')return !r.boons[id];
+  if(b.k==='xiuh')return r.n>=3; /* only worth showing once the price has climbed */
+  if(b.k==='bless')return !r.blessing;
+  if(b.k==='offer')return riteOfferPool().length>0;
+  if(b.k==='slot')return !!riteSlotRar();
+  return true;}
+function riteHasGifts(){return riteGodPool().length>0||Object.keys(RITE_BOONS).some(riteBoonOk);}
+/* v1934 [Genaro: Rare/Legendary too generous, Chimalli rarely seen]: odds 83/15/2 at Layer 1, then Rare +1.5 and Legendary +1 per layer
+   (L5 73/21/6, L9 63/27/10; was 70/25/5 rising to 38/41/21). The two Chimalli boons weigh 2.5x within the Common pick. */
+const RITE_W={gchima:2.5,wchima:2.5};
+function ritePickW(cand){let tot=0;cand.forEach(id=>{tot+=RITE_W[id]||1;});let x=Math.random()*tot;for(const id of cand){x-=RITE_W[id]||1;if(x<0)return id;}return cand[cand.length-1];}
+function riteOdds(){const L=Math.max(0,Math.min(8,(G.layer||1)-1));const om=3*riteLv('omen');const r=Math.round(15+1.5*L)+om,l=2+L+om; /* v1927: Tonalpohualli Omen */return {c:Math.max(10,100-r-l),r:r,l:l};}
+/* v1939 [Genaro]: on run 1, the Rites before Xochitonal (Tianguis 3 and 4) draw Common boons only -- no god card, no +1 slot.
+   The free chest after beating Xochitonal is the first draw with the guaranteed god and 3rd slot. Later runs unchanged. */
+/* v1941 [Genaro]: the run-1 pre-Xochitonal pool keeps only the easiest-to-read Commons */
+const RITE_EARLY_IDS=new Set(['hp','tp','atk','mag','def','res','blood','cacao','gchima','wchima','teyolia','tonalli','warpath','pfavor']);
+function riteEarlyR1(){try{return run1Fresh()&&(G.layer||1)===1&&(G.battleNum||0)<=5&&!G._riteChestRoll;}catch(e){return false;}}
+function riteRoll(){
+  const cards=[],used=new Set(),n=riteCards(),early=riteEarlyR1();
+  const gp=early?[]:riteGodPool();
+  if(gp.length)cards.push({t:'god',id:gp[Math.floor(Math.random()*gp.length)].id});
+  if(!early&&riteSlotRar()==='g'){cards.push({t:'boon',id:'slot',r:'g'});used.add('slot');}
+  let guard=0;
+  while(cards.length<n&&guard++<60){
+    const od=riteOdds(),x=Math.random()*(od.c+od.r+od.l),rar=early?'c':x<od.c?'c':(x<od.c+od.r?'r':'l');
+    const ok=id=>!used.has(id)&&riteBoonOk(id)&&(!early||RITE_EARLY_IDS.has(id));
+    let cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&riteRarOf(id)===rar);
+    if(!cand.length)cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&(early?riteRarOf(id)==='c':riteRarOf(id)!=='g'));
+    if(!cand.length)break;
+    const id=ritePickW(cand);used.add(id);cards.push({t:'boon',id:id,r:riteRarOf(id)});
+  }
+  return cards;}
+function ritePerform(){
+  const r=riteSt();if(r.pending&&r.pending.length)return;
+  const p=ritePrice();if((G.res.flower||0)<p){notify(t('ui.msg.noFlowers'),'#e05050');return;}
+  const cards=riteRoll();if(!cards.length){notify(t('ui.trite.empty'),'#e05050');return;}
+  G.res.flower-=p;r.n++;r.pending=cards;riteAnimNext=true; /* v1919: reveal plays once, on the fresh draw */
+  try{AUD.play('shop_buy');}catch(e){}
+  try{saveRun();}catch(e){}
+  renderRes('rb-shop');renderAltar();}
+function riteRerollKey(){return (G.layer||1)+':'+(G.battleNum||0)+':'+(G.battlesCompleted||0);}
+function riteCanReroll(){const r=riteSt();return !!(G.dte&&G.dte.riteReroll&&r.pending&&r.pending.length&&r.rerollAt!==riteRerollKey());}
+let riteAnimNext=false; /* v1919 */
+function riteReroll(){
+  if(!riteCanReroll())return;const r=riteSt(),c=riteRoll();if(!c.length)return;
+  r.pending=c;riteAnimNext=true;r.rerollAt=riteRerollKey();try{saveRun();}catch(e){}renderAltar();}
+function riteCodexKeys(){
+  const pk='god_'+G.god.id;
+  const ok=k=>String(k).startsWith('god_')?(G.party||[]).includes(String(k).slice(4)):(G.captured||[]).some(c=>capKey(c)===k);
+  return [pk].concat((G.deplSel||[]).filter(k=>k!==pk&&ok(k)));}
+function riteKeyName(k){
+  if(String(k).startsWith('god_')){const g=GODS.find(x=>'god_'+x.id===k);return g?L(g,'name'):String(k);}
+  const cu=(G.captured||[]).find(c=>capKey(c)===k);return cu?cu.name:String(k);}
+function riteChima(k,p){G.unitArmor=G.unitArmor||{};G.unitArmor[k]=Math.min(1,armorFracFor(k)+p);}
+function riteTithe(res){const L=Math.min(9,Math.max(1,G.layer||1));return rwVal(LAYER_BOUNTY[L]*3*2*(res==='cacao'?0.6:1),res,0);} /* two regular battles of 3 kills */
+function riteBlessHook(){try{if(G.rite&&G.rite.blessing&&G.god){grantBonusSurges('god_'+G.god.id,3);notify(t('ui.trite.gotSurge',{name:L(G.god,'name'),n:3}),'#d4af37');}}catch(e){}}
+function riteDone(){try{saveRun();}catch(e){}renderRes('rb-shop');try{renderPartyChips();}catch(e){}renderAltar();try{renderTraining();}catch(e){}}
+function riteApply(id){
+  const b=RITE_BOONS[id],r=riteSt();if(!b)return;
+  if(b.k==='stat'){r.boons[id]=Math.min(RITE_STAT_MAX,(r.boons[id]||0)+1);notify(t('ui.trite.b.'+id)+' '+lvAb()+r.boons[id],'#d4af37');return riteCodexKeys();}
+  if(b.k==='lv'){r.boons[id]=Math.min(b.max,(r.boons[id]||0)+1);notify(t('ui.trite.b.'+id)+' '+lvAb()+r.boons[id],'#d4af37');
+    if(id==='elem')return riteCodexKeys().filter(k=>{if(String(k).startsWith('god_')){const g=GODS.find(x=>'god_'+x.id===k);return g&&g.element===G.god.element;}const cu=(G.captured||[]).find(c=>capKey(c)===k);return cu&&cu.element===G.god.element;});
+    return (id==='teyolia'||id==='tonalli'||id==='talon')?riteCodexKeys():undefined;}
+  if(b.k==='once'){r.boons[id]=1;notify(t('ui.trite.b.'+id),'#d4af37');return riteCodexKeys();}
+  if(b.k==='xiuh'){r.n=0;notify(t('ui.trite.gotXiuh',{n:ritePrice()}),'#d4af37');return;}
+  if(b.k==='tithe'){const a=riteTithe(id),f0=G.res[id]||0;G.res[id]=f0+a;notify('+'+a+' '+t('ui.trite.b.'+id),'#d4af37');return;}
+  if(b.k==='wchima'){const ks=riteCodexKeys();ks.forEach(k=>riteChima(k,0.10));notify(t('ui.trite.gotWard'),'#60c0e0');return ks;}
+  if(b.k==='surge'){const ks=riteCodexKeys(),k=ks[Math.floor(Math.random()*ks.length)];grantBonusSurges(k,3);notify(t('ui.trite.gotSurge',{name:riteKeyName(k),n:3}),'#d4af37');return [k];}
+  if(b.k==='offer'){const p=riteOfferPool();if(!p.length)return;const oid=p[Math.floor(Math.random()*p.length)];grantOffering(oid);
+    try{renderRelicBar();}catch(e){}try{renderPochteca();}catch(e){}
+    notify((OFFERINGS[oid].icon||'')+' '+L(OFFERINGS[oid],'name'),'#d4af37');
+    try{return deployedUnitsForPulse().filter(u=>offeringAffectsUnit(oid,u)).map(u=>u._sel||u._captureId||u.id);}catch(e){return;}}
+  if(b.k==='bless'){r.blessing=true;const n=G.godsBought||0;if(n>0)grantBonusSurges('god_'+G.god.id,3*n);
+    notify(t('ui.trite.gotSurge',{name:L(G.god,'name'),n:3*n}),'#d4af37');return ['god_'+G.god.id];}
+  if(b.k==='slot'){r.slots=Math.min(4,r.slots+1);window._slotNewUntil=Date.now()+1900; /* v1921: party strip pops the new slot */notify(t('ui.trite.gotSlot',{n:getMaxAllies()}),'#d4af37');return;}
+}
+function riteTake(i){
+  const r=riteSt(),c=r.pending&&r.pending[i];if(!c)return;
+  if(c.t==='god'){r.pending=null;doRecruitGod(c.id,true);try{saveRun();}catch(e){}return;} /* doRecruitGod renders + plays the summon */
+  if(c.id==='gchima'){riteChooseUnit(i);return;}
+  const _ce=document.querySelector('#altar-gods-list .rite-card[data-ri="'+i+'"]'),_cr=_ce&&_ce.getBoundingClientRect(),_cc=_ce&&_ce.cloneNode(true); /* v1924: measured before the re-render tears it down */
+  r.pending=null;const _ks=riteApply(c.id);riteDone();riteGainFx(_cc,_cr,c.id,_ks);}
+function riteChooseUnit(i){
+  const keys=riteCodexKeys();
+  const acts=keys.map(k=>({label:riteKeyName(k),fn:()=>{const r=riteSt();if(!r.pending||!r.pending[i]||r.pending[i].id!=='gchima')return;
+    const _ce=document.querySelector('#altar-gods-list .rite-card[data-ri="'+i+'"]'),_cr=_ce&&_ce.getBoundingClientRect(),_cc=_ce&&_ce.cloneNode(true); /* v1924 */
+    r.pending=null;riteChima(k,0.5);notify(t('ui.trite.gotChima',{name:riteKeyName(k)}),'#60c0e0');riteDone();riteGainFx(_cc,_cr,'gchima',[k]);}}));
+  acts.forEach((a,j)=>{a.cls='rite-pu';a.html=riteKeyTile(keys[j]);}); /* v1940 [Genaro]: art tiles; Cancel removed, the X closes it */
+  showMo('<svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg>',t('ui.trite.pickTitle'),'<div style="text-align:center">'+t('ui.trite.pickBody')+'</div>',acts);}
+function riteKeyTile(k){let art='';try{
+    if(String(k).startsWith('god_')){const g=GODS.find(x=>'god_'+x.id===k);if(g)art=godIconHtml(g,48);}
+    else{const cu=(G.captured||[]).find(c=>capKey(c)===k);if(cu)art=unitIconHtml(cu,48);}}catch(e){}
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return '<span class="pu-art">'+art+'</span><span class="pu-n">'+esc(riteKeyName(k))+'</span>';}
+function riteIcon(id){
+  if(/^(hp|tp|atk|mag|def|res)$/.test(id))return stIco(id);
+  if(id==='crit')return '\u{1F3AF}';
+  if(id==='blood'||id==='cacao')return '<svg class="tl tl-'+id+'"><use href="#tl-'+id+'"/></svg>';
+  if(id==='gchima')return '<svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg>';
+  if(id==='wchima')return '<span class="rite-ward">'+'<svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg>'.repeat(3)+'</span>'; /* v1941 [Genaro]: a row of small Chimallis */
+  if(id==='surge')return '\u26a1';
+  if(id==='offer')return '\u{1F48E}';
+  if(id==='bless')return '<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>';
+  if(id==='slot')return '<span class="rite-slotart"><span class="rite-plus">+1</span><span class="rite-vslot">+</span></span>'; /* v1941 [Genaro]: +1 beside a vacant party slot */
+  if(id==='warpath')return '<svg class="tl tl-blood"><use href="#tl-blood"/></svg>';
+  if(id==='pfavor')return '<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg>';
+  if(id==='elem'){const m=G.god&&ELEM_META[G.god.element];return (m&&m.icon)||'\u2728';}
+  if(id==='tonalli')return stIco('tp'); /* v1930 [Genaro] */
+  const _ic={teyolia:'\u{1F497}',talon:'\u{1F985}',fury:'\u{1F406}',bloom:'\u{1F33C}',song:'\u{1F3B6}',omen:'\u{1F52E}',breath:'\u{1F32C}\ufe0f',xiuh:'\u{1F525}'};
+  return _ic[id]||'?';}
+function riteDesc(id){
+  const b=RITE_BOONS[id],r=riteSt();
+  if(b.k==='stat'){const lv=(r.boons[id]||0)+1;return t('ui.trite.d.'+id,{v:b.per,tot:b.per*lv});}
+  if(b.k==='lv'){const lv=(r.boons[id]||0)+1;return t('ui.trite.d.'+id,{v:b.per,tot:b.per*lv,el:G.god?eb(G.god.element):''});}
+  if(b.k==='tithe')return t('ui.trite.d.'+id,{n:riteTithe(id)});
+  if(b.k==='bless')return t('ui.trite.d.bless',{n:G.godsBought||0});
+  if(b.k==='slot'){const a=getMaxAllies();return t('ui.trite.d.slot',{a:a,b:Math.min(6,a+1)});}
+  return t('ui.trite.d.'+id);}
+function riteCardEl(c,i){
+  const el=document.createElement('div');
+  const btn='<button class="btn btn-fl" onclick="event.stopPropagation();riteTake('+i+')">'+t('ui.trite.take')+'</button>';
+  if(c&&c.t==='god'){const gd=GODS.find(g=>g.id===c.id);if(!gd)return null;
+    el.className='train-card rg-card rite-card rar-god';
+    el.innerHTML='<div class="rite-tag">'+t('ui.trite.godTag')+'</div><div class="tc-name">'+L(gd,'name')+' \u2726</div><div class="rg-art">'+godIconHtml(gd,88)+'</div>'
+      +'<div class="rg-badges">'+eb(gd.element)+godTypeBadge(gd)+'</div>'+rgChip(rgAbility(gd),cleanseWord(chimaWord(gd.ad||'')))
+      +'<div class="rite-desc">'+t('ui.trite.godDesc')+'</div>'+btn;
+    return el;}
+  const id=c&&c.id;if(!id||!RITE_BOONS[id])return null;
+  const rar=c.r||riteRarOf(id)||'c',b=RITE_BOONS[id];
+  const lvTxt=(b.k==='stat'||b.k==='lv')?' <span class="rg-lv">'+lvAb()+(((riteSt().boons[id])||0)+1)+'</span>':'';
+  el.className='train-card rg-card rite-card rar-'+rar;
+  el.innerHTML='<div class="rite-tag">'+t('ui.trite.rar.'+rar)+'</div><div class="tc-name">'+t('ui.trite.b.'+id)+lvTxt+'</div>'
+    +'<div class="rg-art rite-art">'+riteIcon(id)+'</div><div class="rite-desc">'+chimaWord(riteDesc(id))+'</div>'+btn; /* v1941 [Genaro]: Chimalli hover label */
+  return el;}
+function riteRender(host){
+  const r=riteSt();
+  if(r.pending&&!r.pending.some(c=>c&&(c.t==='god'?GODS.some(g=>g.id===c.id):!!RITE_BOONS[c.id])))r.pending=null; /* nothing left that can resolve */
+  if(G.cihuaFreeSummon){ /* v510 Mixcoatl reunion overflow: Cihuacoatl still waits at the altar, free */
+    const cg=GODS.find(g=>g.id==='cihuacoatl');
+    if(cg&&!(G.party||[]).includes('cihuacoatl')){const gp=document.createElement('div');gp.className='rg-plate rite-plate';
+      gp.innerHTML=t('ui.trite.gift',{name:L(cg,'name')})+'<button class="btn btn-fl" onclick="doRecruitGod(\'cihuacoatl\')">'+t('ui.trite.giftBtn')+'</button>';host.appendChild(gp);}
+    else G.cihuaFreeSummon=false;}
+  const plate=document.createElement('div');plate.className='rg-plate rite-plate';
+  const st=document.createElement('div');st.className='rg-stage rite-stage';st.dataset.mode='rite';
+  if(r.pending&&r.pending.length){
+    plate.innerHTML='<b>'+t('ui.trite.title')+'</b> \u00b7 '+t('ui.trite.choose');
+    if(riteCanReroll()){const rb=document.createElement('button');rb.className='btn';rb.textContent=t('ui.trite.reroll');rb.onclick=riteReroll;plate.appendChild(rb);}
+    const _fl=riteForsakeLeft();if(_fl>0){const fs=document.createElement('span');fs.className='rite-fsleft';fs.textContent=t('ui.trite.fsLeft',{n:_fl});plate.appendChild(fs);}
+    r.pending.forEach((c,i)=>{const e=riteCardEl(c,i);if(!e)return;e.dataset.ri=i; /* v1924 */
+      if(_fl>0&&c.r!=='g'){const fb=document.createElement('button');fb.className='rite-fs';fb.title=t('ui.trite.forsake');fb.textContent='\u2716';fb.onclick=function(ev){ev.stopPropagation();riteForsakeAsk(i);};e.appendChild(fb);} /* v1922 */
+      st.appendChild(e);});
+    if(riteAnimNext){riteAnimNext=false;host.appendChild(plate);host.appendChild(st);riteReveal(st);return;}
+  }else{
+    const p=ritePrice(),gifts=riteHasGifts(); /* v1919 [Genaro]: no card backs before the rite -- Ian's altar shows; big glowing button */
+    plate.classList.add('rite-idle');
+    const ln=document.createElement('div');ln.innerHTML=gifts?t('ui.trite.offer'):t('ui.trite.empty');plate.innerHTML='';plate.appendChild(ln);
+    if(gifts){const ok=(G.res.flower||0)>=p,go=document.createElement('button');go.className='btn btn-fl rite-go'+(ok?' rite-ready':'');go.disabled=!ok;
+      go.innerHTML=t('ui.trite.perform')+' <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> '+p;go.onclick=ritePerform;plate.appendChild(go);}
+    host.appendChild(plate);return;
+  }
+  host.appendChild(plate);host.appendChild(st);}
+/* v1919 [Genaro]: reveal -- the altar sky turns like the god summon, a pillar opens (gold + flash + shake when a
+   Legendary card is in the draw), then the cards rise face down and turn one by one, each with a burst
+   sized to its rarity. Click skips. FX Minimal / reduced motion / no altar scene: the cards just appear. */
+function riteCardTier(el){return el.classList.contains('rar-l')?2:(el.classList.contains('rar-r')||el.classList.contains('rar-g')||el.classList.contains('rar-god')?1:0); /* the guaranteed slot shows every draw until taken, so it gets the Rare burst; gold flash stays Legendary's */}
+function riteReveal(st){
+  const cards=[...st.querySelectorAll('.rite-card')];if(!cards.length)return;
+  let top=0;cards.forEach(c=>{top=Math.max(top,riteCardTier(c));});
+  const T0=1.25,flip0=T0+0.25+0.15*cards.length;let f=flip0;
+  cards.forEach((c,i)=>{const tr=riteCardTier(c);if(tr===2)f+=0.3;
+    c.style.setProperty('--d',(T0+i*0.15).toFixed(2)+'s');c.style.setProperty('--f',f.toFixed(2)+'s');c._ft=f;c._tr=tr;
+    const cv=document.createElement('div');cv.className='rite-cover';cv.innerHTML='<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>';
+    const bu=document.createElement('div');bu.className='rite-burst';c.appendChild(cv);c.appendChild(bu);
+    f+=tr===2?0.75:0.4;});
+  const dur=Math.round((f+0.6)*1000);
+  const timers=[];
+  const fin=function(){timers.forEach(clearTimeout);st.classList.add('rite-fin');document.body.classList.remove('td-shake');};
+  if(!(window.tgsDraw&&window.tgsDraw(['c','r','l'][top],dur,fin))){st.classList.add('rite-fin');return;}
+  st.classList.add('rite-anim');
+  cards.forEach(c=>{const ms=Math.round((c._ft+0.25)*1000);
+    timers.push(setTimeout(function(){try{if(c._tr===2){AUD.play('god_unlock');if(window.tgsDrawFlash)window.tgsDrawFlash();document.body.classList.add('td-shake');setTimeout(function(){document.body.classList.remove('td-shake');},500);}
+      else if(c._tr===1)AUD.play('level_up');else AUD.play('flower_gain');}catch(e){}},ms));});}
+/* Battle start, after applyOfferings: flat boons on every ally on the field. HP keeps the unit's ratio
+   (overheal included); TP adds to max and current like the Cucurbita Pumpkin. */
+function riteApplyBoons(){
+  const r=G.rite;if(!r||!r.boons)return;const B=r.boons;
+  const hp=(B.hp||0)*25,tp=(B.tp||0)*20,atk=(B.atk||0)*5,mag=(B.mag||0)*5,def=(B.def||0)*5,res=(B.res||0)*5,cr=(B.crit||0)*0.02;
+  if(!(hp||tp||atk||mag||def||res||cr))return;
+  (G.units||[]).forEach(u=>{if(!u||!u.isAlly)return;
+    if(hp){const q=u.maxHp>0?(u.currentHp/u.maxHp):1;u.maxHp=(u.maxHp||0)+hp;u.currentHp=Math.max(1,Math.round(u.maxHp*q));}
+    if(tp&&u.maxNP){u.maxNP+=tp;u.currentNP=Math.min(u.maxNP,(u.currentNP||0)+tp);}
+    if(atk)u.atk=(u.atk||0)+atk;if(mag)u.mag=(u.mag||0)+mag;if(def)u.def=(u.def||0)+def;if(res)u.res=(u.res||0)+res;
+    if(cr)u._critBonus=(u._critBonus||0)+cr;});}
+/* v1924: the flat stat boons as numbers, and whether a unit (in the shop: a Battle Codex unit; in battle: any ally)
+   gets them -- the stat modal adds these so it matches battle. */
+function riteStatTotals(){const B=(G.rite&&G.rite.boons)||{};const o={hp:(B.hp||0)*25,tp:(B.tp||0)*20,atk:(B.atk||0)*5,mag:(B.mag||0)*5,def:(B.def||0)*5,res:(B.res||0)*5,crit:(B.crit||0)*0.02};
+  return (o.hp||o.tp||o.atk||o.mag||o.def||o.res||o.crit)?o:null;}
+function riteUnitBoons(u){
+  try{const o=riteStatTotals();if(!o||!u||!G.god)return null;
+    if(String(u.id||'').indexOf('en_')===0||(u.enemyLevel&&!u.isAlly))return null;
+    const sb=document.getElementById('screen-battle');if(sb&&sb.classList.contains('active'))return (u.isAlly||u.isGod||u.isPatron||(G.units||[]).some(x=>x&&x.isAlly&&(x._captureId||x.baseId||x.id)===u.id))?o:null; /* showBattleUnitDetail's wrapper carries no isAlly */
+    let k=u._sel||u._captureId||u.id;if((u.isGod||u.isPatron)&&String(k).indexOf('god_')!==0)k='god_'+k;
+    return riteCodexKeys().includes(k)?o:null;}catch(e){return null;}}
+function riteTotalsHtml(o){const p=[];['hp','tp','atk','mag','def','res'].forEach(k=>{if(o[k])p.push(stIco(k)+'+'+o[k]+' '+statLbl(k));});if(o.crit)p.push('\u{1F3AF}+'+Math.round(o.crit*100)+'% CRIT');return p.join(' \u00b7 ');}
+function riteBoonLines(){const r=G.rite||{},B=r.boons||{},L0=[];
+  ['hp','tp','atk','mag','def','res','crit'].forEach(id=>{if(B[id])L0.push(riteIcon(id)+' <b>'+t('ui.trite.b.'+id)+'</b> '+lvAb()+B[id]+' <span style="color:#60d080">'+(id==='crit'?'+'+(B[id]*2)+'%':'+'+(B[id]*(id==='hp'?25:id==='tp'?20:5)))+'</span>');});
+  RITE_LV_IDS.forEach(id=>{if(B[id]){const b=RITE_BOONS[id];L0.push(riteIcon(id)+' <b>'+t('ui.trite.b.'+id)+'</b> '+lvAb()+B[id]+' <span style="color:#60d080">'+t('ui.trite.d.'+id,{v:b.per,tot:b.per*B[id],el:G.god?eb(G.god.element):''}).replace(/^.*\((total|total) ?/,'(')+'</span>');}}); /* v1927 */
+  if(B.breath)L0.push(riteIcon('breath')+' <b>'+t('ui.trite.b.breath')+'</b>');
+  if(r.blessing)L0.push(riteIcon('bless')+' <b>'+t('ui.trite.b.bless')+'</b>');
+  return L0;}
+const RITE_BAR_IDS=['hp','tp','atk','mag','def','res','crit'];
+function riteBoonMax(id){const b=RITE_BOONS[id]||{};return b.k==='stat'?RITE_STAT_MAX:(b.k==='lv'?b.max:1);}
+function riteBoonLvNow(id){return id==='bless'?(G.rite&&G.rite.blessing?1:0):riteLv(id);}
+function riteRelicHtml(){ /* v1930 [Genaro]: one icon per boon, its level on the badge, gold outline at max */
+  const ids=RITE_BAR_IDS.concat(RITE_LV_IDS,['breath','bless']).filter(id=>riteBoonLvNow(id)>0);
+  return ids.map(id=>{const lv=riteBoonLvNow(id),mx=riteBoonMax(id),k=(RITE_BOONS[id]||{}).k,stk=k==='stat'||k==='lv';
+    return '<div class="relic rite-relic'+(lv>=mx?' rite-max':'')+'" data-relic="rite" data-rb="'+id+'" onmouseenter="riteRelicTip(event,\''+id+'\')" onmousemove="riteRelicTip(event,\''+id+'\')" onmouseleave="relicTipHide()" onclick="riteBoonInfo()">'+riteIcon(id)+(stk?'<span class="relic-count">'+lv+'</span>':'')+'</div>';}).join('');}
+function riteRelicHtmlOld(){const r=G.rite||{},B=r.boons||{};const lv=['hp','tp','atk','mag','def','res','crit'].concat(RITE_LV_IDS,['breath']).reduce((a,k)=>a+(B[k]||0),0);
+  if(!lv&&!r.blessing)return '';
+  return '<div class="relic rite-relic" data-relic="rite" onmouseenter="riteRelicTip(event)" onmousemove="riteRelicTip(event)" onmouseleave="relicTipHide()" onclick="riteBoonInfo()"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>'+(lv?'<span class="relic-count">'+lv+'</span>':'')+'</div>';}
+function riteBoonNowDesc(id){const b=RITE_BOONS[id]||{},lv=riteBoonLvNow(id);
+  if(b.k==='stat')return t('ui.trite.d.'+id,{v:b.per,tot:b.per*lv}).replace(/\s*\([^)]*\)\s*$/,'').replace(/^\+\d+/,'+'+(b.per*lv));
+  if(b.k==='lv')return t('ui.trite.d.'+id,{v:b.per*lv,tot:b.per*lv,el:G.god?eb(G.god.element):''}).replace(/\s*\([^)]*\)\s*$/,'');
+  if(b.k==='bless')return t('ui.trite.d.bless',{n:G.godsBought||0});
+  return t('ui.trite.d.'+id);}
+function riteRelicTip(e,id){if(id){_tipOwn(e);const tt=document.getElementById('relic-tooltip');if(!tt)return;const lv=riteBoonLvNow(id),mx=riteBoonMax(id),k=(RITE_BOONS[id]||{}).k;
+    tt.innerHTML='<strong>'+riteIcon(id)+' '+t('ui.trite.b.'+id)+'</strong>'+((k==='stat'||k==='lv')?' <span style="color:'+(lv>=mx?'#ffd84a':'#c0b080')+'">'+lvAb()+lv+'/'+mx+'</span>':'')+'<br><span style="color:#c0e060">'+riteBoonNowDesc(id)+'</span>';
+    tt.style.display='block';tt.style.left=Math.min(e.clientX+12,window.innerWidth-236)+'px';tt.style.top=Math.min(e.clientY+14,window.innerHeight-110)+'px';return;}
+  _tipOwn(e);const tt=document.getElementById('relic-tooltip');if(!tt)return;const o=riteStatTotals();
+  tt.innerHTML='<strong><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> '+t('ui.trite.boonsT')+'</strong><br>'+(o?'<span style="color:#c0e060">'+riteTotalsHtml(o)+'</span>':'')+(G.rite&&G.rite.blessing?'<br><span style="color:#ffe08a">'+t('ui.trite.b.bless')+'</span>':'')+RITE_LV_IDS.concat(['breath']).filter(id=>riteLv(id)).map(id=>'<br>'+riteIcon(id)+' '+t('ui.trite.b.'+id)+(id==='breath'?'':' '+lvAb()+riteLv(id))).join('');
+  tt.style.display='block';tt.style.left=Math.min(e.clientX+12,window.innerWidth-216)+'px';tt.style.top=Math.min(e.clientY+14,window.innerHeight-96)+'px';}
+function riteBoonInfo(){const ls=riteBoonLines();
+  showMo('<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>',t('ui.trite.boonsT'),'<div style="text-align:left;font-size:13px;line-height:1.9">'+(ls.length?'<div style="color:var(--td);font-size:11px">'+t('ui.trite.boonsSub')+'</div>'+ls.join('<br>'):t('ui.trite.boonsNone'))+'</div>',[{label:t('ui.common.understood'),fn:()=>{}}]);}
+/* v1924 [Genaro]: choosing a boon -- the card lifts, glows and flies into the Rite icon on the offering bar,
+   the gain floats up, and the units it touched pulse like an offering's recipients. */
+function riteGainFx(cardEl,r,id,keys){ /* cardEl: a clone taken before the re-render, r: the card's rect then */
+  try{
+    const lbl=(function(){const b=RITE_BOONS[id]||{};if(b.k==='stat'){const v=id==='crit'?'+2%':'+'+(id==='hp'?25:id==='tp'?20:5);return riteIcon(id)+v+' '+(id==='crit'?'CRIT':statLbl(id));}
+      if(b.k==='lv')return riteIcon(id)+' '+t('ui.trite.b.'+id)+' '+lvAb()+riteLv(id);
+      return riteIcon(id)+' '+t('ui.trite.b.'+id);})();
+    const anim=typeof fxOn!=='function'||fxOn();
+    const done=function(){
+      const tg=document.querySelector('#relic-bar-shop .rite-relic[data-rb="'+id+'"]')||document.querySelector('#relic-bar-shop .rite-relic');
+      if(tg){tg.classList.remove('rite-pop');void tg.offsetWidth;tg.classList.add('rite-pop');setTimeout(()=>tg.classList.remove('rite-pop'),750);}
+      if(keys&&keys.length){try{synergyPulse(keys);}catch(e){}}};
+    try{AUD.play('soul_surge');}catch(e){} /* v1924 [Genaro]: Soul Surge sound for now */
+    if(!cardEl||!anim){done();return;}
+    if(!r||!r.width){done();return;}
+    const g=document.createElement('div');g.className='rite-gain';g.innerHTML=lbl;g.style.left=(r.left+r.width/2)+'px';g.style.top=(r.top+r.height*0.35)+'px';
+    document.body.appendChild(g);setTimeout(()=>g.remove(),1350);
+    const cl=cardEl;cl.classList.add('rite-fly','rite-card','train-card','rg-card');cl.classList.remove('rite-anim');
+    cl.querySelectorAll('button,.rite-cover,.rite-burst').forEach(x=>x.remove());
+    cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';cl.style.animation='none';cl.style.opacity='1';
+    document.body.appendChild(cl);
+    requestAnimationFrame(function(){
+      const tg=document.querySelector('#relic-bar-shop .rite-relic[data-rb="'+id+'"]')||document.querySelector('#relic-bar-shop .rite-relic');
+      const tr=tg?tg.getBoundingClientRect():null;
+      const dx=tr?(tr.left+tr.width/2)-(r.left+r.width/2):0,dy=tr?(tr.top+tr.height/2)-(r.top+r.height/2):-120;
+      const a=cl.animate([
+        {transform:'translate(0,0) scale(1)',filter:'brightness(1)',opacity:1},
+        {transform:'translate(0,-14px) scale(1.12)',filter:'brightness(1.6) drop-shadow(0 0 18px #ffd84a)',opacity:1,offset:.3},
+        {transform:'translate('+dx+'px,'+dy+'px) scale(.12)',filter:'brightness(2) drop-shadow(0 0 10px #ffd84a)',opacity:.2}
+      ],{duration:850,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
+      a.onfinish=function(){cl.remove();done();};});
+  }catch(e){}}
+/* Debug: riteDbgGive('atk') applies a boon without a Rite; riteDbgFlowers(n) adds Flowers. Console only. */
+function riteDbgGive(id){if(id==='gchima'){riteChima('god_'+G.god.id,0.5);}else riteApply(id);riteDone();}
+/* ═══ v1932 [Genaro]: FREE TEOCALLI RITE after a Guardian / layer boss / event boss win ═══
+   Shown right before the spoils as a chest that opens. Rolled like a normal Rite (riteRoll) but it never
+   counts toward the Rite price (G.rite.n is untouched). Pick one card; a god joins with the normal popup. */
+function riteFreeThen(next){
+  try{
+    if(!G._riteFreeWin||!G.god){G._riteFreeWin=false;next();return;}
+    G._riteFreeWin=false;
+    if(!riteHasGifts()){next();return;}
+    G._riteChestRoll=true;let cards;try{cards=riteRoll();}finally{G._riteChestRoll=false;}if(!cards.length){next();return;} /* v1939: the chest is never an early run-1 draw */
+    riteChestShow(cards,next);
+  }catch(e){console.warn('riteFree',e);next();}}
+function riteChestShow(cards,next){
+  document.querySelectorAll('#rchest').forEach(x=>x.remove());
+  const ov=document.createElement('div');ov.id='rchest';
+  const top=cards.reduce((a,c)=>Math.max(a,c.t==='god'?1:(c.r==='l'?2:(c.r==='r'||c.r==='g'?1:0))),0);
+  ov.className='rc-t'+top;
+  ov.innerHTML='<div class="rc-rays"></div><div class="rc-flash"></div><div class="rc-head"><div class="rc-title">'+t('ui.trite.chestT')+'</div><div class="rc-sub">'+t('ui.trite.chestS')+'</div></div>'
+    +'<div class="rc-box"><div class="rc-glow"></div><div class="rc-lid"><div class="rc-band"></div></div><div class="rc-base"><div class="rc-band"></div><svg class="tl tl-quincunx rc-emb"><use href="#tl-quincunx"/></svg></div></div>'
+    +'<div class="rc-row rite-stage"></div>';
+  document.body.appendChild(ov);
+  const row=ov.querySelector('.rc-row'),box=ov.querySelector('.rc-box');
+  let picked=false;
+  cards.forEach((c,i)=>{const el=riteCardEl(c,i);if(!el)return;el.classList.add('rc-card');el.style.setProperty('--i',i);
+    const b=el.querySelector('button');if(b){b.removeAttribute('onclick');b.addEventListener('click',ev=>{ev.stopPropagation();if(picked||!ov.classList.contains('rc-done'))return;picked=true;riteChestTake(c,ov,next);});}
+    row.appendChild(el);});
+  const anim=typeof fxOn!=='function'||fxOn();
+  const timers=[];const T=(fn,ms)=>timers.push(setTimeout(fn,ms));
+  const finish=()=>{timers.forEach(clearTimeout);ov.classList.add('rc-open','rc-cards','rc-done');document.body.classList.remove('td-shake');};
+  requestAnimationFrame(()=>ov.classList.add('on'));
+  if(!anim){finish();return;}
+  ov.addEventListener('click',()=>{if(!ov.classList.contains('rc-done'))finish();});
+  try{AUD.play('shop_buy');}catch(e){}
+  T(()=>box.classList.add('rc-shk'),650);
+  T(()=>{ov.classList.add('rc-open');try{AUD.play(top===2?'god_unlock':'level_up');}catch(e){}
+    if(top===2){document.body.classList.add('td-shake');setTimeout(()=>document.body.classList.remove('td-shake'),500);}},2050);
+  T(()=>{ov.classList.add('rc-cards');try{AUD.play('flower_gain');}catch(e){}},2550);
+  T(()=>ov.classList.add('rc-done'),2550+cards.length*180+700);}
+function riteChestTake(c,ov,next){
+  const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),300);};
+  if(c.t==='god'){close();next();setTimeout(()=>{const _ts=window.tgsSummon;window.tgsSummon=null;try{doRecruitGod(c.id,true);}finally{window.tgsSummon=_ts;}try{saveRun();}catch(e){}},350);return;}
+  if(c.id==='gchima'){close();let done=false;const give=k=>{if(done)return;done=true;riteChima(k,0.5);notify(t('ui.trite.gotChima',{name:riteKeyName(k)}),'#60c0e0');try{saveRun();}catch(e){}next();};
+    const keys=riteCodexKeys();
+    setTimeout(()=>showMo('<svg class="tl tl-chimalli"><use href="#tl-chimalli"/></svg>',t('ui.trite.pickTitle'),'<div style="text-align:center">'+t('ui.trite.pickBody')+'</div>',
+      keys.map(k=>({label:riteKeyName(k),cls:'rite-pu',html:riteKeyTile(k),fn:()=>give(k)})),()=>give(keys[0])),320);return;} /* closing the popup gives it to the patron */
+  try{AUD.play('soul_surge');}catch(e){}
+  const el=[...ov.querySelectorAll('.rc-card')].find(x=>x.querySelector('.tc-name')&&x.querySelector('.tc-name').textContent.indexOf(t('ui.trite.b.'+c.id))===0);
+  if(el)el.classList.add('rc-pick');
+  setTimeout(()=>{riteApply(c.id);try{saveRun();}catch(e){}try{renderRelicBar();}catch(e){}close();next();},550);}
+function riteDbgFlowers(n){G.res.flower=(G.res.flower||0)+(n||100);renderRes('rb-shop');renderAltar();}
+
 function renderAltar(){
   const sacEl=document.getElementById('altar-sacrifice-list'),godEl=document.getElementById('altar-gods-list'),shEl=document.getElementById('altar-shields');
   sacEl.innerHTML='';godEl.innerHTML='';shEl.innerHTML='';
@@ -33655,10 +34393,11 @@ function renderAltar(){
       sgrid.appendChild(card);
     });
   }
+  try{document.body.classList.toggle('tut-sac-focus',!!G.tutOffer);}catch(e){} /* v1921 */
   if(G.tutOffer){ /* v1711: the tutorial offering, drawn with the regular sac-card markup */
     const o=G.tutOffer,tpl=tplById(o.baseId)||{},nm=L(tpl,'name'),gn=L(G.god||{},'name');
     const hint=document.createElement('div');hint.className='tut-box';hint.innerHTML=t('ui.tutOffer.hint',{name:nm,god:gn});
-    const grid=document.createElement('div');grid.className='sac-grid';
+    const grid=document.createElement('div');grid.className='sac-grid tut-grid';
     const card=document.createElement('div');card.className='train-card sac-card sel';card.dataset.sacck='tutoffer';
     card.innerHTML='<div class="tc-name">'+nm+' <span style="color:var(--am);font-size:12px">'+lvAb()+o.lv+'</span> <span style="font-size:10px;color:#1a1009;background:#d4af37;border-radius:4px;padding:0 5px;vertical-align:1px">'+t('ui.tutOffer.tag')+'</span></div>'
       +'<div style="margin-top:2px">'+eb(tpl.element)+'</div>'
@@ -33671,9 +34410,7 @@ function renderAltar(){
   const rc=godCost();
   /* v1729: the recruit cards are a carousel on the altar (was a grid of three full training cards) */
   const _fallenTxt=G.deadGods.length?t('ui.altar.fallen')+': '+G.deadGods.map(id=>{const g=GODS.find(x=>x.id===id);return g?L(g,'name'):'?';}).join(', '):''; /* v1743: shown as a pill on the sub-tab row (below) */
-  {const _rl=rgList('rec');
-   if(!_rl.length){const e=document.createElement('div');e.className='rg-plate';e.textContent=t('ui.altar.allGods');godEl.appendChild(e);}
-   else{const _st=rgStage(_rl,'rec',rc,0);godEl.appendChild(_st);}}
+  try{riteRender(godEl);}catch(e){console.error(e);} /* v1918: the Teocalli Rite replaces the recruit carousel */
   // Sacred Oblation: sacrifice an ally god to grant their ability to patron
   const hasSO=DT.unlocked&&DT.unlocked.has('sacred_oblation');
   /* v1726 [Genaro]: the oblation sits behind a switch on the Reclutar dioses row instead of under the recruit cards.
@@ -33857,7 +34594,7 @@ function contPrevHide(){const d=document.getElementById('cont-prev');if(d)d.styl
 /* touch: roll the slot's event now, the same way renderDeploy would, and remember it for proceedShop */
 function contRollEventNow(){
   if(G._pendingEventRolled||G.battleNum>=8||(G.layer===1&&G.battleNum===1))return;
-  const eventsUnlocked=[...DT.unlocked].length>0;
+  const eventsUnlocked=evSlotsOpen();
   G.pendingEvent=eventsUnlocked?rollEvent(G.layer,G.battleNum):null;
   G._pendingEventRolled=true;G._altPathNew=!!G.pendingEvent;G._evRollKey=encSetKey();saveRun();}
 function contGo(){
@@ -35375,7 +36112,7 @@ const VSP=(function(){
 })();
 Object.assign(SPECIALS,VSP);
 /* which special a PLAYER-side vassal / Guardian plays (enemy-side Guardians go through SPECIAL_BY_AK) */
-const VSP_CUSTOM={yd1:'v_yd1',yd2:'v_yd2',yd3:'v_yd3',yd4:'v_yd4',yd5:'v_yd5',cw1:'v_cw1',cw2:'v_cw2',cw3:'v_cw3',cw4:'v_cw4',cw5:'v_cw5',cv1:'v_cv1',cv2:'v_cv2',cv3:'v_cv3',cv4:'v_cv4',cv5:'v_cv5',
+const VSP_CUSTOM={mq_tlaloque:'vs_cast_water', /* v1925 [Genaro]: the summoned Tlaloque is not in ALL_CAP_DEFS, so Rain Drop played no animation */yd1:'v_yd1',yd2:'v_yd2',yd3:'v_yd3',yd4:'v_yd4',yd5:'v_yd5',cw1:'v_cw1',cw2:'v_cw2',cw3:'v_cw3',cw4:'v_cw4',cw5:'v_cw5',cv1:'v_cv1',cv2:'v_cv2',cv3:'v_cv3',cv4:'v_cv4',cv5:'v_cv5',
   ocetekuani:'g_ocetekuani',xochitonal:'g_xochitonal',quinametzin:'g_quinametzin',xiuhnel:'g_xiuhnel',mimich:'g_mimich',mictlampehecatl:'g_mictlampehecatl',tlacateocotl:'g_tlacateocotl',
   amimitl:'g_amimitl',atlaua:'g_atlaua',acuecueyotl:'g_acuecueyotl',ometochtli:'g_ometochtli',ixpuxtequi:'g_ixpuxtequi',nexoxcho:'g_nexoxcho'};
 const VSP_EL=new Set(['fire','water','earth','wind','thunder','night','nature','humanity','day']);
@@ -36500,7 +37237,7 @@ function tick(){
   requestAnimationFrame(tick);
   if(document.hidden)return;
   const w=want();
-  if(!w){if(sm)sm.end(true);if(rt)rt.end(true);if(on){on=false;el.classList.remove('on');document.body.classList.remove('tgs-on','tgs-al','tgs-tz','tgs-tc','tgs-mc','tgs-pc');scn='';cur='';pcJars();relAll();}if(steams.length)dropSteams();return;} /* v1865: leaving the Tianguis frees every scene */
+  if(!w){if(dw)dw.end(true);if(sm)sm.end(true);if(rt)rt.end(true);if(on){on=false;el.classList.remove('on');document.body.classList.remove('tgs-on','tgs-al','tgs-tz','tgs-tc','tgs-mc','tgs-pc');scn='';cur='';pcJars();relAll();}if(steams.length)dropSteams();return;} /* v1865: leaving the Tianguis frees every scene */
   if(!el)mk();
   if(!on){top0=-1;place();setState(w,state(w));pcJars();on=true;el.classList.add('on');document.body.classList.add('tgs-on');fc=0;return;}
   if(w!==scn){if(steams.length)dropSteams();setState(w,state(w));pcJars();place();} /* switched between the two scene tabs */
@@ -36511,7 +37248,7 @@ function tick(){
 let sm=null;
 window.tgsSummon=function(gd){
   if(!on||!el||scn!=='al'||!animOk()||!gd)return false;
-  if(sm)sm.end(true);if(rt)rt.end(true);
+  if(dw)dw.end(true);if(sm)sm.end(true);if(rt)rt.end(true);
   const H=window.innerHeight||900,W=window.innerWidth||1440,top=parseFloat(el.style.top)||0;
   const sc=Math.max(W/375,Math.max(120,H-top)/157),row=function(r){return H-(157-r)*sc-top;}; /* scene row -> y inside the box */
   const box=document.createElement('div');box.id='tg-summon';box.style.top=top+'px';
@@ -36546,6 +37283,45 @@ window.tgsSummon=function(gd){
     if(on&&el&&scn==='al')setState('al',state('al'));}};
   const me=sm;skip.addEventListener('click',function(){if(sm===me)me.end(false);});
   at(4500,function(){if(sm===me)me.end(false);});
+  return true;};
+/* v1919: TEOCALLI RITE DRAW. Same sky turn + pillar as the summon, no god; tier 'c'|'r'|'l' sets the pillar
+   (thin teal / teal / gold) and the motes. The cards themselves animate in the Altar stage (riteReveal); this box is
+   only the scene. cb runs when it ends (natural or skipped). */
+let dw=null;
+window.tgsDraw=function(tier,dur,cb){
+  if(!on||!el||scn!=='al'||!animOk())return false;
+  if(dw)dw.end(true);if(sm)sm.end(true);if(rt)rt.end(true);
+  const H=window.innerHeight||900,W=window.innerWidth||1440,top=parseFloat(el.style.top)||0;
+  const sc=Math.max(W/375,Math.max(120,H-top)/157),row=function(r){return H-(157-r)*sc-top;};
+  const box=document.createElement('div');box.id='tg-summon';box.className='td-'+tier;box.style.top=top+'px';
+  const fg2=document.createElement('div'),fg=document.createElement('div');
+  fg2.className='ts-fg now';fg2.style.backgroundImage='url(data:image/webp;base64,'+TS_FG.g2+')';
+  fg.className='ts-fg';fg.style.backgroundImage='url(data:image/webp;base64,'+TS_FG.g+')';
+  const FT=95,sTop=157-(H-top)/sc,gRows=Math.min(35,FT-sTop-3),gsz=Math.round(gRows*sc);
+  const pil=document.createElement('div');pil.className='ts-pil';pil.innerHTML='<i></i><b></b>';
+  pil.style.left=(W/2)+'px';pil.style.bottom=Math.round((157-FT)*sc)+'px';pil.style.width=Math.round(gsz*(tier==='c'?0.7:tier==='l'?1.6:1.2))+'px';pil.style.height=Math.round((FT-sTop)*sc)+'px';
+  box.appendChild(pil);box.appendChild(fg2);box.appendChild(fg);
+  const nM=tier==='l'?40:tier==='r'?24:12,cols=tier==='l'?['#ffd84a','#fff3b0','#d4af37']:['#3dffc8','#9dffe6','#1fbf9a'];
+  for(let i=0;i<nM;i++){const m=document.createElement('i');m.className='ts-mote';m.style.background=cols[i%3];
+    m.style.left=Math.round(W/2-210+((i*97)%420))+'px';m.style.top=Math.round(row(86))+'px';m.style.animationDelay=(1+((i*17)%20)/10)+'s';m.style.animationDuration=(1.6+((i*31)%10)/10)+'s';box.appendChild(m);}
+  const fl=document.createElement('div');fl.id='td-fl';document.body.appendChild(fl);
+  const skip=document.createElement('div');skip.className='ts-skip';const hint=document.createElement('div');hint.className='ts-hint';hint.textContent=t('ui.rite.skip');
+  document.body.appendChild(box);document.body.appendChild(skip);document.body.appendChild(hint);document.body.classList.add('tgs-draw');
+  const timers=[];const at=function(ms,fn){timers.push(setTimeout(fn,ms));};
+  alForce='g2';setState('al','g2');
+  try{AUD.play('special_cast');}catch(e){}
+  at(800,function(){fg2.classList.add('on');void fg2.offsetHeight;fg2.classList.remove('now');});
+  at(900,function(){alForce='g';setState('al','g');fg.classList.add('on');fg2.classList.remove('on');});
+  at(1900,function(){pil.classList.add('dim');});
+  window.tgsDrawFlash=function(){fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');};
+  dw={end:function(now){
+    timers.forEach(clearTimeout);dw=null;alForce='';document.body.classList.remove('tgs-draw');window.tgsDrawFlash=null;
+    [skip,hint,fl].forEach(function(e){if(e.parentNode)e.parentNode.removeChild(e);});
+    if(now){if(box.parentNode)box.parentNode.removeChild(box);}else{box.classList.add('out');setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},550);}
+    if(on&&el&&scn==='al')setState('al',state('al'));
+    try{if(cb)cb();}catch(e){}}};
+  const me=dw;skip.addEventListener('click',function(){if(dw===me)me.end(false);});
+  at(dur,function(){if(dw===me)me.end(false);});
   return true;};
 /* v1733: SACRIFICE RITE. list=[{cu,fv}], sp = speed (1 single, 1.9 several), flFrom = Flowers before the grant.
    Returns false when it cannot play, so the caller keeps the old card burst. */
