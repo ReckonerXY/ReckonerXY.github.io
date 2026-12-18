@@ -9241,7 +9241,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1944'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1945'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -30995,6 +30995,11 @@ function showSpoils(){
            the nodes were invisible and looked broken. Attribution only; the multiplier is 1. */
         {const _cbPct=Math.round(((DT.unlocked.has('theobroma')?0.10:0)+(DT.unlocked.has('theobroma2')?0.15:0))*100);
          if(_cbPct>0)steps.push({bm:1,cm:1,bl:'',cl:'(+'+_cbPct+'% \u{1F36B})',src:t('ui.spoils.srcCacao',{name:dtNodeLabel(DT.unlocked.has('theobroma2')?'theobroma2':'theobroma'),pct:_cbPct})});}
+        /* v1945 [Genaro]: Warrior's Path / Pochteca's Favor (Teocalli Rite) ride in rwDt like the nodes above, so they were
+           already counted but never listed. Attribution only; the multiplier is 1. */
+        {const _wp=Math.round(riteRewPct('blood')*100),_pf=Math.round(riteRewPct('cacao')*100);
+         if(_wp>0)steps.push({bm:1,cm:1,bl:'(+'+_wp+'% \u{1F5E1}\uFE0F)',cl:'',src:t('ui.spoils.srcBlood',{name:t('ui.trite.b.warpath')+' '+lvAb()+riteLv('warpath'),pct:_wp})});
+         if(_pf>0)steps.push({bm:1,cm:1,bl:'',cl:'(+'+_pf+'% \u{1F36B})',src:t('ui.spoils.srcCacao',{name:t('ui.trite.b.pfavor')+' '+lvAb()+riteLv('pfavor'),pct:_pf})});}
         /* v935: Ometeotl's blessing, if the player chose the god he marked. */
         if(G.god&&isBlessedGod(G.god.id))steps.push({bm:1.10,cm:1.10,bl:'(+10% \u2726)',cl:'(+10% \u2726)',src:t('ui.spoils.srcBless')}); /* v1787: 5% -> 10% */
         /* v903: conditional spoils offerings. Multiplied across every owned copy the same way the
@@ -33907,7 +33912,7 @@ const RITE_BOONS={
   blood:{k:'tithe',rar:'c'},cacao:{k:'tithe',rar:'c'},gchima:{k:'gchima',rar:'c'},wchima:{k:'wchima',rar:'c'},
   surge:{k:'surge',rar:'r'},offer:{k:'offer',rar:'r'},bless:{k:'bless',rar:'l'},
   /* v1927 [Genaro, build plan]: the extra boons. k:'lv' levels up to max; per = the step shown on the card. */
-  teyolia:{k:'lv',per:2,max:5,rar:'c'},tonalli:{k:'lv',per:5,max:5,rar:'c'},warpath:{k:'lv',per:3,max:10,rar:'c'},pfavor:{k:'lv',per:3,max:10,rar:'c'},
+  teyolia:{k:'lv',per:2,max:5,rar:'c'},tonalli:{k:'lv',per:5,max:5,rar:'c'},warpath:{k:'lv',per:5,max:10,rar:'c'},pfavor:{k:'lv',per:5,max:10,rar:'c'} /* v1945 [Genaro]: 3% -> 5% per level */,
   talon:{k:'lv',per:5,max:5,rar:'c'},fury:{k:'lv',per:2,max:5,rar:'c'},elem:{k:'lv',per:8,max:5,rar:'c'},
   bloom:{k:'lv',per:10,max:3,rar:'r'},song:{k:'lv',per:5,max:3,rar:'r'},omen:{k:'lv',per:3,max:5,rar:'r'},
   breath:{k:'once',rar:'l'},xiuh:{k:'xiuh',rar:'l'},
@@ -33915,7 +33920,7 @@ const RITE_BOONS={
 const RITE_ELEMS=['fire','water','wind','earth','thunder'];
 const RITE_LV_IDS=['teyolia','tonalli','warpath','pfavor','talon','fury','elem','bloom','song','omen'];
 function riteLv(id){return (G&&G.rite&&G.rite.boons&&G.rite.boons[id])||0;}
-function riteRewPct(res){return Math.round(riteLv(res==='blood'?'warpath':'pfavor')*0.03*1e6)/1e6;}
+function riteRewPct(res){return Math.round(riteLv(res==='blood'?'warpath':'pfavor')*0.05*1e6)/1e6;} /* v1945: 5% per level */
 function riteSongPct(a,step){const lv=riteLv('song');return (lv&&a&&a.isAlly&&step>=2)?Math.round((step-1)*0.05*lv*1e6)/1e6:0;}
 function riteElemPct(a){const lv=riteLv('elem');return (lv&&a&&a.isAlly&&G.god&&a.element===G.god.element)?0.08*lv:0;}
 /* Teyolia Regen + Tonalli Heat: between rounds, with the other regen ticks */
