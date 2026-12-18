@@ -9241,7 +9241,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1945'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1946'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -32800,6 +32800,7 @@ function showUnitTooltip(u){
   const critLine=_critPct>0.101?`<span style="color:#60d080;font-weight:600">🎯 CRIT ${Math.round(_critPct*100)}%</span>`:`🎯 CRIT ${Math.round(_critPct*100)}%`;
   const _buffs=[];
   if(_rb)_buffs.push('<svg class="tl tl-quincunx" style="color:#d4af37"><use href="#tl-quincunx"/></svg> '+t('ui.trite.boonsT')+' <span style="color:#3a8050">'+riteTotalsHtml(_rb)+'</span>'); /* v1924 */
+  {const _rl=riteUnitLvHtml(u);if(_rl)_buffs.push((_rb?'':'<svg class="tl tl-quincunx" style="color:#d4af37"><use href="#tl-quincunx"/></svg> '+t('ui.trite.boonsT')+'<br>')+_rl);} /* v1946 [Genaro]: Element Boon etc. were missing here */
   if(_abS>0)_buffs.push(`${t('ui.tip.atkup',{n:_abS})} <span style="color:#3a8050">+${10*_abS}%</span>`);
   if(_dbS>0)_buffs.push(`${t('ui.tip.defup',{n:_dbS})} <span style="color:#3a8050">+${10*_dbS}%</span>`);
   if(_cbS>0)_buffs.push(`${t('ui.tip.critup',{n:_cbS})} <span style="color:#3a8050">${t('ui.tip.critPct',{p:5*_cbS})}</span>`);
@@ -34196,6 +34197,13 @@ function riteApplyBoons(){
    gets them -- the stat modal adds these so it matches battle. */
 function riteStatTotals(){const B=(G.rite&&G.rite.boons)||{};const o={hp:(B.hp||0)*25,tp:(B.tp||0)*20,atk:(B.atk||0)*5,mag:(B.mag||0)*5,def:(B.def||0)*5,res:(B.res||0)*5,crit:(B.crit||0)*0.02};
   return (o.hp||o.tp||o.atk||o.mag||o.def||o.res||o.crit)?o:null;}
+/* v1946: does this unit get the Rite's Battle Codex boons? (same test riteUnitBoons uses, without needing a stat boon) */
+function riteUnitOk(u){const sv=riteStatTotals;try{window.riteStatTotals=()=>({});return !!riteUnitBoons(u);}catch(e){return false;}finally{window.riteStatTotals=sv;}}
+/* v1946 [Genaro]: the per-unit Rite boons that are not flat stats (Element Boon, Teyolia Regen, Tonalli Heat), for the unit's stat modal */
+function riteUnitLvHtml(u){try{if(!G.god||!riteUnitOk(u))return '';const out=[];
+    ['elem','teyolia','tonalli'].forEach(id=>{const lv=riteLv(id);if(!lv)return;if(id==='elem'&&u.element!==G.god.element)return;
+      out.push(riteIcon(id)+' <b>'+t('ui.trite.b.'+id)+'</b> '+lvAb()+lv+' <span style="color:#3a8050">'+riteBoonNowDesc(id)+'</span>');});
+    return out.join('<br>');}catch(e){return '';}}
 function riteUnitBoons(u){
   try{const o=riteStatTotals();if(!o||!u||!G.god)return null;
     if(String(u.id||'').indexOf('en_')===0||(u.enemyLevel&&!u.isAlly))return null;
@@ -34205,7 +34213,7 @@ function riteUnitBoons(u){
 function riteTotalsHtml(o){const p=[];['hp','tp','atk','mag','def','res'].forEach(k=>{if(o[k])p.push(stIco(k)+'+'+o[k]+' '+statLbl(k));});if(o.crit)p.push('\u{1F3AF}+'+Math.round(o.crit*100)+'% CRIT');return p.join(' \u00b7 ');}
 function riteBoonLines(){const r=G.rite||{},B=r.boons||{},L0=[];
   ['hp','tp','atk','mag','def','res','crit'].forEach(id=>{if(B[id])L0.push(riteIcon(id)+' <b>'+t('ui.trite.b.'+id)+'</b> '+lvAb()+B[id]+' <span style="color:#60d080">'+(id==='crit'?'+'+(B[id]*2)+'%':'+'+(B[id]*(id==='hp'?25:id==='tp'?20:5)))+'</span>');});
-  RITE_LV_IDS.forEach(id=>{if(B[id]){const b=RITE_BOONS[id];L0.push(riteIcon(id)+' <b>'+t('ui.trite.b.'+id)+'</b> '+lvAb()+B[id]+' <span style="color:#60d080">'+t('ui.trite.d.'+id,{v:b.per,tot:b.per*B[id],el:G.god?eb(G.god.element):''}).replace(/^.*\((total|total) ?/,'(')+'</span>');}}); /* v1927 */
+  RITE_LV_IDS.forEach(id=>{if(B[id])L0.push(riteIcon(id)+' <b>'+t('ui.trite.b.'+id)+'</b> '+lvAb()+B[id]+'<div style="color:#60d080;font-size:12px;line-height:1.35;margin:1px 0 0 28px">'+riteBoonNowDesc(id)+'</div>');}); /* v1927 · v1946 [Genaro]: the line says what the boon does, not just its total */
   if(B.breath)L0.push(riteIcon('breath')+' <b>'+t('ui.trite.b.breath')+'</b>');
   if(r.blessing)L0.push(riteIcon('bless')+' <b>'+t('ui.trite.b.bless')+'</b>');
   return L0;}
@@ -34231,7 +34239,7 @@ function riteRelicTip(e,id){if(id){_tipOwn(e);const tt=document.getElementById('
   tt.innerHTML='<strong><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> '+t('ui.trite.boonsT')+'</strong><br>'+(o?'<span style="color:#c0e060">'+riteTotalsHtml(o)+'</span>':'')+(G.rite&&G.rite.blessing?'<br><span style="color:#ffe08a">'+t('ui.trite.b.bless')+'</span>':'')+RITE_LV_IDS.concat(['breath']).filter(id=>riteLv(id)).map(id=>'<br>'+riteIcon(id)+' '+t('ui.trite.b.'+id)+(id==='breath'?'':' '+lvAb()+riteLv(id))).join('');
   tt.style.display='block';tt.style.left=Math.min(e.clientX+12,window.innerWidth-216)+'px';tt.style.top=Math.min(e.clientY+14,window.innerHeight-96)+'px';}
 function riteBoonInfo(){const ls=riteBoonLines();
-  showMo('<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>',t('ui.trite.boonsT'),'<div style="text-align:left;font-size:13px;line-height:1.9">'+(ls.length?'<div style="color:var(--td);font-size:11px">'+t('ui.trite.boonsSub')+'</div>'+ls.join('<br>'):t('ui.trite.boonsNone'))+'</div>',[{label:t('ui.common.understood'),fn:()=>{}}]);}
+  showMo('<svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>',t('ui.trite.boonsT'),'<div style="text-align:left;font-size:13px;line-height:1.5">'+(ls.length?'<div style="color:var(--td);font-size:11px;margin-bottom:6px">'+t('ui.trite.boonsSub')+'</div>'+ls.map(x=>'<div style="margin-bottom:7px">'+x+'</div>').join(''):t('ui.trite.boonsNone'))+'</div>',[{label:t('ui.common.understood'),fn:()=>{}}]);}
 /* v1924 [Genaro]: choosing a boon -- the card lifts, glows and flies into the Rite icon on the offering bar,
    the gain floats up, and the units it touched pulse like an offering's recipients. */
 function riteGainFx(cardEl,r,id,keys){ /* cardEl: a clone taken before the re-render, r: the card's rect then */
