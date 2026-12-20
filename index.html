@@ -9275,7 +9275,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1952'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1953'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -31988,6 +31988,7 @@ function getChiconahuaPool(){
   return (typeof dbgMinibossTpls==='function'?dbgMinibossTpls():[])
     .map(t=>{const c={...t};delete c.isMiniBoss;return c;});
 }
+const RUN1_T2_HIRE=10; /* v1953: max Cacao for the cheapest hire at run-1 Tianguis 2 */
 function getMercPool(){
   /* v795: the cache is now stamped with the layer it was built for. It relied purely on each
      enterLayerN() setting mercPool=null, and mercPool is NOT in RUN_SKIP -- so it persists in
@@ -32005,7 +32006,10 @@ function getMercPool(){
   const offsets=[-2,0,2];
   pool.forEach((u,i)=>{
     const lv=Math.max(1,baseEnemyLv+offsets[i]);
-    const cost=Math.round((15+lv*lv*2)*G.dte.cacaoBonus*0.75); // quadratic ×0.75: Lv1≈13, Lv3≈25, Lv5≈49, Lv8≈107
+    let cost=Math.round((15+lv*lv*2)*G.dte.cacaoBonus*0.75); // quadratic ×0.75: Lv1≈13, Lv3≈25, Lv5≈49, Lv8≈107
+    /* v1953 [Genaro]: run-1 Tianguis 2 teaches hiring. Worst case there (capture two Nemini, no Perfect, then Restore 6)
+       leaves 12 Cacao, one short of the 13 Lv1 hire, and the FTUE guard silently skipped the lesson. Cap the cheapest hire. */
+    if(i===0&&G.layer===1&&G.battleNum===3&&typeof run1Fresh==='function'&&run1Fresh())cost=Math.min(cost,RUN1_T2_HIRE);
     u._tier={lv,cost};
   });
   G.mercPool=pool;G._mercPoolLayer=G.layer;return pool; // v795
