@@ -638,7 +638,7 @@ body.tgs-draw #panel-altar .rg-stage{opacity:1}
 #rchest .rc-row{display:none;gap:14px;flex-wrap:wrap;justify-content:center;z-index:3;max-width:96vw}
 #rchest.rc-cards .rc-row{display:flex}
 #rchest.rc-cards .rc-box{position:absolute;left:50%;top:50%;margin:-147px 0 0 -125px;animation:rcSink .45s ease-in forwards}
-#rchest .rc-card{background:linear-gradient(#2a1c0a,#1a1006)!important;width:210px;animation:rcCard .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*.18s + .3s)}
+#rchest .rc-card{background:linear-gradient(#2a1c0a,#1a1006)!important;width:236px;padding-left:16px!important;padding-right:16px!important;animation:rcCard .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*.18s + .3s)}
 #rchest .rc-card.rar-l{animation-name:rcCardL}
 #rchest .rc-card .tc-name{font-size:13px;line-height:1.2;white-space:normal}
 #rchest:not(.rc-done) .rc-card button{opacity:.4;pointer-events:none}
@@ -743,7 +743,7 @@ body.td-shake #screen-shop{animation:tdShake .45s linear}
 .rg-card .rg-lv{color:var(--td);font-size:11px}
 .rg-card .rg-art{height:80px;display:flex;align-items:center;justify-content:center;gap:10px}
 .rg-card .rg-badges{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:nowrap}
-.rg-card .rg-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#9fd0ff;background:rgba(40,70,110,.35);border:1px solid #3a5a80;border-radius:4px;padding:1px 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-card .rg-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#9fd0ff;background:rgba(40,70,110,.35);border:1px solid #3a5a80;border-radius:4px;padding:1px 8px;max-width:100%;white-space:normal;line-height:1.2;text-align:left} /* v1961: long ES special names wrap instead of clipping the (i) icon */
 .rg-card .rg-chip.pas{color:#b8e090;background:rgba(60,90,40,.3);border-color:#4a6a30}
 .rg-card .rg-chip .i{font-size:8px;border:1px solid currentColor;border-radius:50%;width:15px;height:15px;line-height:13px;text-align:center;flex:0 0 auto;opacity:.8}
 #screen-shop .rg-card .btn{margin-top:auto;width:100%;font-size:10px;padding:4px 4px;white-space:nowrap}
@@ -9291,7 +9291,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1960'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1961'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
