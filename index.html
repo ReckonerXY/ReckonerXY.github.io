@@ -1,6 +1,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teotlan"> <!-- v1905: Add to Home Screen opens without the Safari address bar -->
+<script>/* v1965 [Reddit tester MikeBaomont: v1948+ still freezes the WHOLE Chrome window on Windows, in Incognito too, and DevTools
+   can't open before it hangs. A window-wide hang is Chrome's GPU process, not game script]: SAFE GRAPHICS MODE.
+   Turn on with ?safe=1 (or #safe) in the address bar; it is remembered (localStorage teotlan_safe) until ?safe=0.
+   It keeps the save untouched and turns off everything that leans on the GPU: the battle video (still frame instead),
+   Minimal FX (fxOn() false: no flipbook combo frames, no Tianguis scene animation, no hit FX), the particle canvases (MFX),
+   CSS loops and transitions (clamped to 1 ms so end states still land), backdrop blur, and GPU-backed 2D canvases
+   (every 2d context gets willReadFrequently, which Chrome keeps in CPU memory). A small "Safe graphics" tag shows it is on. */
+(function(){var on=false;try{var q=(location.search||'')+'&'+(location.hash||''),m=q.match(/[?&#]safe(?:=([01]))?(?=&|$)/);
+  if(m){if(m[1]==='0')localStorage.removeItem('teotlan_safe');else localStorage.setItem('teotlan_safe','1');}
+  on=(m&&m[1]!=='0')||localStorage.getItem('teotlan_safe')==='1';}catch(e){on=/[?&#]safe(=1)?(&|$)/.test((location.search||'')+'&'+(location.hash||''));}
+  window._safeGfx=!!on;if(!on)return;
+  document.documentElement.classList.add('safe-gfx');
+  try{var gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){
+    if(t==='2d'){o=Object.assign({},o||{});o.willReadFrequently=true;}return gc.call(this,t,o);};}catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){try{var b=document.createElement('div');b.id='safe-gfx-tag';
+    var es=(navigator.language||'').toLowerCase().indexOf('es')===0;b.textContent=es?'Gr\u00e1ficos seguros':'Safe graphics';
+    document.body.appendChild(b);}catch(e){}});})();</script>
+<style>html.safe-gfx *,html.safe-gfx *::before,html.safe-gfx *::after{animation-duration:1ms!important;animation-iteration-count:1!important;
+  transition-duration:0s!important;transition-delay:0s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#safe-gfx-tag{position:fixed;left:6px;bottom:4px;z-index:99999;pointer-events:none;font:10px/1.2 monospace;color:#9f9;opacity:.6;
+  background:rgba(0,0,0,.5);padding:1px 5px;border-radius:3px}</style>
 <script>/* v1905 [Genaro: iPhone 14 mobile scope]: html.phone turns on ONLY for a coarse pointer whose screen's short side is <=500px.
    Desktop, laptops and iPads never match, so every phone rule (all scoped under html.phone) leaves them untouched.
    localStorage teotlan_phone='1' forces it on, '0' forces it off (testing). html.phone-land = phone held sideways. */
@@ -8130,7 +8151,7 @@ const SPEC_FMT_U={
   xe5:{ty:'SUP',heal:'20%',cleanse:1},
   xe6:{ty:'SUP',heal:'18%',cleanse:1},
   xe7:{ty:'MAG',pow:'1.2\u00d7',tg:1,fx:'Applies {st:poison} \u00d72.',fxEs:'Aplica {st:poison} \u00d72.'},
-  xe8:{ty:'ATK',pow:'1.3\u00d7',tg:1,fx:'Grants itself {st:atkup} \u00d71 before striking.',fxEs:'Se otorga {st:atkup} \u00d71 antes de golpear.'},
+  xe8:{ty:'ATK',pow:'1.3\u00d7',tg:1,fx:'Grants itself {st:atkup} \u00d71 before striking, then strikes once more for each {st:atkup} stack it has.',fxEs:'Se otorga {st:atkup} \u00d71 antes de golpear y luego golpea una vez m\u00e1s por cada acumulaci\u00f3n de {st:atkup} que tenga.'},
   /* v1347: batch 3 = L3 (OBSIDIAN_CAPS) + captured minibosses (MINIBOSS_CAP_STATS keys). Ocetekuani joined
      in v1348 once his ally side was ported to the boss version. */
   oe1:{ty:'ATK',pow:'1.6\u00d7',tg:1,fx:'Applies {st:wound} \u00d71.',fxEs:'Aplica {st:wound} \u00d71.'},
@@ -9291,7 +9312,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1961'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1965'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -10383,7 +10404,7 @@ const HUMANITY_CAPS=[
   {id:'xe5',name:'Priest Warrior',nameEs:'Sacerdote Guerrero',icon:'🙏',element:'humanity',type:'PHYS' /* v1959 [Genaro]: renamed from War Priest; ATK 10->16 so strikes matter, HP 110->96, DEF 8->6, RES 8->6 */,hp:96,atk:16,mag:0,def:6,res:6,np:30,npCost:20,ability:'Uapantotli',abilityEs:'Uapantotli',ad:'Heal all allies 20% HP + cleanse',adEs:'Cura 20% de PV a todos los aliados + Limpieza',ak:'uapantotli',acd:12,fv:4},
   {id:'xe6',name:'Curandera',nameEs:'Curandera',icon:'🌿',element:'humanity',type:'MAG',hp:98,atk:0,mag:14,def:6,res:8,np:28,npCost:14,ability:'Folk Remedy',abilityEs:'Remedio Casero',ad:'Heal all allies 18% HP + cleanse',adEs:'Cura 18% de PV a todos los aliados + Limpieza',ak:'folkRemedy',acd:11,fv:4},
   {id:'xe7',name:'Toloache Poisoner',nameEs:'Envenenador de Toloache',icon:'🍵',element:'humanity',type:'MAG',hp:93,atk:0,mag:15,def:5,res:6,np:24,npCost:11,ability:'Tainted Draught',abilityEs:'Brebaje Contaminado',ad:'1.2×MAG to 1 + {{st:poison}} ×2',adEs:'1.2×MAG a 1 enemigo + {{st:poison}} ×2',ak:'taintedDraught',acd:10,fv:4},
-  {id:'xe8',name:'Picietl Brave',nameEs:'Valiente de Picietl',icon:'🍃',element:'humanity',type:'PHYS',hp:116,atk:16,mag:0,def:8,res:4,np:22,npCost:10,ability:'Battle Tonic',abilityEs:'Tónico de Batalla',ad:'{{st:atkup}} ×1 to self, then 1.3×ATK to 1 target',adEs:'{{st:atkup}} ×1 a sí mismo, luego 1.3×ATQ a 1 enemigo',ak:'battleTonic',acd:11,fv:4},
+  {id:'xe8',name:'Picietl Brave',nameEs:'Valiente de Picietl',icon:'🍃',element:'humanity',type:'PHYS',hp:116,atk:16,mag:0,def:8,res:4,np:22,npCost:10,ability:'Battle Tonic',abilityEs:'Tónico de Batalla',ad:'{{st:atkup}} ×1 to self, then 1.3×ATK to 1 target, +1 hit per {{st:atkup}} stack',adEs:'{{st:atkup}} ×1 a sí mismo, luego 1.3×ATQ a 1 enemigo, +1 golpe por cada acumulación de {{st:atkup}}',ak:'battleTonic',acd:11,fv:4},
 ];
 function getNatureCaps(){return chicomecoatlUnlocked()?NATURE_CAPS:[];}
 function getHumanityCaps(){
@@ -16021,7 +16042,15 @@ const GOD_PORTRAITS={
   xe2:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACeUlEQVR4nNVWMWvbQBT+ZNcdCjYG1XgLnuxmEMVTwWsaBCkdYvILvLSLQsjuIXgPJl6apUtW404NmExdOoWI4qGpl5jixSTCxoEODsl1cO7lJJ8knywo/UBY93z33vfe9+5OwD+GFmENi9EXEjEFjwwVAmHBI5FTKRsDgLPmB5dxc+94FZ9KFdCO9nfQPDknQ/PkfIGQKlR7QIoLNn+iQFou/dUnlzvn8qMGAEf7O2x9TZc6+vnbwe5h29enH56pTN49bBMRiZ3bmAqJwInvXr9gX3/80QCg0zAoaKugY9t+CQD4Ur6BNXBoTbXeC/UrIrQCPNvhGHj/ZjQ3ztxzysUsvXcaBqr1HsnI5YtEwNzYgqi53f8FAPhczKJWvpm/P7+Xkj44DfL8hFAJzI0tGvMe6DQMVi5mUZsliYTdn9C8dLoCgBozegXEoF7UZknKvjZLwgJQrfcem7TEDk7fPs5sB/pXvkB49jLY/QmRAObbeaUe8IPdn6BVcJ8H4k7gCAsOKFZAzF7UHHjaCd4qhMFVgUzepL0+HXUDnfCA1Ii4J3unYbBlSSzcBYlUDolUjshk8iYTifGAIqyBQ3bZ/0FYYJnJmyyRygEAHu6uMR11tUzeZLwinYbBRP2tgYN0uoLb2+9oFXRYAye6BCJ4cK+9Wu9p4rEsQjX4AgEx+yAMxyWsr+nY3DvWAOCsWWHDcYnODFEyGcTEiIA3uNgH3kp0v12hiysaix8p4noZHu6uXWNyLMveT4ZlsKy/WL6IVoGLjVc7WfZB+nrnL+NPubx+jRpVLmUJpqOu5m2kVXol0mXEg8YB5Qp4tyb/Ddv7sREQg/qN/yv8BZomHMldeqoGAAAAAElFTkSuQmCC'},
   xe3:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC9ElEQVR4nO2WQUhTcRzHP0+6NUEYUuHYQaMxJYzRwtMOQqisS/Bi4EEPHRaCEjs2WLaYEIHEBNFLoFAwEgJTLGIdRofRxlDCxsJ2GBMpGQib1/4d5nu9t/fcXkzo4hce7//+7////b7v+/v+/huc4z9DOoMYop24bRGIxSJmyQEIh6OWYrerwKkEYrGIJSJtE/j4ImiYvP1wWUeiGZGOdrLHQzJPn79Sn7XjeEhWEzdToS0CzYgpyZv5BM6gC+IhWbiddt1cvlRhZn7NUmzLCogEoi9hEyKhN97M/JqUL1WshjHAEsu+hM0g449ATYK/rXjr4k/13ZfjS4C1VrxgjSfsUeMqNvWuJPfLGwBUyrP8/rpJx3U/fsfsya6IsHoetERjCWKxiEgm10U8JIvtgkcIUK/tgkfEQ7JIJtdFKxNa9oAUQNqjhhRAisUiYmjoJrubqygG3Cl4dHe3087u5mrruFYJAPh6bGJkKkRjcoDusYw6PtzyquN8qULV3n+qHwweMJNMu7mz8g27YwO306smcDvtuqTa+VbQEVCkNSMVDkclOTB6ErSoJjlYGuUAGJ7LGPZZgU4WX0+93R6vvlbnnkyMA5Dar0m+HpuQA6P4gkVSy7082rjHdLnKgqMTgLdTn9R92pJUyrOk01nTMhhKMOnqIp3O8mFxnpGpEJOuLlYKR+r7qr2fSnmCAT9ML/0CYLpcBeDu4jCe4/sAyKW6WvlShbXEuPqBqf2ajoTpOXA5+VJ3N0M6nWXBMaBT4PO7Z8A1Bl05FqiXCOqKptNZAFLhqC6OaRuuFI4MXw71Mmif5+68URWofg8w6Mox6MoBqAas2vsBMPOWKQElOWBKohHDcxmuPHjfdE0zGAhok2rJtMJOwaO7tFDkN4OpBxQSVpJ3j2XIL/dyw5VTy1P/ia6PFecrrdy4/5//kITDUUlpKV+wyOGWF1+waErMCgyMlLNAi0bzma3VrtkueMThlpfusYxOGUsEzgKnETvHOczwBwHoUe26VsZwAAAAAElFTkSuQmCC'},
   xe4:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACeklEQVR4nO1Wv2sTURz/PKlS0KHgJHIuhTwKLldSXMTJwT/goYMZU4O2lhB0yNB2kJJBSI9oAtqM6aDc5KJgBBG3O3KLUE4RSqNjQVDBFuHr0LzzXXIvuTtTqeAHHrx73+N9Pnx/PuBfBAE0rruO6QwrF87QpbOntETjEhEpQL08isjtOHA7zjj49ej3gN/1Q6JUYaotKSaiDgmgVWXPAMYNzgggt+PA7dkcgLKzc2AGZ2kFRIaAASxq/9dAAMkQSFf7XZ+k6/uX03HGGwIGsJUesfQANzirlcQA0VLVBmbn0vLHzwFpmzl3OjVZFBLlgP3kRfDPvfubhydgVB9QUSuJ8QvQeUBcuxL8s3z3+h8RDxWgw1LVZls7u5G2Rt2i+XwucTVoa/ylVaCtnV1MTF+E57kwzSxuLhQBAA8Ut9+u2gCAG/kcTDMLz3Ox0WzF7h1DBXw4PhOQe56Lh19+AABO2Dbed30AQMbg2BcHghanJhOLGBqCnx/fBheaZhaLU5PYXl/DvhDIGDwg315fC5E/bragNqqYzghDN479rk97QgSX7wlBA4Oq0reGiNB64PWnr4lFE0Co9D7KvQUAFX05R3ZCAHjz+Vv6IVQ+IB3YRyBRGR4JqPFX8wDoi7+0j8iDxG4mgNpWAU/ffQcAXD1/EpeLj4KOGcoDibL+XZFIwHw+R7LU7qwuAwBePXselOmtheJvEWESLU/sHFDJTTMbnKuNqlG3gjeEuobdG1vARrPFVDJucMYNzlRR0gOHhkbdGuhu8jvNIAIS5gABJGcA772EZRfMGDzVAzZ2CGolQW2roLW3rQKi3oyjEFtx/1yQnVJ3/h9x8Qt+OlILPZ8UDAAAAABJRU5ErkJggg=='},
-  xe5:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB8ElEQVR4nO1WsWoCQRB9m4hFwMazsrAL4hf4CWlSWoR8gBICKRQU5YQTBYlFEEs/QfIHFpEg2KaMWKWIVQwkggFBJoW3m707T2/vjBDIg2Xvdu5mZt/szCzwh0HmCISjAMZh6GXxfFAYepnvfi8s+IEwbjpzeAdsLBwGG6gPzAJT/J6S8YhjcTyd+9WHkOoP1xdnjrWbu3tVNQKuafhUKDhoNdMOg+EIqYSGVELDYDhCJ5/hcuVQuDrwlU47nDAaTVdFnXxmq1zZgW24ujx3PL+fnPpRpeyA6yHju99bXRj1erTpHAAAEVnS0Hz3BSUGeB2oVSvgNokIjDFg31VxAwOOAkREoiIaepnqRU0Mr3a8MiB3PzEzxkTsj5ddVFszrMJZVFszeHVkqwOP9AKsd7c23GgycxbfGHoZ9aKGVTgLWcbffaOTz1C/naN+O2dvOA7aYesLMlTCYUEyHiE+bCKLwXpRs3RGO3Y54BqC8XTO5NkOHhbgh3aeGbVqZcf2AkDeLQ8BB5ftJQRukEPDh+yEqnHldgwAz6+fVpqXXTRKMei3b2KpUYr5Ub0ThPWlRFBORPyg+ipESpDjb8sSORN+FW53wINcULfdhC3FSUWp527YyWcQXUz49cteGxiXRRcTFfves+Aj9BBI/g83fANq0n3BeuDZiwAAAABJRU5ErkJggg=='}
+  xe5:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB8ElEQVR4nO1WsWoCQRB9m4hFwMazsrAL4hf4CWlSWoR8gBICKRQU5YQTBYlFEEs/QfIHFpEg2KaMWKWIVQwkggFBJoW3m707T2/vjBDIg2Xvdu5mZt/szCzwh0HmCISjAMZh6GXxfFAYepnvfi8s+IEwbjpzeAdsLBwGG6gPzAJT/J6S8YhjcTyd+9WHkOoP1xdnjrWbu3tVNQKuafhUKDhoNdMOg+EIqYSGVELDYDhCJ5/hcuVQuDrwlU47nDAaTVdFnXxmq1zZgW24ujx3PL+fnPpRpeyA6yHju99bXRj1erTpHAAAEVnS0Hz3BSUGeB2oVSvgNokIjDFg31VxAwOOAkREoiIaepnqRU0Mr3a8MiB3PzEzxkTsj5ddVFszrMJZVFszeHVkqwOP9AKsd7c23GgycxbfGHoZ9aKGVTgLWcbffaOTz1C/naN+O2dvOA7aYesLMlTCYUEyHiE+bCKLwXpRs3RGO3Y54BqC8XTO5NkOHhbgh3aeGbVqZcf2AkDeLQ8BB5ftJQRukEPDh+yEqnHldgwAz6+fVpqXXTRKMei3b2KpUYr5Ub0ThPWlRFBORPyg+ipESpDjb8sSORN+FW53wINcULfdhC3FSUWp527YyWcQXUz49cteGxiXRRcTFfves+Aj9BBI/g83fANq0n3BeuDZiwAAAABJRU5ErkJggg=='},
+
+  /* v1964: Genaro's batch 2 -- Patecatl's escorts xe6-xe8 and Layer 2 Earth te1-te3. 32x32, point-sampled from 1024px PNGs. */
+  xe6:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACQ0lEQVR4nO1WMWjbQBR9qkophQZEN0FqEQ+mQykGTYGKUshiWgpBg5d6yJKtGA9eQimmdNFQXG9dOiRLhhIwBEMIGGpvxaXQDCWDHWXxanA7uFBxHdI730l3jk4ESsEPBHf//v3//r93koAllvjHMDLsIVcYC9euKPlla/oE+t0C6XcLfNA0CbRJXNfdcNzcFuYb1fdKX1rAw8enyuORdoCvnBsbrZqP5t6A+TX3BglC0OyCrgak6HcLaNX8uE1WRDoCfMvi7as+dxPj2bdHeow5JM7m5jNHynbWDplvq+YLPi/efuTjsCNLo4GECGft0IiTmLVDw3NsZis+OcHXw/ts7B3M13rhmCXbePdLlVdNIE4iyLtAzSUAcOvL978evwX/Ss7ip+TzgxvCOo3Fd3EhAYog7+Le3Tts/vpgcpGwYaH46gQAcNpIhgjyF9qoD+c3RpZcSYAyrg8HCDAXHddeUmlYKI+mKALYX1vB7vmE+VHSAVzUhwNlciClCOMBPMcmncjE/toKAKA8mqJkRowgFSnfAVkcKQEVEbrZc2wSO3OG3fOJIEI+hqoLC79gMvHQ2/Dmw23Bd2frBwDxFqhi8ND6FvDV72xNhDWuK0RGRIXMr+JKzkIlZ6ETmehEpmDvRCb498YiEV5KIL65PJomfEpmxOxxQS5KngmeY5Ofq6vs8RybHDe3CbXzlaeB9v9ALxwbJUUSvvK0yKQBf3MdL6tP0QvHBk3ob65rJwcydAAAjj6d4QhnbM7/pCyxxH+HPw9h/jMzgiH5AAAAAElFTkSuQmCC'},
+  xe7:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxElEQVR4nO2WP0hbURjFfy9WKKKQEikpwUAhIqFjCsEuQqHaYLGQBrfiZMEOoWQzLiKom0gWoU7i0GJTB7Fo6iRIJKCCk4iBQCQ0iNJA2iyS3A4v7/qiSXwvtS0FDzx490/uOfe873wEbmES7cOd4p+SuzJ2cZMiLDd10N8TkGjC6isAiEvPn4dr2SH2BGJPIFzLjssCGhKh6AdCCAGgKIpSfTvCtewAIOnPGDqzIQHrG634en9WO0hEQoGKieBM9LcEXKmB9Y1WoHrcIqEAsc0UbqcNt9NGbDNFJBSgfbiz6uFG0nJFwPNnPwCw+gqGM//1/ZFehPzN6fyRcp2QqimoYT8A714/vvLe+6a+A5qQaqi5oFd9On+kLEU75Dgb9+J22gA4SJ9hf5IAYDBwbOhsPWr2gXLWJfnC9H2ycS9hS4mJ/L7cN5HfJ2wpkY176fd45Hw5pmr3LL9Xw53rFEZCAZGNQ18P6q29RVhTby7hLeJO26AHhkZPABj0HysqcYGkP2P+E2jkmtUaRpyr4C2SG28DwDqel2tzn15WCLt3/gCAj/E4X3Z3q3LVbcUT+X0O0mfymV3coWvSrrbjMrEmhEQTgIyo22nje/O3escDBj5BcCYqa0CP3HhbhQirr8Ds4g4AfT0PgQsH6sFQpeoTELaU6Jq0c7hS2Yq7BhwcjmWZKqmmDgaOlX6PRwA17QcDDmiQDoxlGRo9YWHAUbF+uJKBRBML0/dlIdYj1mC4by9FO0TYUgJvkantZlyv1MwnP3cQ7j6/2FiuhXqV35AAKGfbWwRgarsZgLexu0BlGrSaMCLC9B8SrerD3efy5lZfQc6bIQeTDoDqQm6tRY6tvgJz6ReMOFfJrbWYIocGHEj6M4rVV+DDo6eyXevFmCFvSABAcKtbitEIg1vdpsnBRAz1iG2miJGSY60B3eIW/yV+AeybKuZ8XY6UAAAAAElFTkSuQmCC'},
+  xe8:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACHklEQVR4nO1UMWjbQBR9V7oEBB6kLRCoAoW4aAl0MWmwKcJDUCYNhkxZ2qWoQVA6mA6lUymYVFsnTx0KmioCNSo4lCZDwYtNbQjUg6HQgjQUDB2vQ6urZN2pkhLoogeCu3/v/n/3/9cHKlT4zyAF+fQKfJS7rPYVXvAU5ofBpQRlgYq+vOJ4EKpVpDYNloP4OfWP76d4+tErAIDaVwAUz8C1vETHNvHsxWu2j68d28T8MCBl0s8VoEhtWq+dQZHa/0ytY5uwem6hwEPPY36v84IHywFBTaLBckCivdVziWOb7OKTRwdFYqYCR0hlYKXuib3Vc8lsERYOHA/eMgzSMgzmU5i66LV+M4S3PyTvP92h9z7PuNxbsgYA8PaHXH/P9Rp97P/gnmUK8JshrPnNv+TGFADw8luqcgxxvqNeQD+V8XPiQyRA6Ml98w615u2EjZ7XAQAPG1O2viyEGdhdl+iHr8vEuWObdGtD/n2RI2K2CLl/RFYJcs8BINmE9LwO0piyLwui4IUFRHDUCyZi1B1j1B2DNKaod74X9iXupgwc33BwBAsAsPPHNuqOAWSnm4fSPaDefcDsrr2TuLum6bmnY6kSAMBJ/ylbm72PWNN0bO91sL3XwdaGjPjUvHIBom6fLUIUnZS5S2C8bbEXxSfel8mE2Tc1jYh4IgibcLX++qnM1l7MvqlpuXgi5O7W3XWJvWxVXBlehQoVIvwCguPlmawIJn4AAAAASUVORK5CYII='},
+  te1:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABuUlEQVR4nL1WsY3DMAykH19qCpdp0gTfawuXXiEbeIOs4DJbqA/SfJMyU6j3VzRoiqQov/8PMCDJMnkij7Q6aMQQwmK9v+fctdhzbaZO+xjX9XdKxbyVzIfHOTqhzjT0Ma5PLVpVAuicnwygPK1GpkaiGgFqzFrbS1Il0Bp6jVAtCqJIqHMPuBi1PZIo3Sn4K3zSCYaq5fRe9DHCkNICsC3PdUDDbtW3J9TSXmqTpkNMAf9wzBlurzOMOZvKtvZqxDei4GqljOmaJDpck5xaHXLVAFf+O6WNoz2lSJ3T9SGlBUlsRCgZskpMMl4jxKGmwHJqibVGFsCZgho8bZaiKQVWaLnQPEq37BUEsEaHEBaPovm32t/znnM3pFREuSBAO5am6DFnkcAcgtrEtBSLIsQISA3JgzmEggTaRPsiAUpEO70X0ve7/obU8fR8wPR8rGO6zt97oTYijj5GmC5fmzGeEsf0vRdFSPg98Mhfs5SGQoSecmuFJEicm53Qq/oaZtIfsMw3nVCr0TmEQwhQcBJqK769zoc6vp7kLmlWwfX0fYhz6zDinRBAbxx7YNlW7wNHOf8P27/CDwG2Zc+aL3kFAAAAAElFTkSuQmCC'},
+  te2:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACmUlEQVR4nK1XLY8bMRB9GxUsCIwOhCc6WlSyoCBSULTS8fsBh07aH1AQ3sDevzhpFdJICw6YHCqNUl5weMGic0F23PF47Ow2NySxPR6/efNhb4YPknWe29T6oesybf7TRx1+O5268WI7x+9vf+R/B5CDUVH9D4DNbgkA2FenYJ3AEZhj2zoQVzNA3kvDQiwALJSFqxiQnsfiLMECcGCvZoBiPVQW2/kZQB+qwQxYwGZMP+W91OV7bqfTVKh8ZSqtdZ7bH6uV5aW2znP7OJvZx9ksmOe63A6NLeDm1BBYwD4VxXlgjAWA2hiUReHGvOz6/xYAyqJAbYw7rOzt/GwajxViIEoDISQDZJTG73dvnv7k+UbVozGnfJ3nNgqA03XouowDIWOb3RJff33x9r18fnU9gOtyGxJIAMAC9mm1cmNppCwKvN+9BYdzEJPnG9TGBOBJHpoGPBRJBjiNZHCzW6rdDjgzQxXB40+OaAwESegp9AnHkw/wE1ATOlyLv5SLOcDnUt6TcB25XwPjMeCVH+C85vH8fn+fBPCCV8g9PAdkOUYZ4JtqYwZ5D5zDs9jOsa9OgQ0CxvXjOcBizo2PkVTyRQFoG4iVY9sOOpiu3Yv9PgVAlmNdGbUBSaGGJCtnFAO8hrnsqxOwQ7IR8TwpRUJrILwJXm7Av/5OwmOaEgme7g1Znh4A7jW/aGTma8ykQJIzgH9hJd+EmmKstUpw1AGdl9VJDSdJNAk9I+hp65NKvoBpXFdhrdO+GAgvBLLO+dNJu5a1t4JsOJfsqkrHtoV8vZLekBzQDuc2ud2JNEALWtM5dF1GHj40TfArwzbEZhACjXbpUawjjtmvNib5gam9glMfoZpOyqbHwBBJeTDqzX+NXGJgrL2/fyQxJQBUFcoAAAAASUVORK5CYII='},
+  te3:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABvElEQVR4nLVXS26DMBB9VIUtEqoEF4AFFVJvwmVY9ghcokfgLJFYkAskG0tskwVdtEMGB+OZhDwJxfKA53n+CaBEGFWTS3a9HALteaoPwqiairLB+XQEAIymQ5zUAIA0yzH0rZrEm0Z5nNQY+hZpli9kpDxO6k0LPUyADk2zHDYJrpz2tCREBD6y7ymMqunz62exJhlfawh4LeC6fVE2GPoWRdm81gr8pvz29sOtQL+S88VBaPs+Tur5AZaxoMG79MU0yzEaYOhbAH8pyEH7dob4sJmzthklt7OJ+eqC1wJF2cxruuWe76sswA93wVbqs4CXAJVe27TcHWsyaWkWB6Htf+oDvB88gs00vF4OwVrtH003u6MomzsLaBqTuA7Yyqkjnk/HVRJSiF1AyoH7QBvNTa51h6h323PAWrHhMs1cIB4etjIC0EW+mgApp+7nAsk1JLwxwIsRNSQXuP/DqJokJESFCLj5WAKKEYklRGno8vsaRtOpyKoqoYTEy+aBRw7fnYDUDRqi3ijlKSgdSDSpqO4FtrJn4SVAHVEyjABQF6KnLLAHVARG0/1Px93irxnf10LVjKTvaprRL0JqMWDJZ2RGAAAAAElFTkSuQmCC'}
 };
 /* v710: bosses built by mkEnemy (the debug custom battle) get id 'en_boss_<x>_<i>_<rnd>' and
    baseId 'boss_<x>', neither of which matches the bare portrait key that the live boss path
@@ -17526,7 +17555,7 @@ function mkGod(gdId,b1){
   return _u;
 }
 /* v1931: species whose base stats were rebalanced -- captured copies (stat snapshots) are synced to the live template */
-const LIVE_STAT_IDS=new Set(['me1','xe5']);
+const LIVE_STAT_IDS=new Set(['me1','xe5','xe8']); /* v1964: xe8 for the new Battle Tonic text */
 /* v1959: renamed species -- captured copies pick up the live name too */
 const LIVE_NAME_IDS=new Set(['xe4','xe5']);
 function syncCapStats(cu){try{const sp=cu&&(cu.baseId||cu.id);if(LIVE_NAME_IDS.has(sp)){const tn=tplById(sp);if(tn){if(cu.name)cu.name=tn.name;if(cu.nameEs)cu.nameEs=tn.nameEs;}}if(!LIVE_STAT_IDS.has(sp))return;const t=tplById(sp);if(!t)return;['hp','atk','mag','def','res'].forEach(k=>{if(typeof t[k]==='number')cu[k]=t[k];});if(t.ad){cu.ad=t.ad;cu.adEs=t.adEs;}}catch(e){}}
@@ -21934,7 +21963,7 @@ function selectActor(unitId){
 // G._fxCtx (attacker element, timestamped) tints the flash. Toggle: DT.fxMode + prefers-reduced-motion.
 const FX_ELEM_COLORS={fire:'#ff7030',water:'#40a0ff',wind:'#a0e8d8',earth:'#c08040',nature:'#60c040',night:'#9060ff',day:'#ffd24a',humanity:'#e8c8a0',thunder:'#ffe860'};
 function elemColor(el){return FX_ELEM_COLORS[el]||'#d4af37';}
-function fxOn(){try{if((DT.fxMode||'full')==='minimal')return false;if(MQ.reduce)return false;} /* v1664: cached */catch(e){}return true;}
+function fxOn(){try{if(window._safeGfx)return false; /* v1965 */if((DT.fxMode||'full')==='minimal')return false;if(MQ.reduce)return false;} /* v1664: cached */catch(e){}return true;}
 function fxCard(uid){return document.querySelector(`[data-uid="${uid}"]`);}
 /* v1390 FX SCROLL ANCHOR (Gamepalooza: "heals and captures play outside the unit").
    Every card FX (damage/heal numbers, motes, capture binding, slain blood) is spawned on <body>
@@ -24200,9 +24229,21 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
     addLog(isEs()?`<span class="log-heal">🌿 ¡Remedio Casero! +${Math.round(pct*100)}% PV + ¡limpieza a todos los aliados!</span>`:`<span class="log-heal">🌿 Folk Remedy! +${Math.round(pct*100)}% HP + cleanse all allies!</span>`);renderBattle();return;
   }
   if(ab==='Battle Tonic'){ // v336: captured Picietl Brave
+    /* v1964 [Genaro]: 1 hit + 1 per ATK/MAG UP stack on self, counted after the tonic's own stack.
+       Same per-hit formula as before; a target that falls hands the rest of the hits to the next living enemy. */
     applyAtkBuff(u,1);
-    const _btt=t||(ae.length?ae[0]:null);
-    if(_btt){const dmg=applyArmorDamage(_btt,Math.max(1,Math.round(bpn(u)*(((u.atk||0)*1.3-(_btt.def||0)*0.4)))),false);if(dmg>0){_btt.currentHp=Math.max(0,_btt.currentHp-dmg);animateHit(_btt.id,dmg,false,rollCrit._lc);}onHitContact(u,_btt);refreshCaptureTargets();if(_btt.currentHp<=0)handleDeath(_btt);addLog(isEs()?`<span class="log-ab">🍃 ¡Tónico de Batalla! AUMENTO ATQ/MAG propio + ¡${dmg}!</span>`:`<span class="log-ab">🍃 Battle Tonic! self ATK/MAG UP + ${dmg}!</span>`);}
+    const _btn=1+(u.atkBuffStacks||0);let _btTot=0,_btHits=0;
+    let _btt=t||(ae.length?ae[0]:null);
+    for(let _bi=0;_bi<_btn;_bi++){
+      if(!_btt||_btt.currentHp<=0||G.captureProcessed.has(_btt.id))_btt=ae.find(e=>e.currentHp>0&&!G.captureProcessed.has(e.id))||null;
+      if(!_btt)break;
+      const dmg=applyArmorDamage(_btt,Math.max(1,Math.round(bpn(u)*(((u.atk||0)*1.3-(_btt.def||0)*0.4)))),false);
+      if(dmg>0){_btt.currentHp=Math.max(0,_btt.currentHp-dmg);animateHit(_btt.id,dmg,false,rollCrit._lc);}
+      onHitContact(u,_btt);_btTot+=dmg;_btHits++;
+      if(_btt.currentHp<=0)handleDeath(_btt);
+    }
+    refreshCaptureTargets();
+    if(_btHits)addLog(isEs()?`<span class="log-ab">🍃 ¡Tónico de Batalla! AUMENTO ATQ/MAG propio + ${_btHits} golpes, ¡${_btTot}!</span>`:`<span class="log-ab">🍃 Battle Tonic! self ATK/MAG UP + ${_btHits} hits, ${_btTot}!</span>`);
     else addLog(isEs()?`<span class="log-ab">🍃 ¡Tónico de Batalla! ¡AUMENTO ATQ/MAG propio!</span>`:`<span class="log-ab">🍃 Battle Tonic! self ATK/MAG UP!</span>`);
     renderBattle();return;
   }
@@ -26707,10 +26748,17 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.pl
   }
   if(ak==='battleTonic'&&lowestAlly){ // v336: enemy Picietl Brave
     u.atkBuffStacks=Math.min(buffCap(u),(u.atkBuffStacks||0)+1);u.atkBuffRounds=Math.max(u.atkBuffRounds||0,4);
-    const dmg=critify(Math.max(1,Math.round((u.atk||0)*1.3-(lowestAlly.def||0)*0.4)),u,false);
-    const h=applyArmorDamage(lowestAlly,dmg,true);
-    if(h>0){lowestAlly.currentHp=Math.max(0,lowestAlly.currentHp-h);G._animQueue.push({uid:lowestAlly.id,dmg:h,isHeal:false,isCrit:rollCrit._lc});onHitContact(u,lowestAlly);if(lowestAlly.currentHp<=0)handleDeath(lowestAlly);}
-    addLog(isEs()?`<span class="log-ab">🍃 Tónico de Batalla: AUMENTO ATQ/MAG propio + ¡${h||0}!</span>`:`<span class="log-ab">🍃 Battle Tonic: self ATK/MAG UP + ${h||0}!</span>`);return;
+    /* v1964 [Genaro]: 1 hit + 1 per ATK/MAG UP stack (after the tonic's own); a fallen target passes the rest to the next living ally */
+    const _ebn=1+(u.atkBuffStacks||0);let _ebt=lowestAlly,_ebTot=0,_ebHits=0;
+    for(let _bi=0;_bi<_ebn;_bi++){
+      if(!_ebt||_ebt.currentHp<=0)_ebt=aa.find(a=>a.currentHp>0)||null;
+      if(!_ebt)break;
+      const dmg=critify(Math.max(1,Math.round((u.atk||0)*1.3-(_ebt.def||0)*0.4)),u,false);
+      const h=applyArmorDamage(_ebt,dmg,true);
+      if(h>0){_ebt.currentHp=Math.max(0,_ebt.currentHp-h);G._animQueue.push({uid:_ebt.id,dmg:h,isHeal:false,isCrit:rollCrit._lc});onHitContact(u,_ebt);if(_ebt.currentHp<=0)handleDeath(_ebt);}
+      _ebTot+=(h||0);_ebHits++;
+    }
+    addLog(isEs()?`<span class="log-ab">🍃 Tónico de Batalla: AUMENTO ATQ/MAG propio + ${_ebHits} golpes, ¡${_ebTot}!</span>`:`<span class="log-ab">🍃 Battle Tonic: self ATK/MAG UP + ${_ebHits} hits, ${_ebTot}!</span>`);return;
   }
   // ── L5 ENEMY ABILITIES ──
   if(ak==='searingStingF'&&aa.length){ // v689: 4-target AoE (aa pre-capped to 4 by enemyAoeTargets)
@@ -30395,7 +30443,7 @@ function renderActionPanel(){
     const _pvSp=gd?getSpecialLevel('god_'+gd.id):getSpecialLevel(actor.baseId||actor.id);
     const PV_OVR={
       'Thorn Lash':{s:'atk',m:1.5},'Pollen Burst':{s:'mag',m:1.1,bs:1},
-      'War Rhythm':{s:'atk',m:1.2},'Pack Surge':{s:'atk',m:1.2},'Battle Tonic':{s:'atk',m:1.3},
+      'War Rhythm':{s:'atk',m:1.2},'Pack Surge':{s:'atk',m:1.2},'Battle Tonic':{s:'atk',m:1.3,n:1+Math.min(buffCap(actor),(actor.atkBuffStacks||0)+1)} /* v1964 */,
       'Cold Dash':{s:'atk',m:1.2,n:2},'Wind Lash':{s:'atk',m:0.85,n:2},'Marlin Pierce':{s:'atk',m:1.6,full:1.5},
       'Prism Daze':{s:'mag',m:0.75},
       'Bone Crush':{s:'atk',m:0.5,n:5+_pvSp,r:1},'Skull Flame':{s:'atk',m:0.6,n:3,r:1},
@@ -31347,11 +31395,11 @@ function showEnding(){
            snapshot lacked a layer1_ flag -- which is exactly the state the debug boss jump
            leaves behind, since it seeds those flags mid-run. Pinned to the L1 ending. */
         if(_eLayer===1&&!wasXolPrev&&xolUnlocked()&&gd.id!=='xolotl')
-          newUnlockBan=`<div style="font-size:12px;color:#b090e0;margin-bottom:1rem;padding:.5rem;background:#1a0a2a;border:0.5px solid #5a3a8a;border-radius:8px">⚡ 🐕 ${t('ui.end.unlocked',{name:'Xolotl'})}</div>`;
+          ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
         if(isL2&&layer2Unlocked()&&gd.id!=='tepeyollotl'&&!unlockedBeforeRun('tepeyollotl')) /* v1104 */
-          newUnlockBan+=`<div style="font-size:12px;color:#a0c060;margin-bottom:1rem;padding:.5rem;background:#0a1a08;border:0.5px solid #3a6a18;border-radius:8px">${ubIco('tepeyollotl')}${t('ui.end.unlocked',{name:'Tepeyollotl'})}</div>`;
+          ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
         if(isL3&&layer3Unlocked()&&gd.id!=='itzpapalotl'&&!unlockedBeforeRun('itzpapalotl')) /* v1104 */
-          newUnlockBan+=`<div style="font-size:12px;color:#b090ff;margin-bottom:1rem;padding:.5rem;background:#0d0d1a;border:0.5px solid #4a3a8a;border-radius:8px">${ubIco('itzpapalotl')}${t('ui.end.unlocked',{name:'Itzpapalotl'})}</div>`;
+          ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
         /* v810: Mictlantecuhtli. The layer9_<patron> flag is written by endBattle on the clear, so
            by the time this screen renders godUnlocked('mictlantecuhtli') is already true -- the
            check that matters is whether it was true BEFORE this run, which is what _preRunV
@@ -31366,9 +31414,9 @@ function showEnding(){
             [{label:t('ui.unlock.btn.soBeIt'),fn:()=>{}}]),900); // v836: fn is required -- showMo calls it on click
         }
         if(isL9&&!_mictPrev&&godUnlocked('mictlantecuhtli')&&gd.id!=='mictlantecuhtli')
-          newUnlockBan+=`<div style="font-size:12px;color:#d4af37;margin-bottom:1rem;padding:.5rem;background:#1a1200;border:0.5px solid #8a6a00;border-radius:8px">${ubIco('mictlantecuhtli')}${t('ui.unlock.mictBanner')}</div>`;
+          ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
         if(isL4&&layer4Unlocked()&&gd.id!=='ixquimilli'&&!unlockedBeforeRun('ixquimilli')) /* v1104: was checking the LIVE flag, already written -- never fired */
-          newUnlockBan+=`<div style="font-size:12px;color:#80c8ff;margin-bottom:1rem;padding:.5rem;background:#0a1428;border:0.5px solid #2a5a8a;border-radius:8px">${ubIco('ixquimilli')}${t('ui.end.unlocked',{name:'Ixquimilli'})}</div>`;
+          ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
         if(!isL2&&!isL3&&!isL4&&!isL5&&!isL6&&!isL7&&!isL8&&!isL9){ // v804: without !isL9 the ninth layer matched the LAYER 1 case and offered 'Enter Layer 2', so the isL9 run-complete branch below was unreachable
           actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer2()" style="padding:10px 24px;background:#0e2a14;border-color:#2a6a3a;color:#50e090">${t('ui.spoils.enterLayer',{n:2})}</button>`;
         }else if(isL2){
@@ -31383,7 +31431,7 @@ function showEnding(){
           // v554: L6 no longer ends the run — descend to Teyōllōcuālōyān
           const wasOpoPrev=unlockedBeforeRun('opochtli'); /* v1104 */
           if(!wasOpoPrev&&gd.id!=='opochtli')setTimeout(()=>showMo('🎣',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'opochtli',icon:'🎣',name:'Opochtli',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#60b8d8;margin:.5rem 0 .25rem">Opochtli</div><div style="font-size:12px;color:#4a90b0;margin-bottom:.75rem">${flavorDisp({flavor:'Swift God of Fishing'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.he')}</div></div>`,[{label:t('ui.unlock.btn.net'),fn:()=>{}}]),900); /* v1943 */
-          if(!wasOpoPrev&&gd.id!=='opochtli')newUnlockBan+=`<div style="font-size:12px;color:#60b8d8;margin-bottom:1rem;padding:.5rem;background:#06141e;border:0.5px solid #2a6a8a;border-radius:8px">${ubIco('opochtli')}${t('ui.unlock.banner',{name:'Opochtli',flavor:flavorDisp({flavor:'Swift God of Fishing'})})}</div>`;
+          if(!wasOpoPrev&&gd.id!=='opochtli');/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
           G._scaldingMiasmaActive=false;
           actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer7()" style="padding:10px 24px;background:#0a1a08;border-color:#3a6a18;color:#a0d060">${t('ui.spoils.enterLayer',{n:7})}</button>`;
          }else if(isL7){
@@ -31391,7 +31439,7 @@ function showEnding(){
           // v554: L7 = run complete: grant TEOTL (also fixes the old 'Layer 5 Complete' header typo)
           const wasMayaPrev=unlockedBeforeRun('mayahuel'); /* v1104 */
           if(!wasMayaPrev&&gd.id!=='mayahuel'){
-            newUnlockBan+=`<div style="font-size:12px;color:#a0d060;margin-bottom:1rem;padding:.5rem;background:#0a1a08;border:0.5px solid #3a6a18;border-radius:8px">${ubIco('mayahuel')}${t('ui.unlock.bannerF',{name:'Mayahuel',flavor:flavorDisp({flavor:'Maguey Goddess of Pulque'})})}</div>`;
+            ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
             setTimeout(()=>showMo('🌵',t('ui.unlock.titleF'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'mayahuel',icon:'🌵',name:'Mayahuel',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#a0d060;margin:.5rem 0 .25rem">Mayahuel</div><div style="font-size:12px;color:#7ba840;margin-bottom:.75rem">${flavorDisp({flavor:'Maguey Goddess of Pulque'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.she')}</div></div>`,[{label:t('ui.unlock.btn.drinkDeep'),fn:()=>{}}]),900); // v564
           }
           // v568 (Pass 6): Patecatl reunion — Mayahuel joins the RUN as a free god-vassal (locked §9)
@@ -31407,7 +31455,7 @@ function showEnding(){
               run-completion body moved down to the isL9 branch below. */
            const wasTlazPrev=unlockedBeforeRun('tlazolteotl'); /* v1104 */
            if(!wasTlazPrev&&gd.id!=='tlazolteotl'){
-             newUnlockBan+=`<div style="font-size:12px;color:#e070b0;margin-bottom:1rem;padding:.5rem;background:#1a0a14;border:0.5px solid #6a2a4a;border-radius:8px">${ubIco('tlazolteotl')}${t('ui.end.unlockedPatronF',{name:'<strong>Tlazolteotl</strong>'})}</div>`;
+             ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
              setTimeout(()=>showMo('🌺',t('ui.unlock.titleF'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'tlazolteotl',icon:'🌺',name:'Tlazolteotl',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e070b0;margin:.5rem 0 .25rem">Tlazolteotl</div><div style="font-size:12px;color:#b05a88;margin-bottom:.75rem">${flavorDisp({flavor:'Forgiving Goddess of Filth and Lust'})}</div><div style="font-size:12px;color:var(--td);line-height:1.6">${t('ui.unlock.she')}</div></div>`,[{label:t('ui.unlock.btn.giveIt'),fn:()=>{}}]),900); // v731: match the Xolotl/Mayahuel unlock layout
            }
            /* v916: Xbalanque's unlock announcement. The block above only ever knew about
@@ -31418,11 +31466,11 @@ function showEnding(){
            const wasXbalPrev=unlockedBeforeRun('xbalanque'); /* v1104 */
            /* v1614: Camazotz's unlock, same shape as Xbalanque's below */
            if(G._l8Swap==='camazotz'&&!unlockedBeforeRun('camazotz')){
-             newUnlockBan+=`<div style="font-size:12px;color:#d080a0;margin-bottom:1rem;padding:.5rem;background:#1a0a10;border:0.5px solid #6a2040;border-radius:8px">${ubIco('camazotz')}${t('ui.end.unlockedPatron',{name:'<strong>Camazotz</strong>'})}</div>`;
+             ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
              setTimeout(()=>showMo('\u{1F987}',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'camazotz',icon:'\u{1F987}',name:'Camazotz',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e07090;margin-top:.5rem">Camazotz</div><div style="font-size:12px;color:#a05060;margin-top:.25rem">${flavorDisp({flavor:'Death Bat God of Xibalba',flavorEs:'Dios Murci\u00e9lago de la Muerte de Xibalb\u00e1'})}</div><div style="font-size:12px;color:var(--td);margin-top:.75rem">${t('ui.unlock.heRecruit')}</div></div>`,[{label:t('ui.unlock.btn.house')}]),900);
            }
            if(G._xbalanqueDone&&!wasXbalPrev&&gd.id!=='xbalanque'){
-             newUnlockBan+=`<div style="font-size:12px;color:#d0a060;margin-bottom:1rem;padding:.5rem;background:#1a1206;border:0.5px solid #6a5220;border-radius:8px">${ubIco('xbalanque')}${t('ui.end.unlockedPatron',{name:'<strong>Xbalanque</strong>'})}</div>`;
+             ;/* v1962 [Genaro]: unlock banner removed, the unlock modal already announces this god */
              setTimeout(()=>showMo('\u{1F406}',t('ui.unlock.title'),`<div style="text-align:center;padding:.5rem 0">${unitIconHtml({id:'xbalanque',icon:'\u{1F406}',name:'Xbalanque',isGod:true},56)}<div style="font-size:16px;font-weight:600;color:#e0b070;margin-top:.5rem">Xbalanque</div><div style="font-size:12px;color:#a08050;margin-top:.25rem">${flavorDisp({flavor:'Twin Jaguar God Killer'})}</div><div style="font-size:12px;color:var(--td);margin-top:.75rem">${t('ui.unlock.he')}</div></div>`,[{label:t('ui.unlock.btn.court')}]),900);
            }
            actEl.innerHTML=`${newUnlockBan}<button class="btn" onclick="enterLayer9()" style="padding:10px 24px;background:#1a0a1e;border-color:#6a2a8a;color:#c080e0">${t('ui.spoils.enterLayer',{n:9})}</button>`;
@@ -33734,10 +33782,10 @@ function doRecruitGod(godId,free){ /* v1918: free = picked at the Teocalli Rite 
   // v312 (item 5): make god recruitment feel special — large portrait popup
   /* v1731: on the altar scene the god is summoned there instead; the window stays for FX Minimal / no scene */
   if(window.tgsSummon&&window.tgsSummon(gd))return;
-  setTimeout(()=>showMo(gd.icon,t('ui.godJoins.title'),
+  setTimeout(()=>showMo('',t('ui.godJoins.title'), /* v1962 [Genaro]: no emojis, pixel art only */
     '<div style="text-align:center">'+unitIconHtml({...gd,isGod:true},84)
-    +'<div style="font-size:16px;font-weight:600;margin-top:8px">'+t('ui.godJoins.body',{icon:gd.icon,name:gd.name})+'</div>'
-    +(gd.ability?'<div style="font-size:12px;color:var(--td);margin-top:6px">✦ '+gd.ability+(gd.ad?': '+gd.ad:'')+'</div>':'') // v342: show the special — patron passive doesn't apply to ally gods
+    +'<div style="font-size:16px;font-weight:600;margin-top:8px">'+t('ui.godJoins.body',{icon:'',name:gd.name}).replace(/^(\u00a1?)\s+/,'$1')+'</div>'
+    +(gd.ability?'<div style="font-size:12px;color:var(--td);margin-top:6px">'+gd.ability+(gd.ad?': '+gd.ad:'')+'</div>':'') // v342: show the special — patron passive doesn't apply to ally gods
     +'</div>',
     [{label:t('ui.godJoins.btn'),fn:()=>{}}]),60);
 }
@@ -34186,7 +34234,7 @@ function riteIcon(id){
   if(id==='warpath')return '<svg class="tl tl-blood"><use href="#tl-blood"/></svg>';
   if(id==='pfavor')return '<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg>';
   if(id==='elem'){const m=G.god&&ELEM_META[G.god.element];return (m&&m.icon)||'\u2728';}
-  if(id==='tonalli')return stIco('tp'); /* v1930 [Genaro] */
+  if(id==='tonalli')return surgeIco('tonalli'); /* v1963 [Genaro]: the Tonalli force icon, so it no longer shares the TP Boon icon (v1930 used stIco('tp')) */
   const _ic={teyolia:'\u{1F497}',talon:'\u{1F985}',fury:'\u{1F406}',bloom:'\u{1F33C}',song:'\u{1F3B6}',omen:'\u{1F52E}',breath:'\u{1F32C}\ufe0f',xiuh:'\u{1F525}'};
   return _ic[id]||'?';}
 function riteDesc(id){
@@ -36600,7 +36648,7 @@ function layerBossGodFor(enemies){
   return null;}
 const S={on:true,fx:null,key:null,host:null,enemiesRef:null,boss:null,bossKind:null,bossUid:null,entPending:false,entScr:null,entT:null,warm:false,
   lastSid:null,lastFight:null,ov:null,ovT:0};
-try{if(localStorage.getItem('teotlan_mfx')==='off')S.on=false;}catch(e){}
+try{if(localStorage.getItem('teotlan_mfx')==='off'||window._safeGfx)S.on=false;}catch(e){} /* v1965: safe graphics */
 window._mfxEntBusy=function(){return !!(S.on&&(S.entPending||S.entT));}; /* v1602: lets the battle start wait out a boss entrance */
 let bg=null,fg=null;
 function ensureCanvases(){
@@ -36870,7 +36918,7 @@ window.MFX={
       targets:Array.isArray(tgts)?tgts.filter(e=>e&&e.currentHp>0).map(e=>e.id):null}; /* v1566: the special's real target list */
     /* a physical single-target special lunges first: the game delays the main target's hit (_fxDelayMap) while splash
        hits land at once -- that pending entry IS the main target */
-    if(!rec.primary&&G._fxDelayMap){const pk=Object.keys(G._fxDelayMap).find(id=>G._fxDelayMap[id]>0);if(pk)rec.primary=pk;}S.rec=rec;
+    if(!rec.primary&&G._fxDelayMap){const _th=side==='p'?G.enemies:G.units;const pk=Object.keys(G._fxDelayMap).find(id=>G._fxDelayMap[id]>0&&(_th||[]).some(u=>u&&u.id===id&&u.currentHp>0));if(pk)rec.primary=pk;} /* v1963 [Genaro: Deluge cloud over a fallen Xolotl]: a stale delay entry left on a dead ally became the main target; only a living foe on the other side counts */S.rec=rec;
     const g=G,my=side==='p'?g.units:g.enemies,their=side==='p'?g.enemies:g.units;
     const go=()=>{if(rec.started||S.rec!==rec)return;rec.started=true;if(!S.fx)return;
       if(k==='roll'){S.fx.play('roll',{res:g._mfxRoll||1});if(S.fx.cine)S.fx.cine.sp=rec.sp;setTimeout(()=>{if(S.fx&&S.fx.cine&&S.fx.cine.k==='roll')MFX.rollHits(rec.hits.map(h=>h.uid),g._mfxRoll||1);},Math.round(560/rec.sp));return;}
@@ -37074,7 +37122,7 @@ let el=null,art=null,vid=null,curL=0,curAnim=null,on=false,fc=0,maxTop=0;const u
    Switching FX to Minimal and back to Full in Options clears it (_bbgVidReset). The video itself was re-encoded the same day:
    H.264 Main, no B-frames, 1568x576 (crop of 1576x582, mod-16), same 10 fps 9.4 s loop. */
 let noVid=false,vgOn=false;
-try{noVid=localStorage.getItem('teotlan_novid')==='1';
+try{noVid=localStorage.getItem('teotlan_novid')==='1'||!!window._safeGfx; /* v1965 */
   if(localStorage.getItem('teotlan_vidguard')==='1'){localStorage.removeItem('teotlan_vidguard');if(!noVid){noVid=true;localStorage.setItem('teotlan_novid','1');window._bbgNoVidNew=true;}}}catch(e){}
 function vg(v){v=!!v;if(v===vgOn)return;vgOn=v;try{if(v)localStorage.setItem('teotlan_vidguard','1');else localStorage.removeItem('teotlan_vidguard');}catch(e){}}
 window.addEventListener('pagehide',function(){vg(false);});
