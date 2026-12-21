@@ -3997,7 +3997,7 @@ Object.assign(T_EN,{
   'ui.spoils.reanimated':'💀 Reanimated',
   'ui.spoils.rebornLv1':'🤱 reborn at Lv1!',
   'ui.spoils.srcBlood':'🗡️ {name}: +{pct}% Blood',
-  'ui.spoils.srcCacao':'🍫 {name}: +{pct}% Cacao',
+  'ui.spoils.srcCacao':'<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg> {name}: +{pct}% Cacao',
   'ui.spoils.title':'Victory! · Battle Spoils', /* v1954 [Ian] */
   'ui.common.continue2':'Continue',
   'ui.obl.title':'Sacred Oblation · {name}',
@@ -5178,7 +5178,7 @@ Object.assign(T_ES,{
   'ui.spoils.reanimated':'💀 Reanimado',
   'ui.spoils.rebornLv1':'🤱 ¡renace en Nv1!',
   'ui.spoils.srcBlood':'🗡️ {name}: +{pct}% de Sangre',
-  'ui.spoils.srcCacao':'🍫 {name}: +{pct}% de Cacao',
+  'ui.spoils.srcCacao':'<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg> {name}: +{pct}% de Cacao',
   'ui.spoils.title':'¡Victoria! · Botín de batalla', /* v1954 [Ian] */
   'ui.common.continue2':'Continuar',
   'ui.obl.title':'Oblación Sagrada · {name}',
@@ -6278,12 +6278,12 @@ const TREE_NODES=[
   {id:'sacred_oblation',label:'Sacred Oblation',labelEs:'Oblación Sagrada',desc:'Sacrifice an Ally God at the Altar to bestow their patron ability upon your Patron God — once per run',descEs:'Sacrifica a un Dios Aliado en el Altar para otorgar su habilidad de patrón a tu Dios Patrón — uno por partida',cost:1250,cat:'gods',req:['god_special_up'],tier:3,x:588,y:114},
   {id:'god_special_up_2',label:'God Health Boost II',labelEs:'Aumento de Vida Divina II',desc:'Increase all God HP by another 10% (total +20%)',descEs:'Aumenta los PV de todos los dioses otro 10% (total +20%)',cost:1600,cat:'gods',req:['god_special_up'],tier:3,x:450,y:114},
   {id:'ally_special_up_2',label:'Vassal & Guardian HP Boost II',labelEs:'Aumento de PV de Vasallos y Guardianes II',desc:'Increase all Vassal and Guardian HP by another 10% (total +20%)',descEs:'Aumenta los PV de todos los vasallos y Guardianes otro 10% (total +20%)',cost:1500,cat:'allies',req:['ally_special_up'],tier:4,x:458,y:594},
-  {id:'godly_compassion',label:'Godly Compassion',labelEs:'Compasión Divina',desc:'Spare units at the Altar for a small Blood or Cacao reward instead of Flowers',descEs:'Perdona unidades en el Altar por una pequeña recompensa de Sangre o Cacao en vez de Flores' /* v1334 */,cost:400,cat:'allies',req:['ally_slot_3'],tier:2,x:550,y:520},
+  {id:'godly_compassion',label:'Godly Compassion',labelEs:'Compasión Divina',desc:'Spare units at the Altar for a small Blood or Cacao reward instead of Flowers',descEs:'Perdona unidades en el Altar por una pequeña recompensa de Sangre o Cacao en vez de Flores' /* v1334 */,cost:130 /* v1966: was 400 */,cat:'allies',req:['ally_slot_3'],tier:2,x:550,y:520},
   {id:'pantheon_boost',label:'Divine Tribute',labelEs:'Tributo Divino',desc:'Gods that continue a combo pay their normal TP',descEs:'Los dioses que continúan un combo pagan sus PT normales' /* v1812 [Genaro]: Divine Combos are free from run 1; this slot takes the god-TP half of Divine Relay. v1790: was Pantheon Boost */,cost:700,cat:'gods',req:['synergy_unlock'],tier:3,x:350,y:114},
   {id:'pantheon_boost_2',label:'Divine Relay',labelEs:'Relevo Divino',desc:'Vassals and Guardians that carry on a god\u2019s combo heal 10% HP and recover 5% TP',descEs:'Los vasallos y Guardianes que siguen el combo de un dios curan 10% de PV y recuperan 5% de PT' /* v1812: the god-TP half moved to Divine Tribute. v1790: was Pantheon Boost II */,cost:2500,cat:'gods',req:['pantheon_boost'],tier:4,x:350,y:32},
   // ═══ SOUTH — ALLIES ═══
   {id:'ally_slot_3',label:'Altar Vision I',labelEs:'Visión del Altar I',desc:'Every Teocalli Rite offers 3 gifts instead of 2.',descEs:'Cada Rito del Teocalli ofrece 3 dones en vez de 2.',/* v1918: was 3 Ally Slots -- slots come from the Rite now */cost:2,cat:'allies',req:['hub'],tier:1,x:450,y:442},
-  {id:'ally_slot_4',label:'Altar Vision II',labelEs:'Visión del Altar II',desc:'Every Teocalli Rite offers 4 gifts.',descEs:'Cada Rito del Teocalli ofrece 4 dones.',/* v1918 */cost:245,cat:'allies',req:['ally_slot_3'],tier:2,x:450,y:520},
+  {id:'ally_slot_4',label:'Altar Vision II',labelEs:'Visión del Altar II',desc:'Every Teocalli Rite offers 4 gifts.',descEs:'Cada Rito del Teocalli ofrece 4 dones.',/* v1918 */cost:75 /* v1966: was 245 */,cat:'allies',req:['ally_slot_3'],tier:2,x:450,y:520},
   {id:'vassal_affinity',label:'Vassal Affinity',labelEs:'Afinidad de Vasallos',desc:'50% chance each non-boss battle guarantees at least one enemy of the same element as your patron god (replaces one enemy slot)',descEs:'50% de probabilidad en cada batalla sin jefe de garantizar al menos un enemigo del mismo elemento que tu dios patrón (reemplaza un espacio de enemigo)',cost:550,cat:'allies',req:['ally_slot_4'],tier:2,x:312,y:520},
   {id:'ally_slot_5',label:'Altar Vision III',labelEs:'Visión del Altar III',desc:'Every Teocalli Rite offers 5 gifts.',descEs:'Cada Rito del Teocalli ofrece 5 dones.',/* v1918 */cost:4200,cat:'allies',req:['ally_slot_4'],tier:3,x:360,y:594},
   {id:'ally_special_up',label:'Vassal & Guardian HP Boost I',labelEs:'Aumento de PV de Vasallos y Guardianes I',desc:'Increase all Vassal and Guardian HP by 10%',descEs:'Aumenta los PV de todos los vasallos y Guardianes en 10%',cost:350,cat:'allies',req:['ally_slot_4'],tier:3,x:556,y:594},
@@ -6312,7 +6312,7 @@ const TREE_NODES=[
   {id:'battle_bonus',label:'Blood Surge',labelEs:'Oleada de Sangre',desc:'[Merged into Blood Surge — the second Bloodlust rank now carries this]',descEs:'[Fusionado en Oleada de Sangre — el segundo rango de Sed de Sangre ahora lo incluye]',cost:0,cat:'combat',req:['bloodlust2'],tier:6,x:635,y:630,hidden:true},
   {id:'cacao_bonus',label:'Cacao Flow',labelEs:'Flujo de Cacao',desc:'[Merged into Cacao Flow — the second Theobroma rank now carries this]',descEs:'[Fusionado en Flujo de Cacao — el segundo rango de Deseo de Theobroma ahora lo incluye]',cost:0,cat:'combat',req:['theobroma2'],tier:6,x:835,y:630,hidden:true},
   // ═══ WEST — ECONOMY ═══
-  {id:'trade_route' /* v1933 [Genaro]: was Flower Barter (v1326). Now Tlamacazqui's Favor I, one step left of Cheaper Blood I. Id kept so owned saves keep it; Flower Barter moved to flower_barter. */,label:"Tlamacazqui's Favor I",labelEs:'Favor del Tlamacazqui I',desc:'The Teocalli Rite price climbs \u00d71.5 per Rite instead of \u00d71.6.',descEs:'El precio del Rito del Teocalli sube \u00d71.5 por Rito en vez de \u00d71.6.',cost:300,cat:'qol',req:['cost_reduce_1'],tier:1,x:235,y:360},
+  {id:'trade_route' /* v1933 [Genaro]: was Flower Barter (v1326). Now Tlamacazqui's Favor I, one step left of Cheaper Blood I. Id kept so owned saves keep it; Flower Barter moved to flower_barter. */,label:"Tlamacazqui's Favor I",labelEs:'Favor del Tlamacazqui I',desc:'The Teocalli Rite price climbs \u00d71.5 per Rite instead of \u00d71.6.',descEs:'El precio del Rito del Teocalli sube \u00d71.5 por Rito en vez de \u00d71.6.',cost:88 /* v1966: was 300 */,cat:'qol',req:['cost_reduce_1'],tier:1,x:235,y:360},
   {id:'tlama_2',label:"Tlamacazqui's Favor II",labelEs:'Favor del Tlamacazqui II',desc:'The Teocalli Rite price climbs \u00d71.4 per Rite.',descEs:'El precio del Rito del Teocalli sube \u00d71.4 por Rito.',cost:2500,cat:'qol',req:['trade_route'],tier:2,x:130,y:360},
   {id:'flower_barter',label:'Flower Barter',labelEs:'Trueque de Flores',desc:'The Pochteca accepts <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flowers \u2014 pay for Offerings with Flowers as well as Cacao.',descEs:'El Pochteca acepta <svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg> Flores \u2014 paga las Ofrendas con Flores adem\u00e1s de Cacao.',cost:1500,cat:'qol',req:['cost_reduce_2'],tier:2,x:95,y:294},
   {id:'offering_surplus',label:'Offering Surplus',labelEs:'Excedente de Ofrendas',desc:'Reroll the Pochteca\u2019s wares for Cacao (cost rises with each reroll)',descEs:'Vuelve a tirar la mercancía del Pochteca con Cacao (el costo sube con cada tirada)' /* v1334: the old '+25 each' text predated the v922/v923 layer + growth bands */,cost:64,cat:'qol',req:['cost_reduce_1'],tier:1,x:235,y:450},
@@ -9312,7 +9312,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1965'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1966'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -16655,7 +16655,7 @@ function layerLvBonus(){
    Two more Surge bugs found while here, fixed below: Miniboss Surge never reached the minibosses (they took Boss
    Surge instead), and Boss Surge never reached the L1-L5 layer bosses. */
 /* v1935 [Genaro]: Guardian (B5) and layer boss (B8) fights, escorts included, get +10% HP, ATK and MAG on every layer. */
-const BOSS_FIGHT_MULT=1.10;
+const BOSS_FIGHT_MULT=1.00; /* v1966 [Genaro]: v1935's +10% reverted */
 function buildEnemySet(bn,diff){
   const set=_buildEnemySetCore(bn,diff);
   if((bn===5||bn===8)&&Array.isArray(set))set.forEach(e=>{if(!e||e._bfBuff)return;e._bfBuff=1;
@@ -31117,12 +31117,12 @@ function showSpoils(){
            multiplies every kill in handleDeath, which happens BEFORE this breakdown is assembled, so
            the nodes were invisible and looked broken. Attribution only; the multiplier is 1. */
         {const _cbPct=Math.round(((DT.unlocked.has('theobroma')?0.10:0)+(DT.unlocked.has('theobroma2')?0.15:0))*100);
-         if(_cbPct>0)steps.push({bm:1,cm:1,bl:'',cl:'(+'+_cbPct+'% \u{1F36B})',src:t('ui.spoils.srcCacao',{name:dtNodeLabel(DT.unlocked.has('theobroma2')?'theobroma2':'theobroma'),pct:_cbPct})});}
+         if(_cbPct>0)steps.push({bm:1,cm:1,bl:'',cl:'(+'+_cbPct+'% <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg>)',src:t('ui.spoils.srcCacao',{name:dtNodeLabel(DT.unlocked.has('theobroma2')?'theobroma2':'theobroma'),pct:_cbPct})});}
         /* v1945 [Genaro]: Warrior's Path / Pochteca's Favor (Teocalli Rite) ride in rwDt like the nodes above, so they were
            already counted but never listed. Attribution only; the multiplier is 1. */
         {const _wp=Math.round(riteRewPct('blood')*100),_pf=Math.round(riteRewPct('cacao')*100);
          if(_wp>0)steps.push({bm:1,cm:1,bl:'(+'+_wp+'% \u{1F5E1}\uFE0F)',cl:'',src:t('ui.spoils.srcBlood',{name:t('ui.trite.b.warpath')+' '+lvAb()+riteLv('warpath'),pct:_wp})});
-         if(_pf>0)steps.push({bm:1,cm:1,bl:'',cl:'(+'+_pf+'% \u{1F36B})',src:t('ui.spoils.srcCacao',{name:t('ui.trite.b.pfavor')+' '+lvAb()+riteLv('pfavor'),pct:_pf})});}
+         if(_pf>0)steps.push({bm:1,cm:1,bl:'',cl:'(+'+_pf+'% <svg class="tl tl-cacao"><use href="#tl-cacao"/></svg>)',src:t('ui.spoils.srcCacao',{name:t('ui.trite.b.pfavor')+' '+lvAb()+riteLv('pfavor'),pct:_pf})});}
         /* v935: Ometeotl's blessing, if the player chose the god he marked. */
         if(G.god&&isBlessedGod(G.god.id))steps.push({bm:1.10,cm:1.10,bl:'(+10% \u2726)',cl:'(+10% \u2726)',src:t('ui.spoils.srcBless')}); /* v1787: 5% -> 10% */
         /* v903: conditional spoils offerings. Multiplied across every owned copy the same way the
