@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1978</title>
+<title>Teotlan TEST v1979</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9336,7 +9336,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1978'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1979'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -34132,10 +34132,7 @@ function riteForsake(i){
   r.forsaken.push(riteFsKey(c));r.fsUsed++;
   const inHand=new Set(r.pending.map(riteFsKey));let nc=null;
   if(c.t==='god'){const gp=riteGodPool().filter(g=>!inHand.has('god:'+g.id));if(gp.length)nc={t:'god',id:gp[Math.floor(Math.random()*gp.length)].id};}
-  else{const early=riteEarlyR1();let guard=0;while(!nc&&guard++<40){const od=riteOdds(),x=Math.random()*(od.c+od.r+od.l),rar=early?'c':x<od.c?'c':(x<od.c+od.r?'r':'l');
-      const ok=id=>!inHand.has(id)&&riteBoonOk(id)&&(!early||RITE_EARLY_IDS.has(id));
-      let cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&riteRarOf(id)===rar);if(!cand.length)cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&(early?riteRarOf(id)==='c':riteRarOf(id)!=='g'));
-      if(!cand.length)break;const id=ritePickW(cand);nc={t:'boon',id:id,r:riteRarOf(id)};}}
+  else{const id=riteDrawBoon(id=>!inHand.has(id),riteEarlyR1());if(id)nc={t:'boon',id:id,r:riteRarOf(id)};} /* v1979 */
   if(nc)r.pending[i]=nc;else r.pending.splice(i,1);
   if(!r.pending.length)r.pending=null;
   notify(t('ui.trite.fsDone',{name:riteFsName(c)}),'#c08080');
@@ -34189,19 +34186,27 @@ function riteOdds(){const L=Math.max(0,Math.min(8,(G.layer||1)-1));const om=3*ri
 /* v1941 [Genaro]: the run-1 pre-Xochitonal pool keeps only the easiest-to-read Commons */
 const RITE_EARLY_IDS=new Set(['hp','tp','atk','mag','def','res','blood','cacao','gchima','wchima','teyolia','tonalli','warpath','pfavor']);
 function riteEarlyR1(){try{return run1Fresh()&&(G.layer||1)===1&&(G.battleNum||0)<=5&&!G._riteChestRoll;}catch(e){return false;}}
+/* v1979 [Genaro]: one boon draw, shared by the Rite and Forsake.
+   - While the next ally slot card is Common (the 4th slot) it is not in the Common pool; riteRoll gives it its own 1 in 4 chance per
+     Rite. The Rare (5th) and Legendary (6th) slot cards stay in their pools.
+   - Xiuhmolpilli never takes more than 1 in 3 Legendary draws; once the other Legendaries were owned it was every one of them. */
+const RITE_SLOT_C=0.25;
+function riteDrawBoon(ok,early){
+  const all=Object.keys(RITE_BOONS).filter(id=>ok(id)&&riteBoonOk(id)&&(!early||RITE_EARLY_IDS.has(id))&&!(id==='slot'&&riteSlotRar()==='c'));
+  const od=riteOdds(),x=Math.random()*(od.c+od.r+od.l),rar=early?'c':x<od.c?'c':(x<od.c+od.r?'r':'l');
+  let cand=all.filter(id=>riteRarOf(id)===rar);
+  if(rar==='l'&&cand.length<3&&cand.includes('xiuh')&&Math.random()<2/3){cand=cand.filter(id=>id!=='xiuh');if(!cand.length)cand=all.filter(id=>riteRarOf(id)==='r');}
+  if(!cand.length)cand=all.filter(id=>early?riteRarOf(id)==='c':riteRarOf(id)!=='g');
+  return cand.length?ritePickW(cand):null;}
 function riteRoll(){
   const cards=[],used=new Set(),n=riteCards(),early=riteEarlyR1();
   const gp=early?[]:riteGodPool();
   if(gp.length)cards.push({t:'god',id:gp[Math.floor(Math.random()*gp.length)].id});
   if(!early&&riteSlotRar()==='g'){cards.push({t:'boon',id:'slot',r:'g'});used.add('slot');}
-  let guard=0;
-  while(cards.length<n&&guard++<60){
-    const od=riteOdds(),x=Math.random()*(od.c+od.r+od.l),rar=early?'c':x<od.c?'c':(x<od.c+od.r?'r':'l');
-    const ok=id=>!used.has(id)&&riteBoonOk(id)&&(!early||RITE_EARLY_IDS.has(id));
-    let cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&riteRarOf(id)===rar);
-    if(!cand.length)cand=Object.keys(RITE_BOONS).filter(id=>ok(id)&&(early?riteRarOf(id)==='c':riteRarOf(id)!=='g'));
-    if(!cand.length)break;
-    const id=ritePickW(cand);used.add(id);cards.push({t:'boon',id:id,r:riteRarOf(id)});
+  const slotAt=(!early&&riteSlotRar()==='c'&&riteBoonOk('slot')&&Math.random()<RITE_SLOT_C)?cards.length+Math.floor(Math.random()*Math.max(1,n-cards.length)):-1; /* v1979 */
+  while(cards.length<n){
+    const id=cards.length===slotAt?'slot':riteDrawBoon(id=>!used.has(id),early);if(!id)break;
+    used.add(id);cards.push({t:'boon',id:id,r:riteRarOf(id)});
   }
   return cards;}
 function ritePerform(){
