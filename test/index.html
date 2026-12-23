@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1975</title>
+<title>Teotlan TEST v1977</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -3773,7 +3773,7 @@ Object.assign(T_EN,{
   'ui.trite.d.warpath':'+{v}% Blood from battles (total +{tot}%)','ui.trite.d.pfavor':'+{v}% Cacao from battles (total +{tot}%)',
   'ui.trite.d.talon':'A unit that captures an enemy gains Chimalli equal to {v}% of its max HP (total {tot}%)','ui.trite.d.fury':'Slaying an enemy raises your combo by +{v} (total +{tot})',
   'ui.trite.d.elem':'{el} units deal +{v}% damage (total +{tot}%)','ui.trite.d.bloom':'+{v}% Flowers from sacrifices (total +{tot}%)',
-  'ui.trite.d.song':'Combo damage +{v}% more per combo step (total +{tot}%)','ui.trite.d.omen':'+{v} points to Rare and Legendary card odds (total +{tot})',
+  'ui.trite.d.song':'Combo damage +{v}% more per combo step (total +{tot}%)','ui.trite.d.omen':'+{v}% chance of Rare cards and +{v}% chance of Legendary cards in Rites (total +{tot}% each)',
   'ui.trite.d.breath':'Once per battle, the first ally to fall gets back up at 25% HP','ui.trite.d.xiuh':'The Rite price resets to 5 Flowers, then climbs again from there','ui.trite.gotXiuh':'Xiuhmolpilli: the next Rite costs {n} Flowers',
   'ui.trite.d.hp':'+{v} max HP to every Battle Codex unit (total +{tot})','ui.trite.d.tp':'+{v} max TP to every Battle Codex unit (total +{tot})',
   'ui.trite.d.atk':'+{v} ATK to every Battle Codex unit (total +{tot})','ui.trite.d.mag':'+{v} MAG to every Battle Codex unit (total +{tot})',
@@ -4729,7 +4729,7 @@ Object.assign(T_EN,{
   'ui.evr.pat.south':'South',
   'ui.evr.pat.west':'West',
   'ui.evr.pat.east':'East',
-  'ui.evr.pat.lead':'<div style="font-size:13px;color:#d4af37;text-align:center;margin-bottom:.75rem">Choose a direction — then roll the sacred beans.</div>',
+  'ui.evr.pat.lead':'<div style="font-size:13px;color:#d4af37;text-align:center;margin-bottom:.75rem">Choose a direction — then throw the sacred beans.</div>',
   'ui.evr.pat.levels':`All allies +{v0} levels!`,
   'ui.evr.pat.blood':`+{v0} Blood`,
   'ui.evr.pat.cacao':`+{v0} Cacao`,
@@ -4763,7 +4763,7 @@ Object.assign(T_EN,{
   'ui.evr.ball.r10f':'10 Flowers',
   'ui.evr.ball.favor':'Xochipilli\'s favor:',
   'ui.evr.pat.fp':'+{v0} Flowers',
-  'ui.evr.pat.beans':'{n} {w} (Roll: {r})',
+  'ui.evr.pat.beans':'{n} of 5 beans landed',
   /* v1408 */
   'ui.card.slowNow':'now', /* v1710 [Genaro]: short word -- the full text lives in the tooltip */
   'ui.card.slowNext':'next',
@@ -4954,7 +4954,7 @@ Object.assign(T_ES,{
   'ui.trite.d.warpath':'+{v}% de Sangre de las batallas (total +{tot}%)','ui.trite.d.pfavor':'+{v}% de Cacao de las batallas (total +{tot}%)',
   'ui.trite.d.talon':'Una unidad que captura a un enemigo gana Chimalli igual al {v}% de su PV m\u00e1x. (total {tot}%)','ui.trite.d.fury':'Abatir a un enemigo sube tu combo +{v} (total +{tot})',
   'ui.trite.d.elem':'Las unidades {el} hacen +{v}% de da\u00f1o (total +{tot}%)','ui.trite.d.bloom':'+{v}% de Flores de los sacrificios (total +{tot}%)',
-  'ui.trite.d.song':'Da\u00f1o de combo +{v}% extra por paso de combo (total +{tot}%)','ui.trite.d.omen':'+{v} puntos a la probabilidad de cartas Raras y Legendarias (total +{tot})',
+  'ui.trite.d.song':'Da\u00f1o de combo +{v}% extra por paso de combo (total +{tot}%)','ui.trite.d.omen':'+{v}% de probabilidad de cartas Raras y +{v}% de cartas Legendarias en los Ritos (total +{tot}% cada una)',
   'ui.trite.d.breath':'Una vez por batalla, el primer aliado en caer se levanta con 25% de PV','ui.trite.d.xiuh':'El precio del Rito vuelve a 5 Flores y sube de nuevo desde ah\u00ed','ui.trite.gotXiuh':'Xiuhmolpilli: el pr\u00f3ximo Rito cuesta {n} Flores',
   'ui.trite.d.hp':'+{v} PV m\u00e1x. a cada unidad del C\u00f3dice de Batalla (total +{tot})','ui.trite.d.tp':'+{v} PT m\u00e1x. a cada unidad del C\u00f3dice de Batalla (total +{tot})',
   'ui.trite.d.atk':'+{v} ATQ a cada unidad del C\u00f3dice de Batalla (total +{tot})','ui.trite.d.mag':'+{v} MAG a cada unidad del C\u00f3dice de Batalla (total +{tot})',
@@ -6008,7 +6008,7 @@ Object.assign(T_ES,{
   'ui.evr.ball.r10f':'10 Flores',
   'ui.evr.ball.favor':'Favor de Xochipilli:',
   'ui.evr.pat.fp':'+{v0} Flores',
-  'ui.evr.pat.beans':'{n} {w} (Tirada: {r})',
+  'ui.evr.pat.beans':'{n} de 5 frijoles a tu favor',
   /* v1408 */
   'ui.card.slowNow':'ahora', /* v1710 */
   'ui.card.slowNext':'próx.',
@@ -9335,7 +9335,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1975'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1977'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -20090,13 +20090,21 @@ function evXochiPatolli(el){
   });
   el.appendChild(grid);
 
+  /* v1976 [Genaro: the roll number was confusing]: five beans on the mat; the ones that landed show red and lit,
+     the rest stay dark. Same odds and rewards as before (0-5 beans). */
+  const BEAN=['..1111..','.122111.','12211113','12111113','1111133.','111113..','1111133.','11111113','.1111113','.1111133','..33333.'];
+  function beanSvg(lit,rot){
+    let r='';BEAN.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='.')return;
+      r+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+(lit?{1:'#c9502f',2:'#ffd0a0',3:'#84291a'}:{1:'#3f2a1a',2:'#4d3522',3:'#2c1c10'})[ch]+'"/>';}));
+    return '<svg viewBox="0 0 8 11" width="32" height="44" shape-rendering="crispEdges" aria-hidden="true" style="'+(lit?'filter:drop-shadow(0 0 5px rgba(255,216,74,.55));':'')+'transform:rotate('+(rot||0)+'deg)">'+r+'</svg>';}
   function patolliRoll(dir){
     const el2=document.getElementById('event-content');el2.innerHTML='';
     // Animate roll
-    let ticks=0;const rollEl=document.createElement('div');rollEl.className='jersey';rollEl.style.cssText='font-size:48px;line-height:1.2;color:#d4af37;text-align:center;margin:.75rem 0';rollEl.textContent='1'; /* v1975 [Genaro]: number instead of dice faces */
+    let ticks=0;const rollEl=document.createElement('div');rollEl.style.cssText='display:flex;justify-content:center;gap:12px;height:58px;align-items:center;margin:.75rem 0';
+    const tumble=()=>{let h='';for(let i=0;i<5;i++)h+=beanSvg(Math.random()<.5,Math.floor(Math.random()*4)*90);rollEl.innerHTML=h;};tumble();
     el2.appendChild(rollEl);
     const rollAnim=setInterval(()=>{
-      rollEl.textContent=Math.floor(Math.random()*6)+1;
+      tumble();
       ticks++;if(ticks>10){clearInterval(rollAnim);finalRoll(dir,el2,rollEl);}
     },80);
   }
@@ -20105,7 +20113,7 @@ function evXochiPatolli(el){
     const roll=Math.floor(Math.random()*6)+1;
     const beans=roll===1?0:roll-1; // roll1=0 beans, roll2=1 bean, ..., roll6=5 beans
     const rewardAmt=REWARDS[dir.id][beans];
-    rollEl.textContent=roll;
+    rollEl.innerHTML=[0,1,2,3,4].map(i=>beanSvg(i<beans,0)).join('');
     const flavorKey=beans===0?'zero':'win';
     const flavor=dir.flavor[flavorKey];
     let rewardText='';
@@ -20121,7 +20129,7 @@ function evXochiPatolli(el){
     try{saveRun();}catch(e){} /* v1101: the roll is spent -- a reload cannot buy a second direction */
     const resDiv=document.createElement('div');resDiv.style.cssText='text-align:center;padding:.5rem 0';
     resDiv.innerHTML=`<div style="font-size:20px;margin-bottom:.5rem">${dir.icon}</div>
-    <div style="font-size:13px;color:#d4af37;margin-bottom:.25rem">${t('ui.evr.pat.beans',{n:beans,w:plural(beans,isEs()?'frijol':'bean'),r:roll})}</div>
+    <div style="font-size:13px;color:#d4af37;margin-bottom:.25rem">${t('ui.evr.pat.beans',{n:beans})}</div>
     <div style="font-size:12px;color:var(--td);font-style:italic;margin-bottom:.5rem">"${flavor}"</div>
     ${rewardText?`<div style="font-size:14px;color:#70e070;font-weight:600">${rewardText}</div>`:''}`;
     const btn=document.createElement('button');btn.className='btn';btn.style.cssText='margin-top:.75rem;width:100%';btn.textContent=t('ui.common.continue');btn.onclick=afterEvent;
