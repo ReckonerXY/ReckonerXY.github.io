@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1977</title>
+<title>Teotlan TEST v1978</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -6596,7 +6596,8 @@ function offeringElems(id){
     const lk=String(k).toLowerCase();
     OFFERING_ELEM_IDS.forEach(e=>{if(lk.indexOf(e)===0)hits.add(e);});
   });
-  const d=String(o.desc||'');
+  const _rw=(typeof _proseRaw!=='undefined')&&_proseRaw.get(o); /* v1978: o.desc is Spanish in ES runs, so every element read as party-wide there */
+  const d=String((_rw&&_rw.desc)||o.desc||'');
   OFFERING_ELEM_IDS.forEach(e=>{if(new RegExp('\\b'+e.toUpperCase()+'\\b').test(d))hits.add(e);});
   return[...hits];
 }
@@ -9335,7 +9336,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1977'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1978'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -34081,7 +34082,6 @@ const RITE_BOONS={
   bloom:{k:'lv',per:10,max:3,rar:'r'},song:{k:'lv',per:5,max:3,rar:'r'},omen:{k:'lv',per:3,max:5,rar:'r'},
   breath:{k:'once',rar:'l'},xiuh:{k:'xiuh',rar:'l'},
   slot:{k:'slot',rar:null}}; /* slot rarity comes from the ladder (riteSlotRar) */
-const RITE_ELEMS=['fire','water','wind','earth','thunder'];
 const RITE_LV_IDS=['teyolia','tonalli','warpath','pfavor','talon','fury','elem','bloom','song','omen'];
 function riteLv(id){return (G&&G.rite&&G.rite.boons&&G.rite.boons[id])||0;}
 function riteRewPct(res){return Math.round(riteLv(res==='blood'?'warpath':'pfavor')*0.05*1e6)/1e6;} /* v1945: 5% per level */
@@ -34150,12 +34150,23 @@ function riteGodPool(){
   return GODS.filter(g=>{if(g.locked&&!godUnlocked(g.id))return false;
     return !(G.party||[]).includes(g.id)&&!(G.deadGods||[]).includes(g.id)&&g.id!==G.god.id&&!(G.rite&&Array.isArray(G.rite.forsaken)&&G.rite.forsaken.includes('god:'+g.id));});}
 /* An offering tied to an element other than the patron's is left out (Genaro, Dec 17); party-wide ones stay.
-   The element lives only in the description text ("WATER units ..."). */
-function riteOfferElems(o){const d=String((o&&o.desc)||'');return RITE_ELEMS.filter(e=>new RegExp('\\b'+e.toUpperCase()+'\\b').test(d));}
+   v1978: uses offeringElems(), which knows all nine elements (the old list here had only five, so NATURE, HUMANITY, DAY
+   and NIGHT offerings passed as party-wide), and skips offerings that need a god the run does not have (noStockIf). */
 function riteOfferPool(){
   const pe=G.god&&G.god.element;
   return Object.keys(OFFERINGS).filter(k=>{const o=OFFERINGS[k];if(!o||(o.tier!=='uncommon'&&o.tier!=='rare'))return false;
-    if(hasOffering(k))return false;const el=riteOfferElems(o);return !el.length||el.includes(pe);});}
+    if(hasOffering(k)||(o.noStockIf&&o.noStockIf()))return false;const el=offeringElems(k);return !el.length||el.includes(pe);});}
+/* v1978 [Genaro]: offerings for the patron's element come first; party-wide ones once those are all owned */
+function riteOfferPick(){
+  const p=riteOfferPool(),pe=G.god&&G.god.element,m=p.filter(k=>offeringElems(k).includes(pe)),q=m.length?m:p;
+  return q.length?q[Math.floor(Math.random()*q.length)]:null;}
+/* v1978 [Genaro]: a popup names the offering the boon gave */
+let _riteOffGot=null;
+function riteOfferShow(next){
+  const o=OFFERINGS[_riteOffGot];_riteOffGot=null;if(!o){if(next)next();return;}
+  let done=false;const go=()=>{if(done)return;done=true;if(next)next();};
+  showMo(o.icon||'',L(o,'name'),'<div style="text-align:center"><div style="font-size:11px;letter-spacing:.1em;color:#d4af37;margin-bottom:6px">'+tierLabel(o.tier)+'</div><div style="font-size:14px;line-height:1.6;color:#c0e060">'+offDescHtml(L(o,'desc'))+'</div></div>',
+    [{label:t('ui.common.continue'),fn:go}],go);}
 function riteBoonOk(id){
   const b=RITE_BOONS[id];if(!b)return false;const r=riteSt();
   if(r.forsaken.includes(id))return false; /* v1922: Forsake */
@@ -34229,9 +34240,8 @@ function riteApply(id){
   if(b.k==='tithe'){const a=riteTithe(id),f0=G.res[id]||0;G.res[id]=f0+a;notify('+'+a+' '+t('ui.trite.b.'+id),'#d4af37');return;}
   if(b.k==='wchima'){const ks=riteCodexKeys();ks.forEach(k=>riteChima(k,0.10));notify(t('ui.trite.gotWard'),'#60c0e0');return ks;}
   if(b.k==='surge'){const ks=riteCodexKeys(),k=ks[Math.floor(Math.random()*ks.length)];grantBonusSurges(k,3);notify(t('ui.trite.gotSurge',{name:riteKeyName(k),n:3}),'#d4af37');return [k];}
-  if(b.k==='offer'){const p=riteOfferPool();if(!p.length)return;const oid=p[Math.floor(Math.random()*p.length)];grantOffering(oid);
+  if(b.k==='offer'){const oid=riteOfferPick();if(!oid)return;grantOffering(oid);_riteOffGot=oid;
     try{renderRelicBar();}catch(e){}try{renderPochteca();}catch(e){}
-    notify((OFFERINGS[oid].icon||'')+' '+L(OFFERINGS[oid],'name'),'#d4af37');
     try{return deployedUnitsForPulse().filter(u=>offeringAffectsUnit(oid,u)).map(u=>u._sel||u._captureId||u.id);}catch(e){return;}}
   if(b.k==='bless'){r.blessing=true;const n=G.godsBought||0;if(n>0)grantBonusSurges('god_'+G.god.id,3*n);
     notify(t('ui.trite.gotSurge',{name:L(G.god,'name'),n:3*n}),'#d4af37');return ['god_'+G.god.id];}
@@ -34242,7 +34252,8 @@ function riteTake(i){
   if(c.t==='god'){r.pending=null;doRecruitGod(c.id,true);try{saveRun();}catch(e){}return;} /* doRecruitGod renders + plays the summon */
   if(c.id==='gchima'){riteChooseUnit(i);return;}
   const _ce=document.querySelector('#altar-gods-list .rite-card[data-ri="'+i+'"]'),_cr=_ce&&_ce.getBoundingClientRect(),_cc=_ce&&_ce.cloneNode(true); /* v1924: measured before the re-render tears it down */
-  r.pending=null;const _ks=riteApply(c.id);riteDone();riteGainFx(_cc,_cr,c.id,_ks);}
+  r.pending=null;const _ks=riteApply(c.id);riteDone();riteGainFx(_cc,_cr,c.id,_ks);
+  if(_riteOffGot)setTimeout(()=>riteOfferShow(),900);} /* v1978: after the card has flown to the bar */
 function riteChooseUnit(i){
   const keys=riteCodexKeys();
   const acts=keys.map(k=>({label:riteKeyName(k),fn:()=>{const r=riteSt();if(!r.pending||!r.pending[i]||r.pending[i].id!=='gchima')return;
@@ -34518,7 +34529,7 @@ function riteChestTake(c,ov,next){
   try{AUD.play('soul_surge');}catch(e){}
   const el=[...ov.querySelectorAll('.rc-card')].find(x=>x.querySelector('.tc-name')&&x.querySelector('.tc-name').textContent.indexOf(t('ui.trite.b.'+c.id))===0);
   if(el)el.classList.add('rc-pick');
-  setTimeout(()=>{riteApply(c.id);try{saveRun();}catch(e){}try{renderRelicBar();}catch(e){}close();next();},550);}
+  setTimeout(()=>{riteApply(c.id);try{saveRun();}catch(e){}try{renderRelicBar();}catch(e){}close();if(_riteOffGot)setTimeout(()=>riteOfferShow(next),320);else next();},550);}
 function riteDbgFlowers(n){G.res.flower=(G.res.flower||0)+(n||100);renderRes('rb-shop');renderAltar();}
 
 function renderAltar(){
