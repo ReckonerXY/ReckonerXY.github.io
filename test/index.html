@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1979</title>
+<title>Teotlan TEST v1980</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9336,7 +9336,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1979'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1980'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -34078,7 +34078,7 @@ const RITE_BOONS={
   surge:{k:'surge',rar:'r'},offer:{k:'offer',rar:'r'},bless:{k:'bless',rar:'l'},
   /* v1927 [Genaro, build plan]: the extra boons. k:'lv' levels up to max; per = the step shown on the card. */
   teyolia:{k:'lv',per:2,max:5,rar:'c'},tonalli:{k:'lv',per:5,max:5,rar:'c'},warpath:{k:'lv',per:5,max:10,rar:'c'},pfavor:{k:'lv',per:5,max:10,rar:'c'} /* v1945 [Genaro]: 3% -> 5% per level */,
-  talon:{k:'lv',per:5,max:5,rar:'c'},fury:{k:'lv',per:2,max:5,rar:'c'},elem:{k:'lv',per:8,max:5,rar:'c'},
+  talon:{k:'lv',per:5,max:5,rar:'c'},fury:{k:'lv',per:1,max:5,rar:'r'} /* v1980 [Genaro]: +2 -> +1 per level, Common -> Rare */,elem:{k:'lv',per:8,max:5,rar:'c'},
   bloom:{k:'lv',per:10,max:3,rar:'r'},song:{k:'lv',per:5,max:3,rar:'r'},omen:{k:'lv',per:3,max:5,rar:'r'},
   breath:{k:'once',rar:'l'},xiuh:{k:'xiuh',rar:'l'},
   slot:{k:'slot',rar:null}}; /* slot rarity comes from the ladder (riteSlotRar) */
@@ -34101,8 +34101,8 @@ function riteOnCapture(dead,actor){try{const lv=riteLv('talon');if(!lv)return;le
   addLog(isEs()?'<span class="log-cp">\u{1F985} Garra de Cuauhtli: '+liveName(a)+' +'+n+' Chimalli</span>':'<span class="log-cp">\u{1F985} Cuauhtli Talon: '+a.name+' +'+n+' Chimalli</span>');}catch(e){}}
 /* Ocelotl Fury: a slay raises the player's running combo */
 function riteOnSlay(){try{const lv=riteLv('fury');if(!lv||!G.combo)return;const c=comboState().p;if(!(c.n>0))return;
-  c.n+=2*lv;if(c.n>(G._maxCombo||0))G._maxCombo=c.n;if(c.n>(G.runBestCombo||0))G.runBestCombo=c.n;
-  comboChipPop('p','\u{1F406} <span class="x">\u00d7'+c.n+'</span> '+(isEs()?'FURIA':'FURY')+' <span class="b">+'+(2*lv)+'</span>','#ffb84a');
+  c.n+=lv;if(c.n>(G._maxCombo||0))G._maxCombo=c.n;if(c.n>(G.runBestCombo||0))G.runBestCombo=c.n;
+  comboChipPop('p','\u{1F406} <span class="x">\u00d7'+c.n+'</span> '+(isEs()?'FURIA':'FURY')+' <span class="b">+'+lv+'</span>','#ffb84a');
   addLog(isEs()?'<span class="log-ab">\u{1F406} Furia de Ocelotl: combo \u00d7'+c.n+'</span>':'<span class="log-ab">\u{1F406} Ocelotl Fury: combo \u00d7'+c.n+'</span>');
   try{renderComboUI();}catch(e){}}catch(e){}}
 /* Second Breath: once per battle the first ally to fall gets back up at 25% HP */
