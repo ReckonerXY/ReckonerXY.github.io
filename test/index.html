@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1980</title>
+<title>Teotlan TEST v1982</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9336,7 +9336,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1980'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1982'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -10125,7 +10125,7 @@ const GODS=[
     type:'MIX',hp:168,atk:19,mag:16,def:12,res:8,np:38,npCost:23,
     passive:'Boundless Voracity: Tlaltecuhtli and allies can Devour a defeated enemy for +1 Soul Surge',passiveEs:'Voracidad Sin L\u00edmites: Tlaltecuhtli y sus aliados pueden Devorar a un enemigo derrotado por +1 Oleada de Alma',pk:'boundlessVoracity',pv:1,
     ability:'Primal Maul',abilityEs:'Dentellada Primordial',ad:'1.4\u00d7ATK to 1 enemy + {{st:wound}} \u00d72 \u2014 +50% damage if the target is already damaged',adEs:'1.4\u00d7ATQ a 1 enemigo + {{st:wound}} \u00d72 \u2014 +50% de da\u00f1o si el objetivo ya est\u00e1 da\u00f1ado',ak:'primalMaul',
-    locked:true,unlockCriteria:'As Coatlicue, raise her Ihiyotl to 10, then face the earth when it opens'},
+    locked:true,unlockCriteria:'With Coatlicue as patron or deployed ally, raise her Ihiyotl to 10, then face the earth when it opens'},
 ];
 
 const GOD_ENDINGS={
@@ -13590,7 +13590,8 @@ function cocijoOblatedThunder(){
 }
 const TLALTE_IHIYOTL_REQ=10;
 function tlalteIhiyotl(){const sg=G.surge&&G.surge['god_coatlicue'];return (sg&&sg.forces&&sg.forces.ihiyotl&&sg.forces.ihiyotl.lv)||0;}
-function tlalteReady(){return !!(G.god&&G.god.id==='coatlicue'&&tlalteIhiyotl()>=TLALTE_IHIYOTL_REQ);} /* v1591 (ruled Nov 1: Coatlicue's OWN Ihiyotl) */
+/* v1981 [Genaro]: Coatlicue counts as patron OR as a deployed ally (Battle Codex = G.deplSel, same rule Cocijo used) */
+function tlalteReady(){return !!(G.god&&(G.god.id==='coatlicue'||(G.deplSel||[]).includes('god_coatlicue'))&&tlalteIhiyotl()>=TLALTE_IHIYOTL_REQ);} /* v1591 (ruled Nov 1: Coatlicue's OWN Ihiyotl) */
 const COCIJO_THUNDER_REQ=2; /* v1626 [Genaro]: was 3 */
 function cocijoStormReady(){return !!(G.god&&G.god.id==='tlaloc'&&cocijoOblatedThunder());} /* v1745 [Genaro]: the 2-Thunder-allies requirement is gone -- Tlaloc + an oblated Thunder god is enough */
 const EVENT_LAYER_LOCKS={
@@ -13599,7 +13600,7 @@ const EVENT_LAYER_LOCKS={
   u_tonatiuh:  ()=>layer3Unlocked()&&G.layer===4, // L4 only, requires Itzpapalotl beaten once
   u_patecatl: ()=>G.layer>=5, // L5+ (future-proof L6/L7)
   u_huitzilopochtli: ()=>G.layer>=9&&(!G._runCasualty||((G.runStats&&G.runStats.sacrificed)||0)>=100), /* v1062: bloodless OR 100+ altar sacrifices */
-  u_tlaltecuhtli: ()=>G.layer>=2&&tlalteReady(), /* v1591: Coatlicue patron + her own Ihiyotl >= 10, any non-boss slot from L2 */
+  u_tlaltecuhtli: ()=>G.layer>=2&&tlalteReady(), /* v1591: Coatlicue (patron, or deployed ally since v1981) + her own Ihiyotl >= 10, any non-boss slot from L2 */
   u_cocijo: ()=>cocijoStormReady(), /* v1588: Tlaloc + an oblated Thunder god + Thunder deployed (v1626: 2, was 3) · v1616: no longer L9-only */
   u_toci: ()=>G.layer>=9, /* v1074: no extra gate -- the baths are worth offering on every L9 run */
   u_xochiquetzal: ()=>G.layer>=9, /* v1079: the Flower cost is the gate, not the layer condition */
@@ -16402,7 +16403,7 @@ const UNLOCK_CRITERIA_ES={
   cihuacoatl:'G\u00e1nate su favor en el Santuario de las Parteras',xbalanque:'Derr\u00f3talo en Apanohual\u00f3yan',mictlantecuhtli:'Conquista el Mictl\u00e1n',
   cocijo:'Con Tlaloc como patr\u00f3n, ofr\u00e9cele un dios del Trueno en oblaci\u00f3n y responde a la tormenta', /* v1616 · v1626: 3 -> 2 */
   camazotz:'Como Xbalanque, llega al final de Apanohual\u00f3yan y derrota a lo que espera en el lugar de Tlazolteotl',
-  tlaltecuhtli:'Como Coatlicue, eleva su Ihiyotl a 10 y luego enfrenta a la tierra cuando se abra'
+  tlaltecuhtli:'Con Coatlicue como patrona o aliada desplegada, eleva su Ihiyotl a 10 y luego enfrenta a la tierra cuando se abra'
 };
 GODS.forEach(g=>{if(g.unlockCriteria&&UNLOCK_CRITERIA_ES[g.id])g.unlockCriteriaEs=UNLOCK_CRITERIA_ES[g.id];});
 function showGodLocked(gd){
@@ -17725,6 +17726,7 @@ function renderDeploy(){refreshStaleEventFight(); /* v1606 */
          would still read as back to back). */
       if(G.battleNum!==5&&G.battleNum!==8){
         G._l9GodEvCool=L9_GOD_EVENT_PRIORITY.some(p=>p[0]===G.pendingEvent)?G.layer:null;
+        G._godForceCool=GOD_UNLOCK_EVENTS.some(p=>p[0]===G.pendingEvent&&p[0]!=='u_xochipilli')?G.layer:null; /* v1982 (Shrine games don't count) */
       }
     }
     dropStaleEncounter(); // v800: reroll if the layer, battle or build changed since this set was locked
@@ -17864,6 +17866,21 @@ const EVENT_SPAWN_WEIGHTS={
 };
 /* v1587: L9 god-unlock events, highest priority first (ruled Nov 1). u_cocijo lands in v1588. */
 const L9_GOD_EVENT_PRIORITY=[['u_huitzilopochtli','huitzilopochtli'],['u_cocijo','cocijo'],['u_xochiquetzal','xochiquetzal'],['u_toci','toci']];
+/* v1982 [Genaro]: a god-unlock event is GUARANTEED at the next open slot while its god is still locked and the unlock
+   can actually be done right now (each event fires once per run, so forcing it early would waste it). Not ready, or god
+   already unlocked = normal odds. Order = priority. Cihuacoatl's Midwife Shrine was already forced (midwifeArmed). */
+const GOD_UNLOCK_EVENTS=[
+  ['u_huitzilopochtli','huitzilopochtli',()=>true], /* condition lives in EVENT_LAYER_LOCKS */
+  ['u_cocijo','cocijo',()=>true],                   /* same */
+  ['u_xochiquetzal','xochiquetzal',()=>(G.res.flower||0)>=1000],
+  ['u_toci','toci',()=>true],                       /* first visit arms the fight for a later run */
+  ['u_tlaltecuhtli','tlaltecuhtli',()=>true],       /* lock */
+  ['u_tonatiuh','tonatiuh',()=>!!(G.god&&G.god.id==='ixquimilli')||(G.captured||[]).filter(c=>!c._tlacuiloRecord).length>=2],
+  ['l2_mixcoatl','mixcoatl',()=>(G.captured||[]).some(c=>c.element==='thunder'&&getLevel(capKey(c))>=20)],
+  ['u_patecatl','patecatl',()=>!!G.god&&(ensureSurge('god_'+G.god.id).forces.teyolia.lv||0)>=3],
+  ['l1_cornfield','chicomecoatl',()=>true],
+  ['u_xochipilli','xochipilli',()=>(G.xochipilliGames||[]).length>=3], /* only the boss visit, after the 3 games */
+];
 const EVENT_BOSS_EVENTS=new Set(['l1_cornfield','l2_mixcoatl','u_tonatiuh','u_patecatl','u_huitzilopochtli','u_cocijo','u_toci','u_xochiquetzal','u_tlaltecuhtli']); /* v1588: +u_cocijo · v1591: +u_tlaltecuhtli */ /* v1062 · v1074 · v1079 */
 function bnEligible(id,layer,bn){
   const r=EVENT_BATTLE_RESTRICTIONS[id];
@@ -17915,6 +17932,11 @@ function rollEvent(layer,bn){
      ordinary battles instead of chaining. They are not lost -- each still fires once, on a later slot. */
   if(G._l9GodEvCool===layer)pool=pool.filter(id=>!L9_GOD_EVENT_PRIORITY.some(p=>p[0]===id));
   if(!pool.length)return null;
+  /* v1982: guaranteed unlock events. Same alternation as v1607: never forced in the slot right after another one. */
+  if(G._godForceCool!==layer){
+    const _f=GOD_UNLOCK_EVENTS.find(p=>pool.includes(p[0])&&!godUnlocked(p[1])&&p[2]());
+    if(_f)return _f[0];
+  }
   const _gEv=L9_GOD_EVENT_PRIORITY.filter(p=>pool.includes(p[0]));
   if(_gEv.length>1){
     const win=_gEv.find(p=>!godUnlocked(p[1]))||_gEv[0];
