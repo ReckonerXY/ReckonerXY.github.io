@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1986</title>
+<title>Teotlan TEST v1987</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9349,7 +9349,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1986'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1987'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -34148,7 +34148,7 @@ const RITE_BOONS={
   /* v1984 [Genaro]: Jaguar Fang, Nopal Spines, Nahualli's Curse (single), Mountain Echo */
   cdmg:{k:'lv',per:20,max:5,rar:'r'},thorn:{k:'lv',per:10,max:3,rar:'r'},curse:{k:'once',rar:'r'},echo:{k:'lv',per:10,max:5,rar:'l'},
   /* v1985 [Genaro]: Pantheon's Might, Huehuetl Drum, Captive's Tribute, Ichcahuipilli, Xochitl Harvest, Ticitl's Hands, Macuahuitl Edge */
-  panth:{k:'lv',per:3,max:3,rar:'l'} /* v1986 [Genaro]: 5% -> 3% */,drum:{k:'lv',per:1,max:3,rar:'l'},capt:{k:'lv',per:5,max:3,rar:'r'},
+  panth:{k:'lv',per:3,max:3,rar:'l'} /* v1986 [Genaro]: 5% -> 3% */,drum:{k:'lv',per:1,max:3,rar:'l'},capt:{k:'lv',per:20,max:3,rar:'r'} /* v1987 [Genaro]: 5% -> 20% */,
   ichca:{k:'lv',per:1,max:10,rar:'c'},harvest:{k:'lv',per:2,max:5,rar:'c'},ticitl:{k:'lv',per:4,max:5,rar:'c'},edge:{k:'lv',per:5,max:5,rar:'c'},
   breath:{k:'once',rar:'l'},xiuh:{k:'xiuh',rar:'l'},
   slot:{k:'slot',rar:null}}; /* slot rarity comes from the ladder (riteSlotRar) */
@@ -34170,11 +34170,11 @@ function riteBattleStart(){
     if(hit.length)addLog('<span class="log-sh">'+riteIcon('ichca')+' Ichcahuipilli: +'+ic+'% Chimalli</span>');}}
 function comboAnyEl(c){return !!c&&c.els.length>2;} /* the drum's starting combo has no element yet */
 /* v1985: Captive's Tribute -- the first capture of each battle */
-function riteFirstCapture(){const lv=riteLv('capt');if(!lv||G._riteCapt)return;G._riteCapt=true;const p=0.05*lv;
+function riteFirstCapture(){const lv=riteLv('capt');if(!lv||G._riteCapt)return;G._riteCapt=true;const p=0.2*lv;
   (G.units||[]).filter(u=>u&&u.isAlly&&u.currentHp>0&&!u._sacVictim).forEach(u=>{
     const h=healGain(u,Math.round((u.maxHp||0)*p));const n0=u.currentNP||0;if(u.maxNP)u.currentNP=Math.max(n0,Math.min(u.maxNP,n0+Math.round(u.maxNP*p)));
     const d=(u.currentNP||0)-n0;setTimeout(()=>{try{if(h>0)animateHit(u.id,h,true);if(d>0)animateTpGain(u.id,d);}catch(e){}},450);});
-  addLog(isEs()?'<span class="log-heal">'+riteIcon('capt')+' Tributo del Cautivo: +'+(5*lv)+'% PV y PT al grupo</span>':'<span class="log-heal">'+riteIcon('capt')+" Captive's Tribute: +"+(5*lv)+'% HP and TP to the party</span>');}
+  addLog(isEs()?'<span class="log-heal">'+riteIcon('capt')+' Tributo del Cautivo: +'+(20*lv)+'% PV y PT al grupo</span>':'<span class="log-heal">'+riteIcon('capt')+" Captive's Tribute: +"+(20*lv)+'% HP and TP to the party</span>');}
 /* v1985: Xochitl Harvest -- a share of the Flower value of every enemy in the spoils (same value Ball Game Ring uses) */
 function riteHarvest(rows){const lv=riteLv('harvest');if(!lv)return 0;
   const v=(rows||[]).reduce((a,e)=>a+(e&&e.unit?_sacFPBase(e.unit,e.unit.enemyLevel||1):0),0);return v>0?Math.max(1,Math.round(v*0.02*lv)):0;}
