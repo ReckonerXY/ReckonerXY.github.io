@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1987</title>
+<title>Teotlan TEST v1989</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -3774,7 +3774,7 @@ Object.assign(T_EN,{
   'ui.trite.d.capt':'Your first capture each battle restores {v}% HP and TP to the party (total {tot}%)','ui.trite.d.ichca':'Your Battle Codex starts each battle with Chimalli worth {v}% max HP (total {tot}%)',
   'ui.trite.d.harvest':"After each battle, gain Flowers equal to {v}% of the defeated enemies' Flower value (total {tot}%)",'ui.trite.d.ticitl':'+{v}% healing for your party (total +{tot}%)','ui.trite.d.edge':'+{v}% strike damage for your party (total +{tot}%)','ui.trite.b.cdmg':'Jaguar Fang','ui.trite.b.thorn':'Nopal Spines','ui.trite.b.curse':"Nahualli's Curse",'ui.trite.b.echo':'Mountain Echo',
   'ui.trite.d.cdmg':'+{v}% critical hit damage (total +{tot}%)','ui.trite.d.thorn':'Enemies take back {v}% of the damage they deal to your allies (total {tot}%)',
-  'ui.trite.d.curse':'The first status effect each ally inflicts in a battle gets +1 stack','ui.trite.d.echo':"Your patron's first special each battle echoes for {v}% of its damage or healing (total {tot}%)",'ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.curse':'The first status effect each ally inflicts in a battle gets +1 stack','ui.trite.d.echo':"Every special your patron casts echoes with a second hit or heal worth {v}% of the first (total {tot}%)",'ui.trite.b.xiuh':'Xiuhmolpilli',
   'ui.trite.d.teyolia':'Battle Codex units heal {v}% max HP at the start of each round (total {tot}%)','ui.trite.d.tonalli':'Battle Codex units regain {v} TP at the start of each round (total {tot})',
   'ui.trite.d.warpath':'+{v}% Blood from battles (total +{tot}%)','ui.trite.d.pfavor':'+{v}% Cacao from battles (total +{tot}%)',
   'ui.trite.d.talon':'A unit that captures an enemy gains Chimalli equal to {v}% of its max HP (total {tot}%)','ui.trite.d.fury':'Slaying an enemy raises your combo by +{v} (total +{tot})',
@@ -4960,7 +4960,7 @@ Object.assign(T_ES,{
   'ui.trite.d.capt':'Tu primera captura de cada batalla restaura {v}% de PV y PT al grupo (total {tot}%)','ui.trite.d.ichca':'Tu C\u00f3dice de Batalla empieza cada batalla con Chimalli por {v}% de sus PV m\u00e1x. (total {tot}%)',
   'ui.trite.d.harvest':'Tras cada batalla, ganas Flores por {v}% del valor en Flores de los enemigos vencidos (total {tot}%)','ui.trite.d.ticitl':'+{v}% de curaci\u00f3n para tu grupo (total +{tot}%)','ui.trite.d.edge':'+{v}% de da\u00f1o de golpe para tu grupo (total +{tot}%)','ui.trite.b.cdmg':'Colmillo de Jaguar','ui.trite.b.thorn':'Espinas de Nopal','ui.trite.b.curse':'Maldici\u00f3n del Nahualli','ui.trite.b.echo':'Eco de la Monta\u00f1a',
   'ui.trite.d.cdmg':'+{v}% de da\u00f1o cr\u00edtico (total +{tot}%)','ui.trite.d.thorn':'Los enemigos reciben de vuelta {v}% del da\u00f1o que hacen a tus aliados (total {tot}%)',
-  'ui.trite.d.curse':'El primer estado que cada aliado inflige en una batalla suma +1 carga','ui.trite.d.echo':'El primer especial de tu patr\u00f3n en cada batalla resuena con {v}% de su da\u00f1o o curaci\u00f3n (total {tot}%)','ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.curse':'El primer estado que cada aliado inflige en una batalla suma +1 carga','ui.trite.d.echo':'Cada especial de tu patr\u00f3n resuena con un segundo golpe o curaci\u00f3n por {v}% del primero (total {tot}%)','ui.trite.b.xiuh':'Xiuhmolpilli',
   'ui.trite.d.teyolia':'Las unidades del C\u00f3dice de Batalla curan {v}% de PV m\u00e1x. al inicio de cada ronda (total {tot}%)','ui.trite.d.tonalli':'Las unidades del C\u00f3dice de Batalla recuperan {v} PT al inicio de cada ronda (total {tot})',
   'ui.trite.d.warpath':'+{v}% de Sangre de las batallas (total +{tot}%)','ui.trite.d.pfavor':'+{v}% de Cacao de las batallas (total +{tot}%)',
   'ui.trite.d.talon':'Una unidad que captura a un enemigo gana Chimalli igual al {v}% de su PV m\u00e1x. (total {tot}%)','ui.trite.d.fury':'Abatir a un enemigo sube tu combo +{v} (total +{tot})',
@@ -8606,6 +8606,11 @@ function getRecordedVassals(){
   return [];
 }
 function setRecordedVassals(arr){V['tlacuilo_vassals']=JSON.stringify(arr);if(V['tlacuilo_vassal'])delete V['tlacuilo_vassal'];saveV();}
+/* v1989 [Genaro]: the Tlacuilo shows each unit's pixel art instead of its emoji. The slot has a fixed size, so sprites with
+   their own scale stay aligned; a unit without art keeps its icon. Saved records carry only the species id. */
+function tlacArt(u,px){const o=Object.assign({},u,{baseId:u.baseId||u.id}),h=unitIconHtml(o,px);return '<span class="tlac-art" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:'+px+'px;height:'+px+'px;vertical-align:middle">'
+  +(/<img/.test(h)?h:unitIconHtml(o,Math.round(px*.6))).replace(/style="/,'style="max-width:100%;max-height:100%;object-fit:contain;')+'</span>';}
+function tlacRow(cu,k,right){return '<span style="display:flex;align-items:center;gap:10px">'+tlacArt(cu,48)+'<span><strong>'+cu.name+'</strong> <span style="font-size:10px;color:var(--td)">'+lvAb()+getLevel(k)+'</span></span>'+(right?'<span style="margin-left:auto;white-space:nowrap">'+right+'</span>':'')+'</span>';}
 function renderTlacuiloServices(){
   var el=document.getElementById('tlacuilo-services');if(!el)return;
   if(!POCHTECA_TEST_FREE&&!(getDTEffects().tlacuiloUnlocked)){el.innerHTML='';return;} // Codex Services DT node gates the Tlacuilo
@@ -8617,16 +8622,16 @@ function renderTlacuiloServices(){
   var h='<div style="border-top:1px solid var(--br);padding-top:12px"><p style="font-size:11px;color:#d4af37;margin-bottom:.6rem">'+t('ui.tlac.offers')+'</p>';
   if(G._tlacuiloPicker==='record'){
     h+='<div style="font-size:12px;color:var(--am);margin-bottom:.5rem">'+t('ui.tlac.recordWhich',{lv:lvAb()+'1'})+'</div>';
-    av.forEach(function(cu){var k=capKey(cu);h+='<button class="btn" style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px" onclick="doTlacuiloRecord(\''+k+'\')">'+cu.icon+' <strong>'+cu.name+'</strong> <span style="font-size:10px;color:var(--td)">'+lvAb()+getLevel(k)+'</span></button>';});
+    av.forEach(function(cu){var k=capKey(cu);h+='<button class="btn" style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px" onclick="doTlacuiloRecord(\''+k+'\')">'+tlacRow(cu,k)+'</button>';});
     h+='<button class="btn" style="width:100%;font-size:11px;opacity:.7" onclick="G._tlacuiloPicker=null;renderPochteca()">'+t('ui.tlac.back')+'</button>';
   } else if(G._tlacuiloPicker==='clone'){
     h+='<div style="font-size:12px;color:var(--am);margin-bottom:.5rem">'+t('ui.tlac.cloneWhich')+'<br><span style="color:var(--td);font-size:11px">'+t('ui.tlac.noMiniClone')+'</span></div>';
     cloneAv.forEach(function(cu){var k=capKey(cu);var lv=getLevel(k);var price=lv*50;var can=(G.res.cacao||0)>=price;
-      h+='<button class="btn btn-ca" '+(can?'':'disabled')+' style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px'+(can?'':';opacity:.4')+'" onclick="doTlacuiloClone(\''+k+'\')">'+cu.icon+' <strong>'+cu.name+'</strong> <span style="font-size:10px;color:var(--td)">'+lvAb()+lv+'</span> <span style="float:right"><svg class="tl tl-cacao"><use href="#tl-cacao"/></svg> '+price+'</span></button>';});
+      h+='<button class="btn btn-ca" '+(can?'':'disabled')+' style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px'+(can?'':';opacity:.4')+'" onclick="doTlacuiloClone(\''+k+'\')">'+tlacRow(cu,k,'<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg> '+price)+'</button>';});
     h+='<button class="btn" style="width:100%;font-size:11px;opacity:.7" onclick="G._tlacuiloPicker=null;renderPochteca()">'+t('ui.tlac.back')+'</button>';
   } else {
     var recCount=recorded.length;var nextCost=RECORD_COSTS[recCount]||0;
-    var recNote=recCount?(t('ui.tlac.recorded',{list:recorded.map(function(r){return r.icon+' '+r.name;}).join(', ')})+(recCount<3?(' — '+t((3-recCount)>1?'ui.tlac.slotsLeft':'ui.tlac.slotLeft',{n:3-recCount})):' '+t('ui.tlac.full'))):t('ui.tlac.carries',{lv:lvAb()+'1'}); /* v1422: ES */
+    var recNote=recCount?(t('ui.tlac.recorded',{list:recorded.map(function(r){return tlacArt(r,24)+' '+r.name;}).join(', ')})+(recCount<3?(' — '+t((3-recCount)>1?'ui.tlac.slotsLeft':'ui.tlac.slotLeft',{n:3-recCount})):' '+t('ui.tlac.full'))):t('ui.tlac.carries',{lv:lvAb()+'1'}); /* v1422: ES */
     var recDis=(recCount>=3)||(G.res.cacao<nextCost)||!av.length;
     var recLbl=recCount>=3?t('ui.tlac.all3'):(!av.length?t('ui.tlac.noVassals'):(G.res.cacao<nextCost?t('ui.tlac.needCacao',{n:nextCost}):t('ui.tlac.recordBtn')));
     h+='<div style="background:var(--bm);border:1px solid var(--br);border-radius:10px;padding:10px;margin-bottom:8px">'
@@ -8654,7 +8659,7 @@ function doTlacuiloRecord(k){
   G.deplSel=(G.deplSel||[]).filter(function(x){return x!==k;});
   rec.push({id:cu.baseId||cu.id,name:cu.name,icon:cu.icon,element:cu.element,type:cu.type});
   setRecordedVassals(rec);
-  notify(t('ui.msg.recorded',{icon:cu.icon,name:cu.name}),'#d4af37');
+  notify(t('ui.msg.recorded',{icon:tlacArt(cu,28),name:cu.name}),'#d4af37');
   G._tlacuiloPicker=null;renderPochteca();renderRes('rb-shop');if(typeof renderAltar==='function')renderAltar();
 }
 /* v890: a captured mini-boss has isMiniBoss explicitly set to FALSE on its roster entry (the
@@ -8705,7 +8710,7 @@ function doTlacuiloClone(k){
   G.levels[cloneCapId]=lv;markJoin(cloneCapId,joinLvOf(k)); /* v1466: clone inherits source join level */
   if(G.surge&&G.surge[k]){try{G.surge[cloneCapId]=JSON.parse(JSON.stringify(G.surge[k]));}catch(e){if(typeof ensureSurge==='function')ensureSurge(cloneCapId);}}else if(typeof ensureSurge==='function'){ensureSurge(cloneCapId);}
   if(!G.deplSel.includes(cloneCapId)&&G.deplSel.length<getMaxAllies())G.deplSel.push(cloneCapId);
-  notify(t('ui.msg.cloned',{icon:cu.icon,name:cu.name,lv:lv}),'#c0e060');
+  notify(t('ui.msg.cloned',{icon:tlacArt(cu,28),name:cu.name,lv:lv}),'#c0e060');
   G._tlacuiloPicker=null;renderPochteca();renderRes('rb-shop');if(typeof renderAltar==='function')renderAltar();
 }
 function getDTEffects(){
@@ -9349,7 +9354,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1987'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1989'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -13769,7 +13774,7 @@ const RUN_SKIP=new Set(['units','enemies','log','battlePhase','roundNum','roundQ
   '_tecpatlSeen','_contFn','currentEvent','_xochipilliEventFight','_slowedUnits','selectedActorId',
   'pendingAction','captureTargets','captureQueue','capActive','_capturePending','_actingEnemy',
   '_actingAllyElem','_actingAllyLethSpec','_cipactliRound', /* v1012 */
-  '_perkAlly','_stormPaid','_tribPaid', /* v1753 · v1758 */
+  '_perkAlly','_riteEchoRec','_stormPaid','_tribPaid', /* v1753 · v1758 · v1988 */
   '_targetedAllyId','_taRec','_taPred','_taPreview','_enemyWillSpecial','_aoePrePick', /* v1401 */'_animQueue','_unitStates','captureProcessed','spoils',
   'sacSelected','chosenDifficulty','dte','aoeSelected','aoeCap',
   '_paraRolled']); /* v951: holds a nested Set -- see selectActor. Round-scoped, so nothing is lost by skipping it. */
@@ -16253,7 +16258,7 @@ function renderGods(){
   const tlacuiloBanner=document.getElementById('tlacuilo-banner');
   if(tlacuiloBanner){
     const rec=(typeof getRecordedVassals==='function')?getRecordedVassals():[];
-    if(rec.length){try{const names=rec.map(sv=>`<strong>${sv.icon} ${sv.name}</strong>`).join(', ');tlacuiloBanner.style.display='block';tlacuiloBanner.innerHTML=`<div style="font-size:11px;color:#d4af37;background:#1a1200;border:0.5px solid #6a4a00;border-radius:8px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px">${t('ui.tlacuilo.carries',{names:names})}</div>`;}catch(e){}
+    if(rec.length){try{const names=rec.map(sv=>`<strong>${tlacArt(sv,24)} ${sv.name}</strong>`).join(', ');tlacuiloBanner.style.display='block';tlacuiloBanner.innerHTML=`<div style="font-size:11px;color:#d4af37;background:#1a1200;border:0.5px solid #6a4a00;border-radius:8px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px">${t('ui.tlacuilo.carries',{names:names})}</div>`;}catch(e){}
     }else{tlacuiloBanner.style.display='none';}
   }
   // Progressive locked god reveal: show 2 on fresh save, +1 per god unlocked (beyond first 4)
@@ -20372,7 +20377,7 @@ function l9TauntSummon(done){ /* v1000: done() replaces the hardcoded buildRound
 function startBattle(){ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
   if(G.pendingEvent&&G.chosenDifficulty!=='boss'){if(!G.eventHistory.includes(G.pendingEvent))G.eventHistory.push(G.pendingEvent);G.pendingEvent=null;}
   G._fromChoice=false;G._afterEv=false;G._altPathNew=false;
-  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoUsed=false;G._riteEcho=0;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
+  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoRec=null;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
   try{_amoxSeenB=new Set();amoxScanBound();}catch(_amx){} /* v1440: per-battle Glimpsed reset; roster joins from shop/events */
   // v610: silent safety net — no glow class survives into a new battle (diagnostic warn removed; it fired on v609's own soft glow, since retired)
   document.querySelectorAll('.uc.ftue-glow,.uc.ftue-glow-soft').forEach(e=>e.classList.remove('ftue-glow','ftue-glow-soft'));
@@ -21713,9 +21718,10 @@ function advanceTurn(actorId){
   if(G._tutHold&&G.battlePhase!=='done'){(G._tutHoldQ=G._tutHoldQ||[]).push(()=>advanceTurn(actorId));return;} /* v1703: parked while the status tutorial is open */
   G._taRec=null; /* v1396: the resolved enemy action's arrows stay up through the read-the-damage pause, then clear here */
   if(G.battlePhase==='done')return; // battle already ended — swallow all queued setTimeout callbacks
+  if(riteEchoStep(actorId))return; /* v1988: Mountain Echo lands as its own beat before the turn moves on */
   if(G._ihiyotlUsed)G._ihiyotlArmed=false; /* v1073: the boosted ACTION is over — disarm for the rest of the battle */
   G._actingAllyElem=null;G._actingAllyLethSpec=false; /* v1012: the ally action is finished -- never let these go stale */
-  G._perkAlly=null;G._riteEcho=0;G._stormPaid=false;G._tribPaid=false;G._allyDmgKind=null; /* v1753 · v1758 · v1781 · v1984 */
+  G._perkAlly=null;G._stormPaid=false;G._tribPaid=false;G._allyDmgKind=null; /* v1753 · v1758 · v1781 · v1984 */
   const idToMark=actorId||G.selectedActorId;
   if(idToMark)G.actedIds.add(idToMark);
   try{desmodusAfterAction(idToMark);}catch(e){} /* v1593: Camazotz's double act (re-opens the patron, adds a slot) */
@@ -21929,7 +21935,7 @@ function resolveStatusAfterAction(unit){
     const _ptb=(getOfferingEffects().poisonTickBonus||0);
     const amt=Math.round(unit.maxHp*(0.05+_ptb)*unit.poisonStacks);
     if(unit.isAlly?hasPassive('uncleanPurification'):bossHasPassive('uncleanPurification')){ // v712/v729: Unclean Purification — the tick heals instead (either side)
-      const _b=unit.currentHp;unit.currentHp=healTo(unit,amt);
+      const _b=unit.currentHp,_er=G._riteEchoRec;if(_er)_er.hold=true;unit.currentHp=healTo(unit,amt);if(_er)_er.hold=false; /* v1988: a Poison tick is not part of the special */
       const _g=unit.currentHp-_b;
       if(_g>0){animatePoisonTick(unit.id,_g,true); // v714: was pink — read as damage · v1840: big tick pop
         addLog(isEs()?`<span class="log-heal">🌺 ${unit.icon} ${liveName(unit)}: Veneno ×${unit.poisonStacks} → +${_g} PV</span>`:`<span class="log-heal">🌺 ${unit.icon} ${unit.name}: Poison ×${unit.poisonStacks} → +${_g} HP</span>`);}
@@ -22973,6 +22979,7 @@ function doPlayerTarget(enemyId){
     // mark the actor as having acted and advance qIdx NOW before returning,
     // so processCurrentSlot after capture resolution doesn't re-allow the same unit to act.
     if(G.capActive||G.captureQueue.length){
+      if(G._riteEchoRec){const _ep=BATTLE_EPOCH;waitMfxHold(()=>{if(_ep===BATTLE_EPOCH&&G.battlePhase!=='done')riteEchoFire();},2500);} /* v1988: this branch skips advanceTurn */
       G.actedIds.add(actorId);
       try{desmodusAfterAction(actorId);}catch(e){} /* v1772: Camazotz's second action -- this branch skips advanceTurn, where it is normally granted */
       /* v1768: a bonus action (Serendipity / K'uk'ulkan) never consumes a queue slot -- same rule as advanceTurn */
@@ -27100,8 +27107,7 @@ function overhealCeilFor(maxHp){return overhealActive()?Math.round((maxHp||0)*OV
    - Midwife Huipil (+5%): PLAYER heals only (it used to boost enemy heals too), with a Day ally deployed.
    - The combo heal bonus joins here with the combo builds. */
 function healBonusPct(unit){
-  const _ec=(unit&&unit.isAlly&&G._riteEcho&&G._perkAlly&&G._allyDmgKind==='special')?G._riteEcho:0; /* v1984: Mountain Echo */
-  let p=_ec+((unit&&unit.isAlly)?0.04*riteLv('ticitl'):0)+sunHealMult(unit)-1+comboHealPct(unit); /* v1792: + combo heal share */
+  let p=((unit&&unit.isAlly)?0.04*riteLv('ticitl'):0)+sunHealMult(unit)-1+comboHealPct(unit); /* v1792: + combo heal share */
   if(unit&&G._belicBoost&&G._belicBoost.heal&&(!!unit.isAlly)===(G._belicBoost.side==='ally'))p+=BELIC_BOOST-1; /* v1850: Belic Rush cascade heals +30% */
   if(unit&&unit.isAlly){const _oe=getOfferingEffects();const _hp=_oe.healPotency||0;
     if(_hp>0){const _el=_oe.healPotencyElement;
@@ -27121,6 +27127,7 @@ function healTo(unit,amt){
   let a=Number(amt)||0;
   if(a>0)a=Math.round(a*woundHealMult(unit)); /* Wound's heal cut stays multiplicative (ruled Nov 22) */
   if(a>0){const _hb=healBonusPct(unit);if(_hb)a=Math.round(a*(1+_hb));} /* v1783: additive heal bucket */
+  if(unit.isAlly)riteEchoNote('heal',unit,a); /* v1988 */
   return Math.min(overhealCeil(unit),(unit.currentHp||0)+a); /* v1050 */
 }
 function applyWound(unit,stacks,bypassArmor){if(!bypassArmor&&((unit.armor||0)>0||unit._armorJustBroke)){immuneFx(unit,'wound');return false;} /* v1748 */statusFx(unit,'wound'); /* v1025 */unit.woundStacks=Math.min(4,(unit.woundStacks||0)+stacks+statusStackBonus(unit)); /* v1053 */return true;} /* v998: see applyPoison */
@@ -28612,7 +28619,7 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
   /* v1012 Popocatepetl Ashes: specials that apply Lethargy. */
   if(!isEnemyAttacking&&!target.isAlly&&G._actingAllyLethSpec){const _ld=getOfferingEffects().lethargySpecDmg||0;if(_ld>0)_bp+=_ld;}
   if(_bp!==0&&dmg>0&&!G._noDmgBucket)dmg=Math.max(1,Math.round(dmg*(1+_bp))); /* v1878 [Genaro]: Patolli roll 1 stays a flat 1 -- no offerings/combo */
-  if(!isEnemyAttacking&&G._riteEcho&&G._perkAlly&&G._allyDmgKind==='special'&&target.isAlly===false&&dmg>0&&!G._noDmgBucket)dmg=Math.max(1,Math.round(dmg*(1+G._riteEcho))); /* v1984: Mountain Echo, on top of the bucket */
+  if(!isEnemyAttacking&&target.isAlly===false&&!G._noDmgBucket)riteEchoNote('dmg',target,dmg); /* v1988: Mountain Echo, before Wound and Chimalli (the echo meets both itself) */
   if(isEnemyAttacking&&target&&target.isAlly&&(target.armor||0)>0&&dmg>0&&!G._noDmgBucket){const _cdr=(G.dte&&G.dte.chimaDR)||0;if(_cdr>0)dmg=Math.max(1,Math.round(dmg*(1-_cdr)));} /* v1922 [Genaro]: Chimalli Armor I/II */
   target._armorJustBroke=false; // v327: reset per hit — see shatter branch below
   if((target.armor||0)>0){
@@ -28840,8 +28847,7 @@ function beginAllyAction(actor,isSpecial){
   G._coyPv=null;G._perkAlly=actor;G._stormPaid=false;G._tribPaid=false; /* v1753: Elemental Perks read the acting ally from here · v1758 */
   G._allyDmgKind=isSpecial?'special':'strike'; /* v1781: damage bucket -- which boosts this action earns */
   G._curKiller=actor;G._huitziAcc=0;G._paPre={};
-  G._riteEcho=0;if(isSpecial&&!G._riteEchoUsed&&riteLv('echo')&&G.god&&actor.id==='god_'+G.god.id){G._riteEchoUsed=true;G._riteEcho=0.1*riteLv('echo');try{animateStatusPop(actor.id,riteIcon('echo')+' '+(isEs()?'ECO':'ECHO'),'#e8d090',15);}catch(e){}
-    addLog(isEs()?'<span class="log-ab">'+riteIcon('echo')+' Eco de la Monta\u00f1a: +'+Math.round(G._riteEcho*100)+'%</span>':'<span class="log-ab">'+riteIcon('echo')+' Mountain Echo: +'+Math.round(G._riteEcho*100)+'%</span>');} /* v1984 */
+  if(G._riteEchoRec)riteEchoFire();if(isSpecial&&riteLv('echo')&&G.god&&actor.id==='god_'+G.god.id)G._riteEchoRec={u:actor,pct:0.1*riteLv('echo'),dmg:new Map(),heal:new Map(),t:performance.now(),hold:false}; /* v1988: Mountain Echo, every patron special */
   (G.enemies||[]).forEach(function(e){if(e.currentHp>0&&!G.captureProcessed.has(e.id))G._paPre[e.id]=e.currentHp;});
   /* v478: Cuauhtémoc Macuahuitl — PHYS/MIX units pay 10% maxHP recoil on physical moves (can be lethal).
      v850: the type test alone charged a MIX unit for its MAGIC special too. The offering's +40% ATK is
@@ -34169,6 +34175,34 @@ function riteBattleStart(){
   if(ic){const hit=(G.units||[]).filter(u=>u&&u.isAlly&&u.currentHp>0&&!u._sacVictim);hit.forEach(u=>grantChimalli(u,0.01*ic));
     if(hit.length)addLog('<span class="log-sh">'+riteIcon('ichca')+' Ichcahuipilli: +'+ic+'% Chimalli</span>');}}
 function comboAnyEl(c){return !!c&&c.els.length>2;} /* the drum's starting combo has no element yet */
+/* v1988 [Genaro]: Mountain Echo -- every patron special is followed by a second, smaller hit or heal: 10% per level of what
+   the special did to each unit. riteEchoNote adds up the special's own numbers while it resolves (async multi-hits
+   included); riteEchoFire lands the echo; riteEchoStep gives it a beat of its own at the end of the turn. */
+function riteEchoNote(k,u,n){const r=G._riteEchoRec;if(!r||r.hold||!(n>0)||!u||G._perkAlly!==r.u||G._allyDmgKind!=='special')return;r[k].set(u,(r[k].get(u)||0)+n);}
+function riteEchoFire(){
+  const r=G._riteEchoRec;G._riteEchoRec=null;if(!r)return 0;
+  const pa=G._perkAlly,ck=G._curKiller,dk=G._allyDmgKind,nb=G._noDmgBucket;let td=0,th=0,n=0;
+  try{
+    r.heal.forEach((v,u)=>{if(u.currentHp<=0||u._sacVictim)return;const h=Math.round(v*r.pct);if(h<=0)return;
+      u.currentHp=Math.max(u.currentHp,Math.min(overhealCeil(u),u.currentHp+h));th+=h;n++;animateHit(u.id,h,true);});
+    r.dmg.forEach((v,e)=>{if(e.currentHp<=0||(G.captureProcessed&&G.captureProcessed.has(e.id)))return;
+      G._perkAlly=null;G._noDmgBucket=true; /* the boosts are already in v; no second Tribute, Tailwind or Stormborn */
+      const h=applyArmorDamage(e,Math.max(1,Math.round(v*r.pct)),false);G._noDmgBucket=nb;n++;
+      if(h>0){e.currentHp=Math.max(0,e.currentHp-h);td+=h;animateHit(e.id,h,false);
+        if(e.currentHp<=0){G._perkAlly=r.u;G._curKiller=r.u;G._allyDmgKind='special';handleDeath(e);}}});
+  }catch(x){console.error('Mountain Echo',x);}
+  G._perkAlly=pa;G._curKiller=ck;G._allyDmgKind=dk;G._noDmgBucket=nb;
+  if(!n)return 0;
+  try{animateStatusPop(r.u.id,riteIcon('echo')+' '+(isEs()?'ECO':'ECHO'),'#e8d090',15);}catch(x){}
+  const es=isEs(),out=[];if(td)out.push(td+(es?' de da\u00f1o':' damage'));if(th)out.push('+'+th+(es?' PV':' HP'));
+  addLog('<span class="log-ab">'+riteIcon('echo')+' '+t('ui.trite.b.echo')+' ('+Math.round(r.pct*100)+'%)'+(out.length?': '+out.join(', '):'')+'</span>');
+  renderBattle();return n;}
+function riteEchoStep(id){
+  const r=G._riteEchoRec;if(!r)return false;
+  const busy=()=>G.capActive||(G.captureQueue&&G.captureQueue.length)||G._belicCascading; /* those own the turn flow: never hold it */
+  const wait=ms=>{const ph=G.battlePhase;G.battlePhase='player_acting';epochTimeout(()=>{if(G.battlePhase==='player_acting')G.battlePhase=ph;advanceTurn(id);},ms);return true;};
+  if(G._multiHitPending&&!busy()&&performance.now()-r.t<4000)return wait(120);
+  return (riteEchoFire()&&!busy())?wait(paceMs(650)):false;}
 /* v1985: Captive's Tribute -- the first capture of each battle */
 function riteFirstCapture(){const lv=riteLv('capt');if(!lv||G._riteCapt)return;G._riteCapt=true;const p=0.2*lv;
   (G.units||[]).filter(u=>u&&u.isAlly&&u.currentHp>0&&!u._sacVictim).forEach(u=>{
@@ -34186,7 +34220,7 @@ function riteRoundTick(aP){const hl=riteLv('teyolia'),tl=riteLv('tonalli');if(!h
   if(any){try{renderBattle();}catch(e){}}
   if(any)addLog(isEs()?'<span class="log-heal">'+(hl?'\u{1F497} Regeneraci\u00f3n Teyolia +'+(2*hl)+'% PV ':'')+(tl?'Calor Tonalli +'+(5*tl)+' PT':'')+'</span>':'<span class="log-heal">'+(hl?'\u{1F497} Teyolia Regen +'+(2*hl)+'% HP ':'')+(tl?'Tonalli Heat +'+(5*tl)+' TP':'')+'</span>');}
 /* Cuauhtli Talon: the capturing unit gains Chimalli */
-function riteOnCapture(dead,actor){try{riteFirstCapture();}catch(e){}try{const lv=riteLv('talon');if(!lv)return;let a=actor;
+function riteOnCapture(dead,actor){const _er=G._riteEchoRec;if(_er)_er.hold=true;try{riteFirstCapture();}catch(e){}if(_er)_er.hold=false;try{const lv=riteLv('talon');if(!lv)return;let a=actor;
   if(!a&&dead&&dead._killerId)a=(G.units||[]).find(u=>u&&u.id===dead._killerId);
   if(!a||!a.isAlly||a.currentHp<=0)return;const n=grantChimalli(a,0.05*lv);
   addLog(isEs()?'<span class="log-cp">\u{1F985} Garra de Cuauhtli: '+liveName(a)+' +'+n+' Chimalli</span>':'<span class="log-cp">\u{1F985} Cuauhtli Talon: '+a.name+' +'+n+' Chimalli</span>');}catch(e){}}
