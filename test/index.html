@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1990</title>
+<title>Teotlan TEST v1991</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -2388,7 +2388,9 @@ body.fx-min .mm-nav{transition:none}
 /* v1194: the marker stands in the gap to the LEFT of the medallion, facing it -- the two sprites
    square up rather than being drawn on top of one another. */
 .mm-marker{position:absolute;z-index:3;pointer-events:none; /* v1618: stands in the gap ABOVE the medallion and walks down */
-  transition:top .85s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 5px rgba(212,175,55,.55))}
+  /* v1991 [Genaro: on the iPad the god only showed through the road line while travelling]: animating 'top' left iPadOS to repaint
+     the old and new spots, and it repainted only the growing line. The god now moves as its own layer, so nothing needs repainting. */
+  transition:transform .85s cubic-bezier(.4,0,.2,1);will-change:transform;transform:translate3d(0,0,0);filter:drop-shadow(0 0 5px rgba(212,175,55,.55))}
 .mm-marker img,.mm-marker span{display:block;width:100%;height:auto}
 /* Minimal FX and prefers-reduced-motion drop both the glide and the road fill to an instant. */
 body.fx-min .mm-marker,body.fx-min .mm-line-lit{transition:none}
@@ -9365,7 +9367,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1990'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1991'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -9985,7 +9987,7 @@ function showMictlanMap(nextFn){
     if(!instant){marker.style.transitionDuration=(glide/1000)+'s';lit.style.transitionDuration=(glide/1000)+'s';}
     let gDone=false;
     const gTo=function(smooth){
-      marker.style.top=mictlanMarkY(here)+'px';
+      marker.style.transform='translate3d(0,'+(mictlanMarkY(here)-mictlanMarkY(from))+'px,0)'; /* v1991: was top */
       lit.style.height=Math.max(0,mictlanNodeY(here)-y0)+'px';
       mictlanScrollTo(scroll,here,smooth);};
     const gEnd=function(){if(gDone)return;gDone=true;release();syncMore();};
@@ -38413,7 +38415,7 @@ html.phone #training-list .tc-sel .tc-action-top{width:100%!important}
 /* ═══ v1990 [Genaro: tablet play]: TABLET LAYOUT. Everything here is under html.tablet, so desktop and phones never see it. ═══ */
 html.tablet{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
 /* clock / battery band: stays opaque, content starts under it (Home Screen app and fullscreen; 0 in a normal Safari tab) */
-html.tablet body{padding-top:var(--sat);overflow-x:clip}
+html.tablet body{padding-top:var(--sat)}
 html.tablet body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bd);z-index:90;pointer-events:none}
 html.tablet #screen-battle{overflow-x:clip} /* a wide turn banner made the page wider than the screen for a moment, and Safari zoomed out to show it */
 /* iPad mini portrait (under 760px) used the narrow layout, which shows the battle name twice */
