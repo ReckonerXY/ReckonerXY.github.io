@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1989</title>
+<title>Teotlan TEST v1990</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -41,7 +41,18 @@ if(window.localStorage!==px){document.documentElement.textContent='Test page sto
 (function(){var h=document.documentElement;function chk(){var f=null;try{f=localStorage.getItem('teotlan_phone');}catch(e){}
 var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);var sw=Math.min(screen.width||9999,screen.height||9999);
 var on=f==='1'?true:f==='0'?false:(coarse&&sw<=500);if(h._phoneOn===undefined)h._phoneOn=on;on=h._phoneOn;/* v1906: decided once at boot -- a phone's screen never changes size, and re-testing on every resize dropped the class mid-game when a browser resized the viewport */h.classList.toggle('phone',on);h.classList.toggle('phone-land',on&&window.innerWidth>window.innerHeight);}
-chk();window.addEventListener('resize',chk);window.addEventListener('orientationchange',function(){setTimeout(chk,120);});window.isPhone=function(){return h.classList.contains('phone');};})();</script> <!-- v1646 [Genaro: iPad gen7 for GCMX]: without this iOS lays out at a fake 980px width and shrinks everything -->
+chk();window.addEventListener('resize',chk);window.addEventListener('orientationchange',function(){setTimeout(chk,120);});window.isPhone=function(){return h.classList.contains('phone');};
+/* v1990 [Genaro: tablet play]: html.tablet = a touch tablet (iPad, Android tablet), decided once at boot. iPads call themselves
+   "Macintosh", so maxTouchPoints is what tells them apart from a Mac, and it stays true with a keyboard and trackpad attached.
+   html.tablet-app = opened from the Home Screen icon; html.tablet-fs = Safari fullscreen, where iPadOS draws its own X over the top-left corner. */
+var ios=/iPad|Macintosh/.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)>1;
+var tab=!h.classList.contains('phone')&&(ios||(coarseTab()&&Math.min(screen.width||0,screen.height||0)>500));
+function coarseTab(){return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
+window.isTab=function(){return tab;};window.isTabApp=function(){return tab&&ios&&navigator.standalone===true;};
+if(tab){h.classList.add('tablet');if(window.isTabApp())h.classList.add('tablet-app');
+var fs=function(){h.classList.toggle('tablet-fs',ios&&!!(document.fullscreenElement||document.webkitFullscreenElement));};
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,fs);});}
+})();</script> <!-- v1646 [Genaro: iPad gen7 for GCMX]: without this iOS lays out at a fake 980px width and shrinks everything -->
 
 <style>
 /* v1187: touch-action:manipulation removes iOS Safari's ~350ms wait between touchend and
@@ -9354,7 +9365,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1989'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1990'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -9573,7 +9584,7 @@ const AUDIO_UI_ON=true; /* v1880: on -- Eduardo's first music + UI sounds are in
    (iPhone Safari), every fullscreen button hides itself. Esc / the browser's own exit also works;
    fullscreenchange keeps the buttons in sync either way. */
 const FS_SVG='<svg class="fs-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h4v1h-4zM12 0h4v1h-4zM0 1h2v1h-2zM14 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM0 14h2v1h-2zM14 14h2v1h-2zM0 15h4v1h-4zM12 15h4v1h-4z"/></svg>'; /* v1861 [Genaro]: 16x16 pixel icon from his Fullscreen.png */
-function fsSupported(){const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
+function fsSupported(){if(window.isTabApp&&isTabApp())return false; /* v1990: the Home Screen app already fills the screen; fullscreen there would only bring the X back */const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
 function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
 function toggleFullscreen(){
   const d=document,e=d.documentElement;
@@ -11763,7 +11774,7 @@ function cxBossLayout(er){
   const esc=cards.filter(c=>!bigs.includes(c));
   /* v1363: as many escort columns as the page width allows (one row for typical fights), so the boss
      codex is only as tall as the boss card. ~156px per escort column, ~270px for boss + divider. */
-  const _w=cxErWidth(er);
+  const _w=cxErWidth(er)/(er._tabZ||1); /* v1990: tablets scale the cards (tabFit), so the row holds more or fewer of them */
   const _bw=bigs.length*(grp?196:250)+20;
   /* v1657 [Genaro: iPad landscape -- L4/L7 bosses with 5 escorts wrapped to two rows and the codex ran ~170px past the
      screen]: escort cards are ~126px + gap, so on short touch landscape screens the column budget is 136px, which fits
@@ -20374,7 +20385,7 @@ function l9TauntSummon(done){ /* v1000: done() replaces the hardcoded buildRound
     if(typeof done==='function')done(); else buildRoundQueue(); /* v1000 */
   },L9_TAUNT_HOLD_MS);
 }
-function startBattle(){ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
+function startBattle(){G._tabBattle=(G._tabBattle||0)+1; /* v1990: tabFit measures afresh each battle */ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
   if(G.pendingEvent&&G.chosenDifficulty!=='boss'){if(!G.eventHistory.includes(G.pendingEvent))G.eventHistory.push(G.pendingEvent);G.pendingEvent=null;}
   G._fromChoice=false;G._afterEv=false;G._altPathNew=false;
   G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoRec=null;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
@@ -29948,6 +29959,34 @@ function tgtArrowUpdate(){if(!_taRaf)_taRaf=requestAnimationFrame(tgtArrowDraw);
   };
   document.addEventListener('mouseover',prev,{passive:true});
 })();
+/* ═══ v1990 [Genaro: tablet play]: one card size per battle that makes the whole fight fit the tablet screen ═══
+   Big fights (boss + escorts, 5-7 allies) ran under the action bar; small ones left a third of a portrait screen empty.
+   Tries sizes from large to small and keeps the first that fits. Measured once per battle, unit count and screen size, never per
+   hit, so cards do not change size when something dies. html.tablet only: desktop and phones return on the first line. */
+let _tabKey='',_tabRound=-1;
+function tabFit(force){
+  if(!(window.isTab&&isTab()))return;
+  const sc=document.getElementById('screen-battle'),er=document.getElementById('erow'),ps=document.getElementById('party-section'),dk=document.getElementById('act-panel-area');
+  if(!sc||!er||!ps||!sc.classList.contains('active')||!document.body.classList.contains('codex-ui'))return;
+  const _se=document.scrollingElement||document.documentElement,vw=_se.clientWidth,vh=_se.clientHeight; /* not innerWidth/innerHeight: those move when the page is pinch-zoomed */
+  const key=[vw,vh,document.documentElement.classList.contains('tablet-fs')?1:0,(G.enemies||[]).length,(G.units||[]).length,G._cipactliPhase?1:0,isEs()?1:0,G._tabBattle||0].join('|');
+  const top=function(el){let y=0;while(el){y+=el.offsetTop;el=el.offsetParent;}return y;};
+  const room=function(){return vh-(top(ps)+ps.offsetHeight+dock+4);};
+  const dock=Math.max(dk?dk.offsetHeight:0,vw<900?165:92); /* room for the bar with a special's text open */
+  if(key===_tabKey&&!force){
+    /* status badges and shields can make cards taller later on: checked once per round, and it only ever shrinks */
+    if(G.battlePhase!=='player_choose'||_tabRound===G.roundNum)return;_tabRound=G.roundNum;if(room()>=0)return;
+  }else{_tabRound=-1;if(!force)requestAnimationFrame(function(){try{tabFit(true);}catch(e){}});} /* once more when the board has its final height */
+  const cap=key===_tabKey&&!force?(er._tabZ||9):9;_tabKey=key;
+  const port=vh>vw;
+  const steps=G._cipactliPhase?[1]:port?[1.4,1.3,1.2,1.1,1,.94,.88,.82,.76,.7,.66]:[1.2,1.1,1,.94,.88,.82,.76,.7,.66];
+  for(let i=0;i<steps.length;i++){if(steps[i]>cap)continue;
+    er._tabZ=steps[i];sc.style.setProperty('--tabz',steps[i]);G._erLockH=0;er.style.minHeight='';cxBossLayout(er);
+    if(room()>=0)break;
+  }
+  G._erLockH=er.offsetHeight;er.style.minHeight=G._erLockH+'px';
+}
+window.addEventListener('resize',function(){if(window.isTab&&isTab())setTimeout(function(){try{if(typeof G!=='undefined'&&G&&G.enemies)tabFit(true);}catch(e){}},60);});
 function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComboUI();}catch(e){}});}catch(_cmb){} /* v1791 */try{amoxScanSeen();}catch(_amx){} /* v1440 */
   try{updateTributeBar(false);}catch(_trb){} /* v1759: the chip's cacao grows as kills land */
   try{enemyDefeatScan();}catch(_df){} /* v1561 */
@@ -30203,6 +30242,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
   // Action panel
   renderActionPanel();
   // Log
+  try{tabFit();}catch(_tf){console.warn('[tab] fit',_tf);} /* v1990 */
   blogSync(); /* v1650 [Genaro: choppy attacks on the GCMX iPad]: was a full rebuild of every log line + a forced layout (scrollHeight) on EVERY render, open or not */
   /* v1125: AFTER the repaint, never before. Called at the top of this function the anchor is
      still connected and the check passes, and then the very repaint we were guarding against
@@ -38369,6 +38409,53 @@ html.phone #training-list .tc-sel .tc-right{min-width:0!important;flex-direction
 html.phone #training-list .tc-sel .tc-right>*{flex:0 0 auto;max-width:100%}
 html.phone #training-list .tc-sel .tc-action-top{width:100%!important}
 </style>
-
-
-
+<style id="tab-css">
+/* ═══ v1990 [Genaro: tablet play]: TABLET LAYOUT. Everything here is under html.tablet, so desktop and phones never see it. ═══ */
+html.tablet{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+/* clock / battery band: stays opaque, content starts under it (Home Screen app and fullscreen; 0 in a normal Safari tab) */
+html.tablet body{padding-top:var(--sat);overflow-x:clip}
+html.tablet body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bd);z-index:90;pointer-events:none}
+html.tablet #screen-battle{overflow-x:clip} /* a wide turn banner made the page wider than the screen for a moment, and Safari zoomed out to show it */
+/* iPad mini portrait (under 760px) used the narrow layout, which shows the battle name twice */
+html.tablet body.codex-ui #screen-battle .battle-head{display:none}
+html.tablet .battle-sticky,html.tablet .shop-sticky,html.tablet .res-bar,html.tablet .div-header{top:var(--sat)}
+html.tablet #mo{padding-top:calc(1rem + var(--sat))}
+html.tablet #mo:not(.ssm-mode) .mb{max-height:calc(100vh - 32px - var(--sat))!important}
+html.tablet #screen-mictlan-map.active{height:calc(100dvh - var(--sat))}
+html.tablet body.codex-ui #act-panel-area{padding-bottom:calc(var(--sab)*.5)}
+/* Safari fullscreen: iPadOS keeps its own 60x47 X button at the top left (20px in) and a page cannot remove it, so every header leaves that corner free */
+html.tablet-fs{--xw:74px;--xh:54px}
+html.tablet-fs .res-bar,html.tablet-fs .relic-bar#relic-bar,html.tablet-fs .div-header,html.tablet-fs .amx-top{padding-left:var(--xw)}
+html.tablet-fs .shop-sticky .res-bar,html.tablet-fs #rb-deploy{min-height:52px} /* one row alone is shorter than the X; keeps the title under it clear */
+html.tablet-fs .screen.active:not(#screen-battle):not(#screen-shop):not(#screen-intro):not(#screen-mictlan-map):not(#screen-amox):not(#screen-divinity):not(#screen-champions):not(#screen-deploy)::before{content:'';float:left;width:var(--xw);height:var(--xh)}
+html.tablet-fs .amx-top{min-height:42px}
+html.tablet .amx-scroll{max-height:calc(100vh - 216px - var(--sat))}
+html.tablet .amx-col{max-height:calc(100vh - 176px - var(--sat))}
+html.tablet #notif{top:calc(var(--sat) + 10px)}
+@media (orientation:landscape){
+  html.tablet .res-bar{column-gap:10px} /* resources, logo and battle map stay on one row beside the X and on 10-inch screens */
+  html.tablet .rb-head>i{width:104px;height:23px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  html.tablet .act-dock .dock-who{flex-basis:130px}
+}
+@media (orientation:portrait){
+  html.tablet .amx-top{grid-template-columns:150px 1fr 150px}
+  html.tablet-fs .amx-top{grid-template-columns:140px 1fr 70px}
+  html.tablet #screen-mictlan-map.active{min-height:calc(100vh - var(--sat))}
+}
+/* god select: six patrons on one row in portrait (was 5 + 1), title and Main Menu on one line */
+@media (orientation:portrait) and (max-width:900px){
+  html.tablet .god-grid{zoom:.9;max-width:none}
+  html.tablet .god-head .btn{white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+  html.tablet #screen-god .god-head-c{zoom:.72}
+}
+@media (orientation:portrait) and (max-width:825px){html.tablet .god-grid{zoom:.86}}
+@media (orientation:portrait) and (max-width:780px){html.tablet .god-grid{zoom:.78}}
+@media (orientation:portrait){html.tablet-fs #screen-intro.active{padding-top:60px}}
+/* one card size per battle, set by tabFit() */
+html.tablet body.codex-ui #screen-battle #erow>.uc,html.tablet body.codex-ui #screen-battle #party-section>.unit-row>.uc{zoom:var(--tabz,1)}
+html.tablet body.codex-ui #screen-battle #erow.cx-bf.cx-tight>.uc:not(.cx-big){zoom:calc(var(--tabz,1)*var(--cxz,1))}
+/* finger-sized sound and fullscreen buttons (were 33x23 and 20x16); the negative margin keeps the bar's height */
+html.tablet .rb-head>.aud-mute,html.tablet .rb-head>.fs-btn{min-width:44px;min-height:44px;margin:-12px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;opacity:1}
+html.tablet .rb-head>.fs-btn svg{width:22px;height:22px}
+html.tablet .rb-head{gap:2px}
+</style>
