@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v1992</title>
+<title>Teotlan TEST v1993</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -3564,7 +3564,7 @@ const NO_TRANSLATE=new Set([
   'Xiuhtecuhtli','Opochtli','Mayahuel','Tlazolteotl','Xochiquetzal','Huitzilopochtli',
   'Toci','Patecatl','Cihuacoatl','Xbalanque','Mictlantecuhtli',
   'Cocijo','Camazotz','Tlaltecuhtli', /* v1615 audit */
-  'Xiuhnel','Mimich','Xochitonal','Quinametzin','Ometochtli','Mictlampehecatl','Ocetekuani','Tzinacan','Tecamatl',
+  'Xiuhnel','Mimich','Xochitonal','Quinametzin','Ometochtli','Mictlampehecatl','Ocetekuani','Tzinacan','Tecamatl','Tlatlatzin',
   'Teotlan','Mictlan','Teotl','Chimalli','Tecpatl','Octli','Macuahuitl','Tonalli','Tlaloque',
   'MAG','DEF','RES','CRIT',   // v1207: HP/TP/ATK now translate (PV/PT/ATQ)
   'Minacachalli',             // v1221: Nahuatl offering names keep their spelling
@@ -9367,7 +9367,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1992'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1993'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -10434,7 +10434,7 @@ function buildMixcoatlFight(){
     maxNP,currentNP:maxNP,npCost:23,
     poisonStacks:0,burnStacks:0,defBuff:0,armor:0,slowStacks:0,woundStacks:0,lethargyStacks:0,atkBuffStacks:0,atkBuffRounds:0,defBuffStacks:0,defBuffRounds:0,
     _raged:false,enemyLevel:lv,fv:0};
-  // Escorts: tt1 Thunder Serpent, tt2 Storm Ancestor (healer), tt3 Tzinacan, tt4 Peak Splitter
+  // Escorts: tt1 Thunder Serpent, tt2 Storm Ancestor (healer), tt3 Tzinacan, tt4 Tlatlatzin
   const escortIds=['tt1','tt2','tt3','tt4'];
   const allCaps=[...MICTLAN_CAPS,...TEPEME_CAPS];
   const escorts=escortIds.map((id,i)=>{const cu=allCaps.find(c=>c.id===id);return cu?mkEnemy(cu,i,1.1,lv):null;}).filter(Boolean);
@@ -10503,7 +10503,7 @@ const TEPEME_CAPS=[
   {id:'tt1',name:'Thunder Serpent',nameEs:'Serpiente de Trueno',icon:'⚡',element:'thunder',type:'PHYS',hp:95,atk:22,mag:0,def:7,res:6,np:22,npCost:12,ability:'Lightning Fang',abilityEs:'Colmillo de Relámpago',ad:'1.4×ATK to 1 target + {{st:burn}} ×1',adEs:'1.4×ATQ a 1 enemigo + {{st:burn}} ×1',acd:9,fv:4},
   {id:'tt2',name:'Storm Ancestor',nameEs:'Ancestro de Tormenta',icon:'🌩',element:'thunder',type:'MAG',hp:105,atk:0,mag:15,def:9,res:8,np:28,npCost:25,ability:'Ancestral Storm',abilityEs:'Tormenta Ancestral',ad:'Heal 1 ally 43% + 4% max-HP Chimalli',adEs:'Cura 43% a 1 aliado + Chimalli por 4% de PV máx.',acd:11,fv:4},
   {id:'tt3',name:'Tzinacan',nameEs:'Tzinacan',icon:'🦇',element:'thunder',type:'PHYS',hp:85,atk:20,mag:0,def:6,res:5,np:22,npCost:10,ability:'Electro Bite',abilityEs:'Mordida Eléctrica',ad:'1.4×ATK to 1 target + {{st:poison}} ×2',adEs:'1.4×ATQ a 1 enemigo + {{st:poison}} ×2',acd:9,fv:4},
-  {id:'tt4',name:'Peak Splitter',nameEs:'Rompecumbres',icon:'🌪',element:'thunder',type:'MAG',hp:100,atk:0,mag:16,def:8,res:7,np:28,npCost:13,ability:'Static Burst',abilityEs:'Estallido Estático',ad:'0.55×MAG, 4 hits to random enemies + {{st:paralyze}} ×1 each target',adEs:'0.55×MAG, 4 golpes a enemigos al azar + {{st:paralyze}} ×1 a cada objetivo',acd:11,fv:4},
+  {id:'tt4',name:'Tlatlatzin',nameEs:'Tlatlatzin',icon:'🌪',element:'thunder',type:'MAG',hp:100,atk:0,mag:16,def:8,res:7,np:28,npCost:13,ability:'Static Burst',abilityEs:'Estallido Estático',ad:'0.55×MAG, 4 hits to random enemies + {{st:paralyze}} ×1 each target',adEs:'0.55×MAG, 4 golpes a enemigos al azar + {{st:paralyze}} ×1 a cada objetivo',acd:11,fv:4},
   {id:'tt5',name:'Mountain Thunder',nameEs:'Trueno de la Montaña',icon:'⛰',element:'thunder',type:'PHYS',hp:135,atk:18,mag:0,def:13,res:9,np:28,npCost:12,ability:'Seismic Bolt',abilityEs:'Rayo Sísmico',ad:'1.6×ATK to 1 target + {{st:paralyze}} ×1',adEs:'1.6×ATQ a 1 enemigo + {{st:paralyze}} ×1',acd:12,fv:5},
 ];
 // Balanced capturable versions of minibosses (between regular unit and god strength)
@@ -12770,7 +12770,7 @@ const AMOX_LORE={
   "tt1":{en:"A serpent of living lightning that strikes from the storm clouds caught between the peaks. Its fangs crackle with heat, and anything it bites is left scorched. The people of the valleys once took its flashes as omens, and they were not wrong.",es:"Una serpiente de relámpago vivo que ataca desde las nubes de tormenta atrapadas entre los picos. Sus colmillos chisporrotean de calor, y lo que muerde queda chamuscado. La gente de los valles tomaba sus destellos como presagios, y no se equivocaba."},
   "tt2":{en:"The spirit of an ancestor who was struck by lightning on the mountain and became part of the storm. It watches over the souls of its descendants as they cross, wrapping them in a crackling shield and restoring them with a single flash.",es:"El espíritu de un ancestro al que le cayó un rayo en la montaña y se volvió parte de la tormenta. Vela por las almas de sus descendientes mientras cruzan, envolviéndolas en un escudo chisporroteante y restaurándolas con un solo destello."},
   "tt3":{en:"A bat charged with static that roosts in the high caves and drops onto anything warm. Its bite is shallow, but its teeth carry a sickness that spreads quickly. Colonies of them light up the inside of the mountains when they fly.",es:"Un murciélago cargado de estática que anida en las cuevas altas y se deja caer sobre todo lo que tenga calor. Su mordida es superficial, pero sus dientes llevan una enfermedad que se esparce rápido. Las colonias iluminan el interior de las montañas cuando vuelan."},
-  "tt4":{en:"A whirling storm that lives where the peaks scrape the sky. It cracks the air apart with bolts that fall wherever they please, leaving everything they touch twitching and stunned. Travelers caught in the open between the mountains rarely see it coming.",es:"Una tormenta giratoria que vive donde los picos raspan el cielo. Parte el aire con rayos que caen donde quieren, y deja todo lo que tocan temblando y aturdido. Los viajeros atrapados al descubierto entre las montañas rara vez la ven venir."},
+  "tt4":{en:"A whirling storm that lives where the peaks scrape the sky, named with the old word for lightning striking. It cracks the air apart with bolts that fall wherever they please, leaving everything they touch twitching and stunned. Travelers caught in the open between the mountains rarely see it coming.",es:"Una tormenta giratoria que vive donde los picos raspan el cielo, nombrada con la antigua palabra para la caída del rayo. Parte el aire con rayos que caen donde quieren, y deja todo lo que tocan temblando y aturdido. Los viajeros atrapados al descubierto entre las montañas rara vez la ven venir."},
   "tt5":{en:"The thunder that rolls between the mountains when they collide, given a body of storm and stone. Its blow lands with the weight of a peak falling, and the shock of it leaves its target frozen in place.",es:"El trueno que retumba entre las montañas cuando chocan, con un cuerpo de tormenta y piedra. Su golpe cae con el peso de un pico derrumbándose, y la sacudida deja paralizado a su objetivo."},
   "ce1":{en:"A spirit that dances among the thorny plants of the high slopes, whirling its vines like whips. It once danced at the festivals of the earth gods, and it still moves to a rhythm no one else can hear. Its thorns are venomous.",es:"Un espíritu que danza entre las plantas espinosas de las laderas altas, girando sus lianas como látigos. Alguna vez bailó en las fiestas de los dioses de la tierra, y aún se mueve a un ritmo que nadie más percibe. Sus espinas son venenosas."},
   "ce2":{en:"A tiny sprite made of drifting pollen, the kind that rises from the mountain meadows in spring. It is harmless on its own, but when it bursts, its spores enrage everything around it, and its allies fight harder for the rest of the battle.",es:"Un pequeño duende hecho de polen a la deriva, del que se eleva de los prados de montaña en primavera. Por sí solo es inofensivo, pero cuando revienta, sus esporas enardecen todo a su alrededor, y sus aliados pelean con más fuerza el resto de la batalla."},
