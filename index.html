@@ -28,7 +28,18 @@
 (function(){var h=document.documentElement;function chk(){var f=null;try{f=localStorage.getItem('teotlan_phone');}catch(e){}
 var coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);var sw=Math.min(screen.width||9999,screen.height||9999);
 var on=f==='1'?true:f==='0'?false:(coarse&&sw<=500);if(h._phoneOn===undefined)h._phoneOn=on;on=h._phoneOn;/* v1906: decided once at boot -- a phone's screen never changes size, and re-testing on every resize dropped the class mid-game when a browser resized the viewport */h.classList.toggle('phone',on);h.classList.toggle('phone-land',on&&window.innerWidth>window.innerHeight);}
-chk();window.addEventListener('resize',chk);window.addEventListener('orientationchange',function(){setTimeout(chk,120);});window.isPhone=function(){return h.classList.contains('phone');};})();</script> <!-- v1646 [Genaro: iPad gen7 for GCMX]: without this iOS lays out at a fake 980px width and shrinks everything -->
+chk();window.addEventListener('resize',chk);window.addEventListener('orientationchange',function(){setTimeout(chk,120);});window.isPhone=function(){return h.classList.contains('phone');};
+/* v1990 [Genaro: tablet play]: html.tablet = a touch tablet (iPad, Android tablet), decided once at boot. iPads call themselves
+   "Macintosh", so maxTouchPoints is what tells them apart from a Mac, and it stays true with a keyboard and trackpad attached.
+   html.tablet-app = opened from the Home Screen icon; html.tablet-fs = Safari fullscreen, where iPadOS draws its own X over the top-left corner. */
+var ios=/iPad|Macintosh/.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)>1;
+var tab=!h.classList.contains('phone')&&(ios||(coarseTab()&&Math.min(screen.width||0,screen.height||0)>500));
+function coarseTab(){return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
+window.isTab=function(){return tab;};window.isTabApp=function(){return tab&&ios&&navigator.standalone===true;};
+if(tab){h.classList.add('tablet');if(window.isTabApp())h.classList.add('tablet-app');
+var fs=function(){h.classList.toggle('tablet-fs',ios&&!!(document.fullscreenElement||document.webkitFullscreenElement));};
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,fs);});}
+})();</script> <!-- v1646 [Genaro: iPad gen7 for GCMX]: without this iOS lays out at a fake 980px width and shrinks everything -->
 
 <style>
 /* v1187: touch-action:manipulation removes iOS Safari's ~350ms wait between touchend and
@@ -2364,7 +2375,9 @@ body.fx-min .mm-nav{transition:none}
 /* v1194: the marker stands in the gap to the LEFT of the medallion, facing it -- the two sprites
    square up rather than being drawn on top of one another. */
 .mm-marker{position:absolute;z-index:3;pointer-events:none; /* v1618: stands in the gap ABOVE the medallion and walks down */
-  transition:top .85s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 5px rgba(212,175,55,.55))}
+  /* v1991 [Genaro: on the iPad the god only showed through the road line while travelling]: animating 'top' left iPadOS to repaint
+     the old and new spots, and it repainted only the growing line. The god now moves as its own layer, so nothing needs repainting. */
+  transition:transform .85s cubic-bezier(.4,0,.2,1);will-change:transform;transform:translate3d(0,0,0);filter:drop-shadow(0 0 5px rgba(212,175,55,.55))}
 .mm-marker img,.mm-marker span{display:block;width:100%;height:auto}
 /* Minimal FX and prefers-reduced-motion drop both the glide and the road fill to an instant. */
 body.fx-min .mm-marker,body.fx-min .mm-line-lit{transition:none}
@@ -3538,7 +3551,7 @@ const NO_TRANSLATE=new Set([
   'Xiuhtecuhtli','Opochtli','Mayahuel','Tlazolteotl','Xochiquetzal','Huitzilopochtli',
   'Toci','Patecatl','Cihuacoatl','Xbalanque','Mictlantecuhtli',
   'Cocijo','Camazotz','Tlaltecuhtli', /* v1615 audit */
-  'Xiuhnel','Mimich','Xochitonal','Quinametzin','Ometochtli','Mictlampehecatl','Ocetekuani','Tzinacan','Tecamatl',
+  'Xiuhnel','Mimich','Xochitonal','Quinametzin','Ometochtli','Mictlampehecatl','Ocetekuani','Tzinacan','Tecamatl','Tlatlatzin',
   'Teotlan','Mictlan','Teotl','Chimalli','Tecpatl','Octli','Macuahuitl','Tonalli','Tlaloque',
   'MAG','DEF','RES','CRIT',   // v1207: HP/TP/ATK now translate (PV/PT/ATQ)
   'Minacachalli',             // v1221: Nahuatl offering names keep their spelling
@@ -3761,7 +3774,7 @@ Object.assign(T_EN,{
   'ui.trite.d.capt':'Your first capture each battle restores {v}% HP and TP to the party (total {tot}%)','ui.trite.d.ichca':'Your Battle Codex starts each battle with Chimalli worth {v}% max HP (total {tot}%)',
   'ui.trite.d.harvest':"After each battle, gain Flowers equal to {v}% of the defeated enemies' Flower value (total {tot}%)",'ui.trite.d.ticitl':'+{v}% healing for your party (total +{tot}%)','ui.trite.d.edge':'+{v}% strike damage for your party (total +{tot}%)','ui.trite.b.cdmg':'Jaguar Fang','ui.trite.b.thorn':'Nopal Spines','ui.trite.b.curse':"Nahualli's Curse",'ui.trite.b.echo':'Mountain Echo',
   'ui.trite.d.cdmg':'+{v}% critical hit damage (total +{tot}%)','ui.trite.d.thorn':'Enemies take back {v}% of the damage they deal to your allies (total {tot}%)',
-  'ui.trite.d.curse':'The first status effect each ally inflicts in a battle gets +1 stack','ui.trite.d.echo':"Your patron's first special each battle echoes for {v}% of its damage or healing (total {tot}%)",'ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.curse':'The first status effect each ally inflicts in a battle gets +1 stack','ui.trite.d.echo':"Every special your patron casts echoes with a second hit or heal worth {v}% of the first (total {tot}%)",'ui.trite.b.xiuh':'Xiuhmolpilli',
   'ui.trite.d.teyolia':'Battle Codex units heal {v}% max HP at the start of each round (total {tot}%)','ui.trite.d.tonalli':'Battle Codex units regain {v} TP at the start of each round (total {tot})',
   'ui.trite.d.warpath':'+{v}% Blood from battles (total +{tot}%)','ui.trite.d.pfavor':'+{v}% Cacao from battles (total +{tot}%)',
   'ui.trite.d.talon':'A unit that captures an enemy gains Chimalli equal to {v}% of its max HP (total {tot}%)','ui.trite.d.fury':'Slaying an enemy raises your combo by +{v} (total +{tot})',
@@ -4947,7 +4960,7 @@ Object.assign(T_ES,{
   'ui.trite.d.capt':'Tu primera captura de cada batalla restaura {v}% de PV y PT al grupo (total {tot}%)','ui.trite.d.ichca':'Tu C\u00f3dice de Batalla empieza cada batalla con Chimalli por {v}% de sus PV m\u00e1x. (total {tot}%)',
   'ui.trite.d.harvest':'Tras cada batalla, ganas Flores por {v}% del valor en Flores de los enemigos vencidos (total {tot}%)','ui.trite.d.ticitl':'+{v}% de curaci\u00f3n para tu grupo (total +{tot}%)','ui.trite.d.edge':'+{v}% de da\u00f1o de golpe para tu grupo (total +{tot}%)','ui.trite.b.cdmg':'Colmillo de Jaguar','ui.trite.b.thorn':'Espinas de Nopal','ui.trite.b.curse':'Maldici\u00f3n del Nahualli','ui.trite.b.echo':'Eco de la Monta\u00f1a',
   'ui.trite.d.cdmg':'+{v}% de da\u00f1o cr\u00edtico (total +{tot}%)','ui.trite.d.thorn':'Los enemigos reciben de vuelta {v}% del da\u00f1o que hacen a tus aliados (total {tot}%)',
-  'ui.trite.d.curse':'El primer estado que cada aliado inflige en una batalla suma +1 carga','ui.trite.d.echo':'El primer especial de tu patr\u00f3n en cada batalla resuena con {v}% de su da\u00f1o o curaci\u00f3n (total {tot}%)','ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.curse':'El primer estado que cada aliado inflige en una batalla suma +1 carga','ui.trite.d.echo':'Cada especial de tu patr\u00f3n resuena con un segundo golpe o curaci\u00f3n por {v}% del primero (total {tot}%)','ui.trite.b.xiuh':'Xiuhmolpilli',
   'ui.trite.d.teyolia':'Las unidades del C\u00f3dice de Batalla curan {v}% de PV m\u00e1x. al inicio de cada ronda (total {tot}%)','ui.trite.d.tonalli':'Las unidades del C\u00f3dice de Batalla recuperan {v} PT al inicio de cada ronda (total {tot})',
   'ui.trite.d.warpath':'+{v}% de Sangre de las batallas (total +{tot}%)','ui.trite.d.pfavor':'+{v}% de Cacao de las batallas (total +{tot}%)',
   'ui.trite.d.talon':'Una unidad que captura a un enemigo gana Chimalli igual al {v}% de su PV m\u00e1x. (total {tot}%)','ui.trite.d.fury':'Abatir a un enemigo sube tu combo +{v} (total +{tot})',
@@ -8593,6 +8606,11 @@ function getRecordedVassals(){
   return [];
 }
 function setRecordedVassals(arr){V['tlacuilo_vassals']=JSON.stringify(arr);if(V['tlacuilo_vassal'])delete V['tlacuilo_vassal'];saveV();}
+/* v1989 [Genaro]: the Tlacuilo shows each unit's pixel art instead of its emoji. The slot has a fixed size, so sprites with
+   their own scale stay aligned; a unit without art keeps its icon. Saved records carry only the species id. */
+function tlacArt(u,px){const o=Object.assign({},u,{baseId:u.baseId||u.id}),h=unitIconHtml(o,px);return '<span class="tlac-art" style="display:inline-flex;align-items:center;justify-content:center;flex:none;width:'+px+'px;height:'+px+'px;vertical-align:middle">'
+  +(/<img/.test(h)?h:unitIconHtml(o,Math.round(px*.6))).replace(/style="/,'style="max-width:100%;max-height:100%;object-fit:contain;')+'</span>';}
+function tlacRow(cu,k,right){return '<span style="display:flex;align-items:center;gap:10px">'+tlacArt(cu,48)+'<span><strong>'+cu.name+'</strong> <span style="font-size:10px;color:var(--td)">'+lvAb()+getLevel(k)+'</span></span>'+(right?'<span style="margin-left:auto;white-space:nowrap">'+right+'</span>':'')+'</span>';}
 function renderTlacuiloServices(){
   var el=document.getElementById('tlacuilo-services');if(!el)return;
   if(!POCHTECA_TEST_FREE&&!(getDTEffects().tlacuiloUnlocked)){el.innerHTML='';return;} // Codex Services DT node gates the Tlacuilo
@@ -8604,16 +8622,16 @@ function renderTlacuiloServices(){
   var h='<div style="border-top:1px solid var(--br);padding-top:12px"><p style="font-size:11px;color:#d4af37;margin-bottom:.6rem">'+t('ui.tlac.offers')+'</p>';
   if(G._tlacuiloPicker==='record'){
     h+='<div style="font-size:12px;color:var(--am);margin-bottom:.5rem">'+t('ui.tlac.recordWhich',{lv:lvAb()+'1'})+'</div>';
-    av.forEach(function(cu){var k=capKey(cu);h+='<button class="btn" style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px" onclick="doTlacuiloRecord(\''+k+'\')">'+cu.icon+' <strong>'+cu.name+'</strong> <span style="font-size:10px;color:var(--td)">'+lvAb()+getLevel(k)+'</span></button>';});
+    av.forEach(function(cu){var k=capKey(cu);h+='<button class="btn" style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px" onclick="doTlacuiloRecord(\''+k+'\')">'+tlacRow(cu,k)+'</button>';});
     h+='<button class="btn" style="width:100%;font-size:11px;opacity:.7" onclick="G._tlacuiloPicker=null;renderPochteca()">'+t('ui.tlac.back')+'</button>';
   } else if(G._tlacuiloPicker==='clone'){
     h+='<div style="font-size:12px;color:var(--am);margin-bottom:.5rem">'+t('ui.tlac.cloneWhich')+'<br><span style="color:var(--td);font-size:11px">'+t('ui.tlac.noMiniClone')+'</span></div>';
     cloneAv.forEach(function(cu){var k=capKey(cu);var lv=getLevel(k);var price=lv*50;var can=(G.res.cacao||0)>=price;
-      h+='<button class="btn btn-ca" '+(can?'':'disabled')+' style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px'+(can?'':';opacity:.4')+'" onclick="doTlacuiloClone(\''+k+'\')">'+cu.icon+' <strong>'+cu.name+'</strong> <span style="font-size:10px;color:var(--td)">'+lvAb()+lv+'</span> <span style="float:right"><svg class="tl tl-cacao"><use href="#tl-cacao"/></svg> '+price+'</span></button>';});
+      h+='<button class="btn btn-ca" '+(can?'':'disabled')+' style="width:100%;margin-bottom:5px;text-align:left;padding:7px 11px'+(can?'':';opacity:.4')+'" onclick="doTlacuiloClone(\''+k+'\')">'+tlacRow(cu,k,'<svg class="tl tl-cacao"><use href="#tl-cacao"/></svg> '+price)+'</button>';});
     h+='<button class="btn" style="width:100%;font-size:11px;opacity:.7" onclick="G._tlacuiloPicker=null;renderPochteca()">'+t('ui.tlac.back')+'</button>';
   } else {
     var recCount=recorded.length;var nextCost=RECORD_COSTS[recCount]||0;
-    var recNote=recCount?(t('ui.tlac.recorded',{list:recorded.map(function(r){return r.icon+' '+r.name;}).join(', ')})+(recCount<3?(' — '+t((3-recCount)>1?'ui.tlac.slotsLeft':'ui.tlac.slotLeft',{n:3-recCount})):' '+t('ui.tlac.full'))):t('ui.tlac.carries',{lv:lvAb()+'1'}); /* v1422: ES */
+    var recNote=recCount?(t('ui.tlac.recorded',{list:recorded.map(function(r){return tlacArt(r,24)+' '+r.name;}).join(', ')})+(recCount<3?(' — '+t((3-recCount)>1?'ui.tlac.slotsLeft':'ui.tlac.slotLeft',{n:3-recCount})):' '+t('ui.tlac.full'))):t('ui.tlac.carries',{lv:lvAb()+'1'}); /* v1422: ES */
     var recDis=(recCount>=3)||(G.res.cacao<nextCost)||!av.length;
     var recLbl=recCount>=3?t('ui.tlac.all3'):(!av.length?t('ui.tlac.noVassals'):(G.res.cacao<nextCost?t('ui.tlac.needCacao',{n:nextCost}):t('ui.tlac.recordBtn')));
     h+='<div style="background:var(--bm);border:1px solid var(--br);border-radius:10px;padding:10px;margin-bottom:8px">'
@@ -8641,7 +8659,7 @@ function doTlacuiloRecord(k){
   G.deplSel=(G.deplSel||[]).filter(function(x){return x!==k;});
   rec.push({id:cu.baseId||cu.id,name:cu.name,icon:cu.icon,element:cu.element,type:cu.type});
   setRecordedVassals(rec);
-  notify(t('ui.msg.recorded',{icon:cu.icon,name:cu.name}),'#d4af37');
+  notify(t('ui.msg.recorded',{icon:tlacArt(cu,28),name:cu.name}),'#d4af37');
   G._tlacuiloPicker=null;renderPochteca();renderRes('rb-shop');if(typeof renderAltar==='function')renderAltar();
 }
 /* v890: a captured mini-boss has isMiniBoss explicitly set to FALSE on its roster entry (the
@@ -8692,7 +8710,7 @@ function doTlacuiloClone(k){
   G.levels[cloneCapId]=lv;markJoin(cloneCapId,joinLvOf(k)); /* v1466: clone inherits source join level */
   if(G.surge&&G.surge[k]){try{G.surge[cloneCapId]=JSON.parse(JSON.stringify(G.surge[k]));}catch(e){if(typeof ensureSurge==='function')ensureSurge(cloneCapId);}}else if(typeof ensureSurge==='function'){ensureSurge(cloneCapId);}
   if(!G.deplSel.includes(cloneCapId)&&G.deplSel.length<getMaxAllies())G.deplSel.push(cloneCapId);
-  notify(t('ui.msg.cloned',{icon:cu.icon,name:cu.name,lv:lv}),'#c0e060');
+  notify(t('ui.msg.cloned',{icon:tlacArt(cu,28),name:cu.name,lv:lv}),'#c0e060');
   G._tlacuiloPicker=null;renderPochteca();renderRes('rb-shop');if(typeof renderAltar==='function')renderAltar();
 }
 function getDTEffects(){
@@ -9336,7 +9354,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v1986'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v1994'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -9555,7 +9573,7 @@ const AUDIO_UI_ON=true; /* v1880: on -- Eduardo's first music + UI sounds are in
    (iPhone Safari), every fullscreen button hides itself. Esc / the browser's own exit also works;
    fullscreenchange keeps the buttons in sync either way. */
 const FS_SVG='<svg class="fs-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h4v1h-4zM12 0h4v1h-4zM0 1h2v1h-2zM14 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM0 14h2v1h-2zM14 14h2v1h-2zM0 15h4v1h-4zM12 15h4v1h-4z"/></svg>'; /* v1861 [Genaro]: 16x16 pixel icon from his Fullscreen.png */
-function fsSupported(){const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
+function fsSupported(){if(window.isTabApp&&isTabApp())return false; /* v1990: the Home Screen app already fills the screen; fullscreen there would only bring the X back */const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
 function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
 function toggleFullscreen(){
   const d=document,e=d.documentElement;
@@ -9956,7 +9974,7 @@ function showMictlanMap(nextFn){
     if(!instant){marker.style.transitionDuration=(glide/1000)+'s';lit.style.transitionDuration=(glide/1000)+'s';}
     let gDone=false;
     const gTo=function(smooth){
-      marker.style.top=mictlanMarkY(here)+'px';
+      marker.style.transform='translate3d(0,'+(mictlanMarkY(here)-mictlanMarkY(from))+'px,0)'; /* v1991: was top */
       lit.style.height=Math.max(0,mictlanNodeY(here)-y0)+'px';
       mictlanScrollTo(scroll,here,smooth);};
     const gEnd=function(){if(gDone)return;gDone=true;release();syncMore();};
@@ -10403,7 +10421,7 @@ function buildMixcoatlFight(){
     maxNP,currentNP:maxNP,npCost:23,
     poisonStacks:0,burnStacks:0,defBuff:0,armor:0,slowStacks:0,woundStacks:0,lethargyStacks:0,atkBuffStacks:0,atkBuffRounds:0,defBuffStacks:0,defBuffRounds:0,
     _raged:false,enemyLevel:lv,fv:0};
-  // Escorts: tt1 Thunder Serpent, tt2 Storm Ancestor (healer), tt3 Tzinacan, tt4 Peak Splitter
+  // Escorts: tt1 Thunder Serpent, tt2 Storm Ancestor (healer), tt3 Tzinacan, tt4 Tlatlatzin
   const escortIds=['tt1','tt2','tt3','tt4'];
   const allCaps=[...MICTLAN_CAPS,...TEPEME_CAPS];
   const escorts=escortIds.map((id,i)=>{const cu=allCaps.find(c=>c.id===id);return cu?mkEnemy(cu,i,1.1,lv):null;}).filter(Boolean);
@@ -10472,7 +10490,7 @@ const TEPEME_CAPS=[
   {id:'tt1',name:'Thunder Serpent',nameEs:'Serpiente de Trueno',icon:'⚡',element:'thunder',type:'PHYS',hp:95,atk:22,mag:0,def:7,res:6,np:22,npCost:12,ability:'Lightning Fang',abilityEs:'Colmillo de Relámpago',ad:'1.4×ATK to 1 target + {{st:burn}} ×1',adEs:'1.4×ATQ a 1 enemigo + {{st:burn}} ×1',acd:9,fv:4},
   {id:'tt2',name:'Storm Ancestor',nameEs:'Ancestro de Tormenta',icon:'🌩',element:'thunder',type:'MAG',hp:105,atk:0,mag:15,def:9,res:8,np:28,npCost:25,ability:'Ancestral Storm',abilityEs:'Tormenta Ancestral',ad:'Heal 1 ally 43% + 4% max-HP Chimalli',adEs:'Cura 43% a 1 aliado + Chimalli por 4% de PV máx.',acd:11,fv:4},
   {id:'tt3',name:'Tzinacan',nameEs:'Tzinacan',icon:'🦇',element:'thunder',type:'PHYS',hp:85,atk:20,mag:0,def:6,res:5,np:22,npCost:10,ability:'Electro Bite',abilityEs:'Mordida Eléctrica',ad:'1.4×ATK to 1 target + {{st:poison}} ×2',adEs:'1.4×ATQ a 1 enemigo + {{st:poison}} ×2',acd:9,fv:4},
-  {id:'tt4',name:'Peak Splitter',nameEs:'Rompecumbres',icon:'🌪',element:'thunder',type:'MAG',hp:100,atk:0,mag:16,def:8,res:7,np:28,npCost:13,ability:'Static Burst',abilityEs:'Estallido Estático',ad:'0.55×MAG, 4 hits to random enemies + {{st:paralyze}} ×1 each target',adEs:'0.55×MAG, 4 golpes a enemigos al azar + {{st:paralyze}} ×1 a cada objetivo',acd:11,fv:4},
+  {id:'tt4',name:'Tlatlatzin',nameEs:'Tlatlatzin',icon:'🌪',element:'thunder',type:'MAG',hp:100,atk:0,mag:16,def:8,res:7,np:28,npCost:13,ability:'Static Burst',abilityEs:'Estallido Estático',ad:'0.55×MAG, 4 hits to random enemies + {{st:paralyze}} ×1 each target',adEs:'0.55×MAG, 4 golpes a enemigos al azar + {{st:paralyze}} ×1 a cada objetivo',acd:11,fv:4},
   {id:'tt5',name:'Mountain Thunder',nameEs:'Trueno de la Montaña',icon:'⛰',element:'thunder',type:'PHYS',hp:135,atk:18,mag:0,def:13,res:9,np:28,npCost:12,ability:'Seismic Bolt',abilityEs:'Rayo Sísmico',ad:'1.6×ATK to 1 target + {{st:paralyze}} ×1',adEs:'1.6×ATQ a 1 enemigo + {{st:paralyze}} ×1',acd:12,fv:5},
 ];
 // Balanced capturable versions of minibosses (between regular unit and god strength)
@@ -11745,7 +11763,7 @@ function cxBossLayout(er){
   const esc=cards.filter(c=>!bigs.includes(c));
   /* v1363: as many escort columns as the page width allows (one row for typical fights), so the boss
      codex is only as tall as the boss card. ~156px per escort column, ~270px for boss + divider. */
-  const _w=cxErWidth(er);
+  const _w=cxErWidth(er)/(er._tabZ||1); /* v1990: tablets scale the cards (tabFit), so the row holds more or fewer of them */
   const _bw=bigs.length*(grp?196:250)+20;
   /* v1657 [Genaro: iPad landscape -- L4/L7 bosses with 5 escorts wrapped to two rows and the codex ran ~170px past the
      screen]: escort cards are ~126px + gap, so on short touch landscape screens the column budget is 136px, which fits
@@ -12739,7 +12757,7 @@ const AMOX_LORE={
   "tt1":{en:"A serpent of living lightning that strikes from the storm clouds caught between the peaks. Its fangs crackle with heat, and anything it bites is left scorched. The people of the valleys once took its flashes as omens, and they were not wrong.",es:"Una serpiente de relámpago vivo que ataca desde las nubes de tormenta atrapadas entre los picos. Sus colmillos chisporrotean de calor, y lo que muerde queda chamuscado. La gente de los valles tomaba sus destellos como presagios, y no se equivocaba."},
   "tt2":{en:"The spirit of an ancestor who was struck by lightning on the mountain and became part of the storm. It watches over the souls of its descendants as they cross, wrapping them in a crackling shield and restoring them with a single flash.",es:"El espíritu de un ancestro al que le cayó un rayo en la montaña y se volvió parte de la tormenta. Vela por las almas de sus descendientes mientras cruzan, envolviéndolas en un escudo chisporroteante y restaurándolas con un solo destello."},
   "tt3":{en:"A bat charged with static that roosts in the high caves and drops onto anything warm. Its bite is shallow, but its teeth carry a sickness that spreads quickly. Colonies of them light up the inside of the mountains when they fly.",es:"Un murciélago cargado de estática que anida en las cuevas altas y se deja caer sobre todo lo que tenga calor. Su mordida es superficial, pero sus dientes llevan una enfermedad que se esparce rápido. Las colonias iluminan el interior de las montañas cuando vuelan."},
-  "tt4":{en:"A whirling storm that lives where the peaks scrape the sky. It cracks the air apart with bolts that fall wherever they please, leaving everything they touch twitching and stunned. Travelers caught in the open between the mountains rarely see it coming.",es:"Una tormenta giratoria que vive donde los picos raspan el cielo. Parte el aire con rayos que caen donde quieren, y deja todo lo que tocan temblando y aturdido. Los viajeros atrapados al descubierto entre las montañas rara vez la ven venir."},
+  "tt4":{en:"A storm cloud with the heads of serpents that lives where the peaks scrape the sky, named with the old word for lightning striking. It cracks the air apart with bolts that fall wherever they please, leaving everything they touch twitching and stunned. Travelers caught in the open between the mountains rarely see it coming.",es:"Una nube de tormenta con cabezas de serpiente que vive donde los picos raspan el cielo, nombrada con la antigua palabra para la caída del rayo. Parte el aire con rayos que caen donde quieren, y deja todo lo que tocan temblando y aturdido. Los viajeros atrapados al descubierto entre las montañas rara vez la ven venir."},
   "tt5":{en:"The thunder that rolls between the mountains when they collide, given a body of storm and stone. Its blow lands with the weight of a peak falling, and the shock of it leaves its target frozen in place.",es:"El trueno que retumba entre las montañas cuando chocan, con un cuerpo de tormenta y piedra. Su golpe cae con el peso de un pico derrumbándose, y la sacudida deja paralizado a su objetivo."},
   "ce1":{en:"A spirit that dances among the thorny plants of the high slopes, whirling its vines like whips. It once danced at the festivals of the earth gods, and it still moves to a rhythm no one else can hear. Its thorns are venomous.",es:"Un espíritu que danza entre las plantas espinosas de las laderas altas, girando sus lianas como látigos. Alguna vez bailó en las fiestas de los dioses de la tierra, y aún se mueve a un ritmo que nadie más percibe. Sus espinas son venenosas."},
   "ce2":{en:"A tiny sprite made of drifting pollen, the kind that rises from the mountain meadows in spring. It is harmless on its own, but when it bursts, its spores enrage everything around it, and its allies fight harder for the rest of the battle.",es:"Un pequeño duende hecho de polen a la deriva, del que se eleva de los prados de montaña en primavera. Por sí solo es inofensivo, pero cuando revienta, sus esporas enardecen todo a su alrededor, y sus aliados pelean con más fuerza el resto de la batalla."},
@@ -13756,7 +13774,7 @@ const RUN_SKIP=new Set(['units','enemies','log','battlePhase','roundNum','roundQ
   '_tecpatlSeen','_contFn','currentEvent','_xochipilliEventFight','_slowedUnits','selectedActorId',
   'pendingAction','captureTargets','captureQueue','capActive','_capturePending','_actingEnemy',
   '_actingAllyElem','_actingAllyLethSpec','_cipactliRound', /* v1012 */
-  '_perkAlly','_stormPaid','_tribPaid', /* v1753 · v1758 */
+  '_perkAlly','_riteEchoRec','_stormPaid','_tribPaid', /* v1753 · v1758 · v1988 */
   '_targetedAllyId','_taRec','_taPred','_taPreview','_enemyWillSpecial','_aoePrePick', /* v1401 */'_animQueue','_unitStates','captureProcessed','spoils',
   'sacSelected','chosenDifficulty','dte','aoeSelected','aoeCap',
   '_paraRolled']); /* v951: holds a nested Set -- see selectActor. Round-scoped, so nothing is lost by skipping it. */
@@ -15981,6 +15999,13 @@ const GOD_PORTRAITS={
   /* v1973: Layer 2 Earth completed -- Tecamatl, Fissure Bloom (Genaro) */
   te4:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABZUlEQVR4nN2UQU6DQBSGfyauuUG7IW20O9IbwMKYQGJ6Aa7g3kt04wF6AxO70aR4goaki1ZJ2OjehQfguZoEEZiZN5Og/psJMPB9vHkzwH/LZjGj0eChAH08LykUIF0R4QLcBUvvfIQCSglrgVCAJOzmdmb8vpMK2IQtoLvGqnksgWbZVXNV8zyuwG63xEP+qZybRj7ieI+i7mb93R4YVaCo4cXxHmnkjyPgMmwBV1WwqoBKQrUDrAWGJHTgTgRswz6IOO91VeOMA8/mAYcPlBW1JYwFZKLFxbfr4uWV9R22QBt+9ZTjcjrB49t777ieTuxhoQCtzwM6rBI6rBKS/aA7tuNsF8i1VY3tGC9BUcNDWRHwsw84se6BzXWC7H6r3JbOKtAnMZT8eOrcgkYCzSbK5oF2+fPjafD54EnYhsqo4E3opqwA9C9B500JNoE2wRI6BO4VsDlqVX+rJSAlWAaG8F+RL/spoyQX/XkMAAAAAElFTkSuQmCC'},
   te5:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACe0lEQVR4nLVXvWrjQBD+dKRP5yaB6AmEgl9gXQTOlSCNX8GgzmUe4B4gYPAruDGocrgU3jJNiNATOJBc4eYeYa84zTJaza5W+RkQWs3szPftzsxKAr5IFGDoLo2/VRRgTAtmPONvBw9dIQJnocAaSIbAD+14JtgPgi4oiuUuZuv4vN/7hTmtVp27GpMGJeQu5OgGJxJ08cVEg4/NoRtcMTJBwKGV8GtMJSvApGXeW33I90wDyaydcLdfIH+8QH3zbu+z+RYAoFlBqoECPZY51Lo2L9MJAOD6+eQl3QmiAHO3X9jnX/NtDxgAXqYTXD+fOjayH8scAPD36Y8FD5HttKEGEsy3pvPMgtOKYoRWHQL3inJySbrz6cScTydiTrmPZKc5ru6HNFEDSbqu/+fScRraUvKXwA8eEl5RbFVpmfd2RZrnixN7NHtJ+Aj4wBVrwdNqZVvanSemgAcYU3jc91jmoI6ob96tzU2DSICACZxaCkCnLggoXdc276QDgHRdAwDyxwvrP0O3RrzFpDx5coNzAi44J8XfjJzEqB4lUgTChbrGBee+B4zYgSEiEgkfOPdzbR8iEEOCxEeGRPwiUpF9+vB2hZ+Xrz0diiv7vKyqXixOqkdAAeY2y0TAXdOAbLumsYDLqsKmKDioHZN+WVXWF01jU+E9ByTwTVFg1zR2zANzUAC4zbKOnnxdiSLAATdF0VktBZZIEBFJT+L9KnbFDcJJDIGFSIhvLV8NcOHbGTPf9dUtdvQOuDIWlINz6dWABhKaRAU3FGRIz2NpINGx7wLNznLefro9991d8KWF9PoTB5/4g6EAc59l5j7LvDZX/+UiEeO2If9/nLrfY/xS8ZkAAAAASUVORK5CYII='},
+  /* v1992: Layer 2 Thunder -- Thunder Serpent, Storm Ancestor, Tzinacan (Genaro) */
+  tt1:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE5ElEQVR42rWXa2wUVRTHf3fukvCwixjEoEQ/bYUowbgQaUADsUZKC5TSYoFxYcGICCgQsJgoAVFDFSQSEEogQLOhQtuttEAtD9/4ADYhvjA0avxgaqQfeBtJ2eOH3ZnO7O4sW4I3mQ8zc+79/8//nHvOvZDjiHeEJd4Rltttm3Hyrf7PFdhpo7IZGIN3ZfxvBpQLJNIuqifOOddVPZ1gBpQ0lrZwtWA1AH3OVFNRV5g2N5VUvCMsmRxSPQmPGVASLWlCtEa05tpjqwDo/f27iPbx70NLAej16zZmbB9FLiqpnoDXVgft977frgGtuTbqtQSJHzcg2ocYmusPLqLX79sRrem6fx76rwizNg7LSEblEnszoKSpcC8kPRft4+rYtfQ9uRbR2vVdDM31oYvp9VuN/a9rSBjj772gEsua6/NtEp5JaJGwPPcfWWZLjwWmNeXRYtfcfXNOpNglnhv3zsY4X5cbAafnBx7fCdrHxaJN5B1bbi9admhaRkmdO6TuhVg3gfvm2ATid88gVBUj0i7Kl22LNRfUoEQQSXy6XLgegDs+fxWAxtIWRGvMxolikXCR2Ra019JLfgItxAfNxDhfh0k+AL5U8MPD1tnvF0q3A9D/0EL8rS9zqeh98o6voOxIOdGSKEgcxPBU0CJjBpQggpJ4mo3hBd45px4KhkPBcC4Wb0GJ4G9bytQjlTRN2A8i9tNQ3ppWnNJG0tYKgzV8TrYmK+1FBu5eRyf1ANzZsgCMOKWfzKapcK8LXEkcEYP66W2Y+58Wz/1uhVLioAw3gdr8oITOxVSkXVRtfjJuZ1cyoGFLMpuFKV+ESdSBDYk8+Gyla1GVJRROBZQINwbNgOogkbLTiRCEzsVUbX5QLCKhczFlTVKWt0D/w4vxty0l79hylAhlB8tcatRWBzOGItIuaubmEQnwe0wAQlWxdAWcu+DgIxttDyd//TzNY3YkgRLeln48nejEBhDh2ujVuZVTEXRHLWJoTIZ2E3CCHx62DtHaBp908sWk9FsB8Le+ZCtiKwT0/W4N5dGS7J3REYa0JMyUiAAtIzczoDFRTC6U1nCpaBOhqhhNT9XZJPudeJ3y5pKbt+UkuHgRyFTVrCxHhDubFyBaM4Uwzu+I3LSR1c0/ZdveGPwsIWcdyHSKMQNKDo14zy2bJHbDR+P2uJJvWstUT+/NgJIP530DInQ98BxdQ8LoP/e4FTAG71JOEnY3tEGSFS/pqXP7lbVWZgS3knnf7C9dcff9sZNZHzx882YUj450qTKgYS6TTi2kecwORGsuFm/Gf3QZon1MbXsmLXT1lcfSumLljtFpYfZ5yTZwd0X3ZCNRjAAuTN6aktVxokX1mFTYhBvKW23VrFOS1f1SsXzZkqdbamHS6UWJBapicmDsTkhWyMtPrifv01eIFjcmiWoQ4Z9HEx2z9w8bmB4Z55kjRrYjd+fWn0GEkjNLcLbbKV/Ns/PDf3QZl8e/w5Un3u6umiL0Of0WoapYVnBbgazHcK8t5tjTeceXI4bmyvg36XdiFYhQUT8hp5OxLzXzrWrYWfMLA+cPpfjsCnshJ1GTuenMxge5OuYNz3hndDZVdjOg5K7J1RLvCIuzsXjdem71CuY5zwyoNPBsE7xI5UrMyHYkcxl6XNOy2fZYHS/v/+/L6m2J6a2O/wAzxStC5ZxymAAAAABJRU5ErkJggg=='},
+  tt2:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD1ElEQVR42sVX72scRRh+Zm6mNCEhH6T+AYWVfDBq8YI5cLEVhXhQYj3S1ni9lOLVkoASSD/2sDX+4iqK1HjhtDTNEYNeSiM1FEREjpLSRAIGJLBS+geUQqGU7F4744fb2ezPZC+JdmC42X3n5nne93nn3RngCTcSd6KuUel+rhmC/G8sdY1KnoCn+wlttdE44Ddvi//MOdbM5Kmzh3Bz8U/0dL/YeDE5J91SREVlI7lIXO+nzh7y2L6ZnHMWniim5HunF4iuUXnu/ABaWwhad8P+JTj81lQkCbrdECrwiWJK1gxBCqPTaGslTt8IfFMCNUOQnr0UPXtpqPcTxZR0k1D2tlagZTeBVQcmf8hio4RtahsOD/aFShC1ZS9NZ1F/BORzlZ2VIA54trcTxwcqsKxtFiK1oN/7sOzWNSqzvZ2e/1eur24tB3SNSl2jMl9aRL606ID6yYSBV66v7kwdeGGgjPKpbkRFQNeorBmC+MEbHq/GqpSROr6cr8C06jDNOv6aOemx50uLAOCQC4I31vjuchacA4NvRydhZAQ4YxBCQAiBZw+XGmQsC6ZZR/lUt0Mi29vphNwNUjMEeTdXkT9eORa6/mx5n8zklwkN8/7g6Bw4T4Az1uicgbOEM95z4BPHe+V1zRBktrwvEPYHDyUulN/x1AL3vNAkZDzhA07YY+aMn3rlY7SlPgz1TAHUDEFOZCu4d1/CD57JL5MAAV2j8thHv4EzBsYZGEuAcbYOHhIVd8vkl4la2E2iMDrtkUfNCSShrlF54rM/YJq23nYSKv0tNTZtm22/f6Ow5QMKc4O///UtmFbdTj4GIaSTiOr5sRB4LBiElI59O6co5tc+CK7GMmBTZKLAx492ed4NzaxIPwmqJhcu/72uPV9PtqufH7THbv29ufD0q596vFXg80sG7ia7UN//HOaXDIwf7QpEhbr3PecMXw0n8e1ICowzVAqvYXiwDz8X+xz7wsVc6A7xg99NduH10xncKl3Br+dncWSsH7vSzwdIOP88M/CMo5OuUckZC2zNa1+82dDx0nHZnbvokcffOtoJOtoJBov9WDMB05JYs4L7nipQ1dXzhQ9eClRGL6F1Ce78MuJJsPklAx3tBNVC1QG/eq4K05SYXzLilWIVCfX809gbHpCF73OR2Z1OaqgWqjgy1u94fmAkg9+/nEU6qeHaPyvNHUjCPr9R72uGIEMzK0gnNQfcNCXWLIl0UsPQzIqHMItzBAs7AUWRcpGQ47aHLXb3gzd1L1Df/rg2RaKpQrSpBL6LyGa2OOV504tJ1IJP9LK6k+1fB6hn79cuDr0AAAAASUVORK5CYII='},
+  tt3:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC8ElEQVR42sVWvWobQRD+TlJxtkJACVjI3FrGJE2a2CAVgUCkdWXsTjidujyAkdPlFYQrP4CJihRBnY1IIVupT+QMBpUnYjmFQJGCiLGrbAplj73V7v2IkEyzuzM738zN3x7wn8kIu2ASysTz/eDckGUqnup+bAdMQpldcny8YmcL94NzwySUtY5X8XQ9iSd7A4+nu6+zkYgSpnQ9j3Q9r42KzJPvB1EqTr6KnS2UKzUAwEXzCADwYzqzy/nF5hF6GEfGTCxSONz4upXEsunnxaXUIsZ5npdNgl/M8M7FBZyI3QXlSs372i8fLCSTwPPXN3OyqF0QGgFdi7WOV7Hy8j0A4POnKl69+RbZqDICIngQgEkoU30p54XpyjYMEVTMswwkKt9dt/HdMPCYMd9qEaqNgs6GIQvkSufU645x+/Yrip2twJDaJQe5xsTnjNimso2UeBAvyQorD7Zx31iCXXVCh1bmZITyYSuwkzh+SieQaf9dGx9v75D++QIPs5eYDjeVa+ZkhL0Q49ousEsOioIT8uV9ABfNR7jRgFuEonzYUhaoOEPENKZUOeQDRXxYuFK5UoPVBFAAQKhvFaPn01XgaUdxup6HXXK8Yso1JnMPCzfU647R646VNZOu55FrTDzDdslRPlDKQcQVg/LIu2LmCPCsoK4fEWuqcGAuArygPKU/xSVTn7jes9snLhbFSYjFEfUNPxt2sZstoE9c9ImL3WwBZ8NuJF2eYq9QTULZVTXDRgBzh5tsBHh7+WwSykxCmY64XNZTrVfVDDMJZQnulSpsqvDZJQdLa9tYWtv25PzMq1zEUc0K0WYiyLCoJI5WVTuJPItQLab8QYbuH0/1LMv37q7bXgTC7oY99ZHJJJTtHJz6akHkxcXz2tAdbjJxlflxSdQLwpybAxvZS2NRo4tQQmVYt5fHMa9+1QSMghH7r1j3O8bPMxlYWHFxhzayl0as3PFBwwtu5+DUt+fyKHiR06xzImj/N4r4n9Fvoy0xlK0eus8AAAAASUVORK5CYII='},
+  /* v1994: Layer 2 Thunder completed -- Tlatlatzin, Mountain Thunder (Genaro) */
+  tt4:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADwklEQVR42s2WW4gbZRTHf3OxJRsSLM3W4lKEjS2dFaQg6D4UizIwCvvgi1i8PS2+KMUX2xeLwgoWEasiYl2kVkuliIgKYkqsN1C71QeFJKzd2NWVUrqlK5us6WRm8vmQzDRzn+2LHhi+yXcu//85c873BQZyGQT/gchB8JxuiJxuZCbj+q4ngWFbGaAEUgkkV9GYaJKVhOtXAinJLpiYiyUPG2zTDc9h7tBiJhJBvzibxkTTA3YT9hFwM29MNJGFw6Z3O2QBd33iyOZ0QyzsrNN6XAEgSNYj0KlWJK1eRquXuaFnsqFnsrT959QquIETidotSkdbRJFVhw071YoEMI4hLtz6I7JwuDT+LVt0Q7i6oBTecxIrdHHXOTb+3WJs4a4QTugTDBvcvDDpVWJl/CvWMxnDsjI2SXvrLi9uMBE5zrFTrUibz9+LWRjjn807WNzdjiQxYq8yYq/GM2hfpn3jeKxaTWLfqVakmzDEb/flcdQRYJkoAomd3yqAYwEb4g+iNHFQwGxH6nr5UUZ/30Ncj3C1BVeWkk/CxDHTN/bBzbWwbqrElVvuTk1Aq5djCaqp3mYbHBvt+1w4SOtSZB7DB0+aqInZT7bhqoV2dlN0Bqsuga3XfRlJceDe6Xj7Etqv23yN6dNPNNHq5XXpEyuQ0w0h732NouJQUG20Y/uZfOIFCopNUXX4CMT0089gWSaW1UV7+y0eePQRLLv/+xSI3fffc03/Dey8cweW1cWyTP7Ef6hJQfDOg29QUByKqj1YHQ/cXaWehWWZdAdBLbvrAfpWO3rv4vyKVwk5OPe5D59CkQSyBH8c248sCRQJvnjzeWQJ3jn8IkIIhBB8MHsEEHxy/AQM9r7+7BQCwdyXP3h282fP9d8RPvDEHtjy2MsUVYeFowcAmHryOa8qR145BMDe6Wkvs09PnARgz5TuVeen02cA2H5HGcs2Wfzlr1APSFHg+YcPh0pfUB2KisOIbMeXParkg/3u4P1CYzn+MsrphuCh15ElgUz/M7irAsiS8Erpltd7ovaEQNBDCAGDZ7Rc8E1ZqAc4uc8DUxDMzT47ICGQgdlXX/IBfPz+cR/4d5+f9pFqnJn32S83W9l6wH2f0WscrN4WO+fXo890Es7oNQw9D+SBGoAXyAWZ0WuerSsHB3Pu6vsxwvrEg+iaI1Sqaz7gLDZBfZB85svIDRx71WawSdMnXsdp4Fls0vRyUvln9Frob1iaTZYYqZ+gUl1LZZ9mkyWGbwyHuzquYdJsssRIJBA3q1ltssT438m/D2j/Za4elPsAAAAASUVORK5CYII='},
+  tt5:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADoElEQVR42rWWQWgcVRjHf+/NTJKZkWXb3RyFUrJSCK3F2xZvBRd7kFbbphE13ZOtVOKlp1KyMRcRPAR7SEGMC0IOsVA8WCOtImr3JqUlEEgIrYJeJJSFbGKy+56H3ZnM7szsztrmg2Hfvu+99/2/b/7f/40goZWWJ7U3rpyeD/mXVquC/bJg8EIupTf+eSX0FHIpneSsQi6lvaev4KXlSR0MHjwoKYinlwf108uDevJlS3tj0St4aXRWlJYndWfZzx1S/njxsez6Orz9R5wtpk9I1Mwo8voyY3cHEUkqUBqdFYVcSgeDxtniY9kGILj/iLMFwPQJydR9xUrNxkxaAYDFCPL1TCCmgp6ZSTZ7GcxP7JVaSAvDzWA42dZvBsPNcOaDm7EV9ObUzCicfASATFKB4NzQpcMMXTrctk699ie7rz6ITQIgf7vISs3251dqNkurVSH7CV4sK7bn1tmeWwfg3Rt/NbP44UWsX4+Hsu92lmeyW/mj5ovlJhEvzv9L6Y1jvP3pQwDOXv2m7+A9X0FUa81PSB9E6dtm8LGpn/D4EWrBLsG7kjBOVIpl5Qcz3WEGhl/CyuZ488Mv/X3dZDnIAyBaBwq5lF6ojPj/x/NrbeLTKTy9fEFbqIxgP3ydrWN3OJj9XZhxwY0fR5ADLtJyWKjsgehUwbggcWb9dhzt7PjnmZGZ33ZRA1VQdc5eveUH9bKLAuD5Fiojfpc09cL0NcJwMuAo0Ko7BxrbVaSqc2HmPkur1TYRaZIwvOfWZxeQdpoz+TnayboD/N16wiaiKrD71Qbv3dzwGe0BCCqhYaeR9gEMO40xdABppzHsNMKyOf3+55EXk3cfTN07ynh+jaXV6h4HvODbc+sgwtwMBgfQqg6qDqrhj7Vq+BnFdcLUvaNMn3wE2F10QPf+VtCqwTuzTxj/5EELRANUvS37JJZYiDzx8eziF5uUr5yifOUUYx//0qpAve/b0ky68NwhFSLfxI3v9vzX7oS6JUpNx/NrGmz/FYUA+DddeS1WbJ7FOrkh4uS3k71JAXjZJ/1KNpN+Wsf1f/Q69fw5EGzFYlmFKtTZps+9C3qZMIf+177EFRDSBCFBSqAWPsgdRu1uonZqkf5nBmA4GZASIQzgj7D/hSxyx0FZNeDJPgBwMyAMhJDRANxhtFVDDGzuEwCnBUDKGIDZJoBdZ39IOFb6GcM9yPnrdyP9b330NYab5fy17/sjb9KFcSKV1B9n/wGZo9GoIjvPYwAAAABJRU5ErkJggg=='},
   /* v906: Xbalanque, 64x64 Piskel ABGR export decoded to PNG. The boss_ alias loop below derives
      'boss_xbalanque' from this key automatically, so the L8 encounter gets the art for free. */
   xbalanque:{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGyElEQVR42t1bP2gbZxT/nbHkOoGAB5dWxlzAg4amARe0GHmSEQG7LWhzloAJJUMa0qSh9eYtgxMnpB5MqFOyxEsxlKYQhEUHCy+CFtwsHlwiTEK4DoFAkkYaroP0Pr17uu90dzpLp34g7u93vt/v/b733vfus4EYtVwia9N+qV42evE3hxCztlPb7enfix0Bc8lZ7J3fd6jBq1nTph07+Xqd8/usUWvcpv65RNaWP05ALEjgL0b71rRp64iRQFxJuHCK36d+sl/fSRi9cMqmlyDgtC+B5hJZ29o07S/OjNjWpvs9GiVoCeiGhKEowGN1BObZVwCArTNHAIDFp5PY2jjCyXQFWxtHyupbG0eO/nTPyXQFkigAmJlI+3qPD/+sGmF8gsGBvHv42vANmtrqCHDjPQCguj/mAC/b+NIzfPnpB/jxm48AABfvvFT7ALB4aVKFv1wia/OIMJecdTxLFyatadMmMnwrgKzoAKYBTvdidaRxsgmejiX4i3deOp7xy1//qnMEfvHSpAO8ru09P1C/sA5WtuFQ1ibQ/LzG8g5r43Qb8DBJz8xEukHChJMEek4QFQxLIKMQKuCWvvHeeUz7XAlM2lziUuoAsFK82jiRh+1GgpQ9+YO95wdqOzORRiZ/iEpxSvmCIH7AaLO0lLYkQoJv3vfu4WvDzclxQjjwlfxdAEAmfwgACkAnNeQSWZsI4MQQCaV6WRHgRwWGVurSsszZ8X3uODkB0sGR5Qk8Obi55KwigYjwSwIpgsBzJRARnATpN0r1smFwJ9hmeQ+r6yKGTgWcBP6imfwhbj5+geWFlC8CcomsXaqXjVwiaxNx1F+SsHd+HzOPzrac6Pn9hmIenUWpXgYAY1iBF968zfoaq7s1aX15zAHzlw/qECvFKcfkicBzoLSvhgsDDwBG29h3CW1+gXcaBhfvvMSbg4yyOgBFRBD5y4SLnkcTKQK6U9tV50gJHHxnHxAAeJAhsFK8it9ufe1wfn6tT9K/9iLZeubTSYfkpQKY1R2Y2w4kGUGA8xc8ma44wqBbxkchkIiY//YHrOTvakkgy3OHSSRwAqT0peS1USDKWaFOAZwImQtQWJQEuAHXOc1cImtz4G6S7wkBcrLj5RSJiK2No7Z0mHt6As79hpvPkCTs1HZhGEZvCdjLb7e8brGgvVfOGd4cZEAhjlvdzWF6Oc0gJBjHZX1Ogjan15BDoW15IeWQux/wkoSeESBTVL/zeE7WTLGAndquAu5mdb/h0i8Jw1GBz+QPgeYsjU9Y/M3unEogqxMJHHiQZKlULxu5Rw0S5MQqEgWQ5GXhIgh43t6OW67WD5Mlur2nW3+jW6tLa/G0NmiTk6IgCdKxFUQ8Ja+RLF27VkhibbvmSFoAYC1Va7seVubdNiMK8NS49TkJWAdwGW1bDr7XwCNxgjJEObxzsUHU+NIzLG+ncG09qcCvpWq4ufQC2E75KnQeZxuKCnyntpaqtcAH7BtbBbiNXZ4MVYpTzfDTuLYmih8DTQDP0lQFplP2Vyw0S2DhEptYKqBSnHJkcn4yPhQLjpA3UAoo1csGObi55Cz28tsKOE1ubp+r4PqTjNq26gCFFhExISGUAogEAk/lKS/wjjJWsRArEkIlQqPzlk1feq1NU30RtjZN+7vnlmPLr4/OW6ovbaP6zNXTMMjb2FIVY39UGwfrwPWFjGOL9cYlM1XBlfvxMuZQFOCV/B9XtPeZqUos1Rz5GqHbjysNsJfh/AG4ch+49xVQLWT6ngFGFgZfPTAxtlTFqwcm7jWjnAQIAPjpE9wDUC2ciJUCupoOqyjAq8Drmg6XAfPzt6j+egKLlyZV+Oyn9UMD54uhuCeXUcCxz9YMUR/5vNgrgFd8edYXNBPU9e2HGoww4FUtr5nQEKBOcwF+H/WV12NfD3B78cBzAR/PjC0BOotzEH72gygntkPAy4I6cF7W7scQCO0EJVC/PkAtYojB+A+VB7its6FCaadyOH314RWkfmeDXf9Rt7U6stLDvyHwilI/K0GRJkayfT//cdsCaTrPt/1MgCIFT4C8wEmiJEkDSwAHT0239J0rgH79JmE4irFPY7rV9M7Q65v//6IeMGiObahb64exptu3/4EZAlL6/MuPVzzn5XSuloEjQL44L4nTej0//eeSs2y1Z9YeuC9DfKlqUPLc+tIi6IEIfbu//6yqO9SsabNjWJN9KSz66RsrJ5j++zpWileRyR9ieSGFfz47rT57Z/KHnv/Pw/sCCNQ3NpMhKoLSKk9dc1vFGbZv7HwAtSe1svbauaT3uO6mb2ymw52aXPsbtu9xtf8ATfO8FULH7skAAAAASUVORK5CYII='},
@@ -16240,7 +16265,7 @@ function renderGods(){
   const tlacuiloBanner=document.getElementById('tlacuilo-banner');
   if(tlacuiloBanner){
     const rec=(typeof getRecordedVassals==='function')?getRecordedVassals():[];
-    if(rec.length){try{const names=rec.map(sv=>`<strong>${sv.icon} ${sv.name}</strong>`).join(', ');tlacuiloBanner.style.display='block';tlacuiloBanner.innerHTML=`<div style="font-size:11px;color:#d4af37;background:#1a1200;border:0.5px solid #6a4a00;border-radius:8px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px">${t('ui.tlacuilo.carries',{names:names})}</div>`;}catch(e){}
+    if(rec.length){try{const names=rec.map(sv=>`<strong>${tlacArt(sv,24)} ${sv.name}</strong>`).join(', ');tlacuiloBanner.style.display='block';tlacuiloBanner.innerHTML=`<div style="font-size:11px;color:#d4af37;background:#1a1200;border:0.5px solid #6a4a00;border-radius:8px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px">${t('ui.tlacuilo.carries',{names:names})}</div>`;}catch(e){}
     }else{tlacuiloBanner.style.display='none';}
   }
   // Progressive locked god reveal: show 2 on fresh save, +1 per god unlocked (beyond first 4)
@@ -20356,10 +20381,10 @@ function l9TauntSummon(done){ /* v1000: done() replaces the hardcoded buildRound
     if(typeof done==='function')done(); else buildRoundQueue(); /* v1000 */
   },L9_TAUNT_HOLD_MS);
 }
-function startBattle(){ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
+function startBattle(){G._tabBattle=(G._tabBattle||0)+1; /* v1990: tabFit measures afresh each battle */ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
   if(G.pendingEvent&&G.chosenDifficulty!=='boss'){if(!G.eventHistory.includes(G.pendingEvent))G.eventHistory.push(G.pendingEvent);G.pendingEvent=null;}
   G._fromChoice=false;G._afterEv=false;G._altPathNew=false;
-  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoUsed=false;G._riteEcho=0;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
+  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoRec=null;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
   try{_amoxSeenB=new Set();amoxScanBound();}catch(_amx){} /* v1440: per-battle Glimpsed reset; roster joins from shop/events */
   // v610: silent safety net — no glow class survives into a new battle (diagnostic warn removed; it fired on v609's own soft glow, since retired)
   document.querySelectorAll('.uc.ftue-glow,.uc.ftue-glow-soft').forEach(e=>e.classList.remove('ftue-glow','ftue-glow-soft'));
@@ -21700,9 +21725,10 @@ function advanceTurn(actorId){
   if(G._tutHold&&G.battlePhase!=='done'){(G._tutHoldQ=G._tutHoldQ||[]).push(()=>advanceTurn(actorId));return;} /* v1703: parked while the status tutorial is open */
   G._taRec=null; /* v1396: the resolved enemy action's arrows stay up through the read-the-damage pause, then clear here */
   if(G.battlePhase==='done')return; // battle already ended — swallow all queued setTimeout callbacks
+  if(riteEchoStep(actorId))return; /* v1988: Mountain Echo lands as its own beat before the turn moves on */
   if(G._ihiyotlUsed)G._ihiyotlArmed=false; /* v1073: the boosted ACTION is over — disarm for the rest of the battle */
   G._actingAllyElem=null;G._actingAllyLethSpec=false; /* v1012: the ally action is finished -- never let these go stale */
-  G._perkAlly=null;G._riteEcho=0;G._stormPaid=false;G._tribPaid=false;G._allyDmgKind=null; /* v1753 · v1758 · v1781 · v1984 */
+  G._perkAlly=null;G._stormPaid=false;G._tribPaid=false;G._allyDmgKind=null; /* v1753 · v1758 · v1781 · v1984 */
   const idToMark=actorId||G.selectedActorId;
   if(idToMark)G.actedIds.add(idToMark);
   try{desmodusAfterAction(idToMark);}catch(e){} /* v1593: Camazotz's double act (re-opens the patron, adds a slot) */
@@ -21916,7 +21942,7 @@ function resolveStatusAfterAction(unit){
     const _ptb=(getOfferingEffects().poisonTickBonus||0);
     const amt=Math.round(unit.maxHp*(0.05+_ptb)*unit.poisonStacks);
     if(unit.isAlly?hasPassive('uncleanPurification'):bossHasPassive('uncleanPurification')){ // v712/v729: Unclean Purification — the tick heals instead (either side)
-      const _b=unit.currentHp;unit.currentHp=healTo(unit,amt);
+      const _b=unit.currentHp,_er=G._riteEchoRec;if(_er)_er.hold=true;unit.currentHp=healTo(unit,amt);if(_er)_er.hold=false; /* v1988: a Poison tick is not part of the special */
       const _g=unit.currentHp-_b;
       if(_g>0){animatePoisonTick(unit.id,_g,true); // v714: was pink — read as damage · v1840: big tick pop
         addLog(isEs()?`<span class="log-heal">🌺 ${unit.icon} ${liveName(unit)}: Veneno ×${unit.poisonStacks} → +${_g} PV</span>`:`<span class="log-heal">🌺 ${unit.icon} ${unit.name}: Poison ×${unit.poisonStacks} → +${_g} HP</span>`);}
@@ -22960,6 +22986,7 @@ function doPlayerTarget(enemyId){
     // mark the actor as having acted and advance qIdx NOW before returning,
     // so processCurrentSlot after capture resolution doesn't re-allow the same unit to act.
     if(G.capActive||G.captureQueue.length){
+      if(G._riteEchoRec){const _ep=BATTLE_EPOCH;waitMfxHold(()=>{if(_ep===BATTLE_EPOCH&&G.battlePhase!=='done')riteEchoFire();},2500);} /* v1988: this branch skips advanceTurn */
       G.actedIds.add(actorId);
       try{desmodusAfterAction(actorId);}catch(e){} /* v1772: Camazotz's second action -- this branch skips advanceTurn, where it is normally granted */
       /* v1768: a bonus action (Serendipity / K'uk'ulkan) never consumes a queue slot -- same rule as advanceTurn */
@@ -27087,8 +27114,7 @@ function overhealCeilFor(maxHp){return overhealActive()?Math.round((maxHp||0)*OV
    - Midwife Huipil (+5%): PLAYER heals only (it used to boost enemy heals too), with a Day ally deployed.
    - The combo heal bonus joins here with the combo builds. */
 function healBonusPct(unit){
-  const _ec=(unit&&unit.isAlly&&G._riteEcho&&G._perkAlly&&G._allyDmgKind==='special')?G._riteEcho:0; /* v1984: Mountain Echo */
-  let p=_ec+((unit&&unit.isAlly)?0.04*riteLv('ticitl'):0)+sunHealMult(unit)-1+comboHealPct(unit); /* v1792: + combo heal share */
+  let p=((unit&&unit.isAlly)?0.04*riteLv('ticitl'):0)+sunHealMult(unit)-1+comboHealPct(unit); /* v1792: + combo heal share */
   if(unit&&G._belicBoost&&G._belicBoost.heal&&(!!unit.isAlly)===(G._belicBoost.side==='ally'))p+=BELIC_BOOST-1; /* v1850: Belic Rush cascade heals +30% */
   if(unit&&unit.isAlly){const _oe=getOfferingEffects();const _hp=_oe.healPotency||0;
     if(_hp>0){const _el=_oe.healPotencyElement;
@@ -27108,6 +27134,7 @@ function healTo(unit,amt){
   let a=Number(amt)||0;
   if(a>0)a=Math.round(a*woundHealMult(unit)); /* Wound's heal cut stays multiplicative (ruled Nov 22) */
   if(a>0){const _hb=healBonusPct(unit);if(_hb)a=Math.round(a*(1+_hb));} /* v1783: additive heal bucket */
+  if(unit.isAlly)riteEchoNote('heal',unit,a); /* v1988 */
   return Math.min(overhealCeil(unit),(unit.currentHp||0)+a); /* v1050 */
 }
 function applyWound(unit,stacks,bypassArmor){if(!bypassArmor&&((unit.armor||0)>0||unit._armorJustBroke)){immuneFx(unit,'wound');return false;} /* v1748 */statusFx(unit,'wound'); /* v1025 */unit.woundStacks=Math.min(4,(unit.woundStacks||0)+stacks+statusStackBonus(unit)); /* v1053 */return true;} /* v998: see applyPoison */
@@ -28599,7 +28626,7 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
   /* v1012 Popocatepetl Ashes: specials that apply Lethargy. */
   if(!isEnemyAttacking&&!target.isAlly&&G._actingAllyLethSpec){const _ld=getOfferingEffects().lethargySpecDmg||0;if(_ld>0)_bp+=_ld;}
   if(_bp!==0&&dmg>0&&!G._noDmgBucket)dmg=Math.max(1,Math.round(dmg*(1+_bp))); /* v1878 [Genaro]: Patolli roll 1 stays a flat 1 -- no offerings/combo */
-  if(!isEnemyAttacking&&G._riteEcho&&G._perkAlly&&G._allyDmgKind==='special'&&target.isAlly===false&&dmg>0&&!G._noDmgBucket)dmg=Math.max(1,Math.round(dmg*(1+G._riteEcho))); /* v1984: Mountain Echo, on top of the bucket */
+  if(!isEnemyAttacking&&target.isAlly===false&&!G._noDmgBucket)riteEchoNote('dmg',target,dmg); /* v1988: Mountain Echo, before Wound and Chimalli (the echo meets both itself) */
   if(isEnemyAttacking&&target&&target.isAlly&&(target.armor||0)>0&&dmg>0&&!G._noDmgBucket){const _cdr=(G.dte&&G.dte.chimaDR)||0;if(_cdr>0)dmg=Math.max(1,Math.round(dmg*(1-_cdr)));} /* v1922 [Genaro]: Chimalli Armor I/II */
   target._armorJustBroke=false; // v327: reset per hit — see shatter branch below
   if((target.armor||0)>0){
@@ -28827,8 +28854,7 @@ function beginAllyAction(actor,isSpecial){
   G._coyPv=null;G._perkAlly=actor;G._stormPaid=false;G._tribPaid=false; /* v1753: Elemental Perks read the acting ally from here · v1758 */
   G._allyDmgKind=isSpecial?'special':'strike'; /* v1781: damage bucket -- which boosts this action earns */
   G._curKiller=actor;G._huitziAcc=0;G._paPre={};
-  G._riteEcho=0;if(isSpecial&&!G._riteEchoUsed&&riteLv('echo')&&G.god&&actor.id==='god_'+G.god.id){G._riteEchoUsed=true;G._riteEcho=0.1*riteLv('echo');try{animateStatusPop(actor.id,riteIcon('echo')+' '+(isEs()?'ECO':'ECHO'),'#e8d090',15);}catch(e){}
-    addLog(isEs()?'<span class="log-ab">'+riteIcon('echo')+' Eco de la Monta\u00f1a: +'+Math.round(G._riteEcho*100)+'%</span>':'<span class="log-ab">'+riteIcon('echo')+' Mountain Echo: +'+Math.round(G._riteEcho*100)+'%</span>');} /* v1984 */
+  if(G._riteEchoRec)riteEchoFire();if(isSpecial&&riteLv('echo')&&G.god&&actor.id==='god_'+G.god.id)G._riteEchoRec={u:actor,pct:0.1*riteLv('echo'),dmg:new Map(),heal:new Map(),t:performance.now(),hold:false}; /* v1988: Mountain Echo, every patron special */
   (G.enemies||[]).forEach(function(e){if(e.currentHp>0&&!G.captureProcessed.has(e.id))G._paPre[e.id]=e.currentHp;});
   /* v478: Cuauhtémoc Macuahuitl — PHYS/MIX units pay 10% maxHP recoil on physical moves (can be lethal).
      v850: the type test alone charged a MIX unit for its MAGIC special too. The offering's +40% ATK is
@@ -29929,6 +29955,34 @@ function tgtArrowUpdate(){if(!_taRaf)_taRaf=requestAnimationFrame(tgtArrowDraw);
   };
   document.addEventListener('mouseover',prev,{passive:true});
 })();
+/* ═══ v1990 [Genaro: tablet play]: one card size per battle that makes the whole fight fit the tablet screen ═══
+   Big fights (boss + escorts, 5-7 allies) ran under the action bar; small ones left a third of a portrait screen empty.
+   Tries sizes from large to small and keeps the first that fits. Measured once per battle, unit count and screen size, never per
+   hit, so cards do not change size when something dies. html.tablet only: desktop and phones return on the first line. */
+let _tabKey='',_tabRound=-1;
+function tabFit(force){
+  if(!(window.isTab&&isTab()))return;
+  const sc=document.getElementById('screen-battle'),er=document.getElementById('erow'),ps=document.getElementById('party-section'),dk=document.getElementById('act-panel-area');
+  if(!sc||!er||!ps||!sc.classList.contains('active')||!document.body.classList.contains('codex-ui'))return;
+  const _se=document.scrollingElement||document.documentElement,vw=_se.clientWidth,vh=_se.clientHeight; /* not innerWidth/innerHeight: those move when the page is pinch-zoomed */
+  const key=[vw,vh,document.documentElement.classList.contains('tablet-fs')?1:0,(G.enemies||[]).length,(G.units||[]).length,G._cipactliPhase?1:0,isEs()?1:0,G._tabBattle||0].join('|');
+  const top=function(el){let y=0;while(el){y+=el.offsetTop;el=el.offsetParent;}return y;};
+  const room=function(){return vh-(top(ps)+ps.offsetHeight+dock+4);};
+  const dock=Math.max(dk?dk.offsetHeight:0,vw<900?165:92); /* room for the bar with a special's text open */
+  if(key===_tabKey&&!force){
+    /* status badges and shields can make cards taller later on: checked once per round, and it only ever shrinks */
+    if(G.battlePhase!=='player_choose'||_tabRound===G.roundNum)return;_tabRound=G.roundNum;if(room()>=0)return;
+  }else{_tabRound=-1;if(!force)requestAnimationFrame(function(){try{tabFit(true);}catch(e){}});} /* once more when the board has its final height */
+  const cap=key===_tabKey&&!force?(er._tabZ||9):9;_tabKey=key;
+  const port=vh>vw;
+  const steps=G._cipactliPhase?[1]:port?[1.4,1.3,1.2,1.1,1,.94,.88,.82,.76,.7,.66]:[1.2,1.1,1,.94,.88,.82,.76,.7,.66];
+  for(let i=0;i<steps.length;i++){if(steps[i]>cap)continue;
+    er._tabZ=steps[i];sc.style.setProperty('--tabz',steps[i]);G._erLockH=0;er.style.minHeight='';cxBossLayout(er);
+    if(room()>=0)break;
+  }
+  G._erLockH=er.offsetHeight;er.style.minHeight=G._erLockH+'px';
+}
+window.addEventListener('resize',function(){if(window.isTab&&isTab())setTimeout(function(){try{if(typeof G!=='undefined'&&G&&G.enemies)tabFit(true);}catch(e){}},60);});
 function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComboUI();}catch(e){}});}catch(_cmb){} /* v1791 */try{amoxScanSeen();}catch(_amx){} /* v1440 */
   try{updateTributeBar(false);}catch(_trb){} /* v1759: the chip's cacao grows as kills land */
   try{enemyDefeatScan();}catch(_df){} /* v1561 */
@@ -30184,6 +30238,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
   // Action panel
   renderActionPanel();
   // Log
+  try{tabFit();}catch(_tf){console.warn('[tab] fit',_tf);} /* v1990 */
   blogSync(); /* v1650 [Genaro: choppy attacks on the GCMX iPad]: was a full rebuild of every log line + a forced layout (scrollHeight) on EVERY render, open or not */
   /* v1125: AFTER the repaint, never before. Called at the top of this function the anchor is
      still connected and the check passes, and then the very repaint we were guarding against
@@ -34135,7 +34190,7 @@ const RITE_BOONS={
   /* v1984 [Genaro]: Jaguar Fang, Nopal Spines, Nahualli's Curse (single), Mountain Echo */
   cdmg:{k:'lv',per:20,max:5,rar:'r'},thorn:{k:'lv',per:10,max:3,rar:'r'},curse:{k:'once',rar:'r'},echo:{k:'lv',per:10,max:5,rar:'l'},
   /* v1985 [Genaro]: Pantheon's Might, Huehuetl Drum, Captive's Tribute, Ichcahuipilli, Xochitl Harvest, Ticitl's Hands, Macuahuitl Edge */
-  panth:{k:'lv',per:3,max:3,rar:'l'} /* v1986 [Genaro]: 5% -> 3% */,drum:{k:'lv',per:1,max:3,rar:'l'},capt:{k:'lv',per:5,max:3,rar:'r'},
+  panth:{k:'lv',per:3,max:3,rar:'l'} /* v1986 [Genaro]: 5% -> 3% */,drum:{k:'lv',per:1,max:3,rar:'l'},capt:{k:'lv',per:20,max:3,rar:'r'} /* v1987 [Genaro]: 5% -> 20% */,
   ichca:{k:'lv',per:1,max:10,rar:'c'},harvest:{k:'lv',per:2,max:5,rar:'c'},ticitl:{k:'lv',per:4,max:5,rar:'c'},edge:{k:'lv',per:5,max:5,rar:'c'},
   breath:{k:'once',rar:'l'},xiuh:{k:'xiuh',rar:'l'},
   slot:{k:'slot',rar:null}}; /* slot rarity comes from the ladder (riteSlotRar) */
@@ -34156,12 +34211,40 @@ function riteBattleStart(){
   if(ic){const hit=(G.units||[]).filter(u=>u&&u.isAlly&&u.currentHp>0&&!u._sacVictim);hit.forEach(u=>grantChimalli(u,0.01*ic));
     if(hit.length)addLog('<span class="log-sh">'+riteIcon('ichca')+' Ichcahuipilli: +'+ic+'% Chimalli</span>');}}
 function comboAnyEl(c){return !!c&&c.els.length>2;} /* the drum's starting combo has no element yet */
+/* v1988 [Genaro]: Mountain Echo -- every patron special is followed by a second, smaller hit or heal: 10% per level of what
+   the special did to each unit. riteEchoNote adds up the special's own numbers while it resolves (async multi-hits
+   included); riteEchoFire lands the echo; riteEchoStep gives it a beat of its own at the end of the turn. */
+function riteEchoNote(k,u,n){const r=G._riteEchoRec;if(!r||r.hold||!(n>0)||!u||G._perkAlly!==r.u||G._allyDmgKind!=='special')return;r[k].set(u,(r[k].get(u)||0)+n);}
+function riteEchoFire(){
+  const r=G._riteEchoRec;G._riteEchoRec=null;if(!r)return 0;
+  const pa=G._perkAlly,ck=G._curKiller,dk=G._allyDmgKind,nb=G._noDmgBucket;let td=0,th=0,n=0;
+  try{
+    r.heal.forEach((v,u)=>{if(u.currentHp<=0||u._sacVictim)return;const h=Math.round(v*r.pct);if(h<=0)return;
+      u.currentHp=Math.max(u.currentHp,Math.min(overhealCeil(u),u.currentHp+h));th+=h;n++;animateHit(u.id,h,true);});
+    r.dmg.forEach((v,e)=>{if(e.currentHp<=0||(G.captureProcessed&&G.captureProcessed.has(e.id)))return;
+      G._perkAlly=null;G._noDmgBucket=true; /* the boosts are already in v; no second Tribute, Tailwind or Stormborn */
+      const h=applyArmorDamage(e,Math.max(1,Math.round(v*r.pct)),false);G._noDmgBucket=nb;n++;
+      if(h>0){e.currentHp=Math.max(0,e.currentHp-h);td+=h;animateHit(e.id,h,false);
+        if(e.currentHp<=0){G._perkAlly=r.u;G._curKiller=r.u;G._allyDmgKind='special';handleDeath(e);}}});
+  }catch(x){console.error('Mountain Echo',x);}
+  G._perkAlly=pa;G._curKiller=ck;G._allyDmgKind=dk;G._noDmgBucket=nb;
+  if(!n)return 0;
+  try{animateStatusPop(r.u.id,riteIcon('echo')+' '+(isEs()?'ECO':'ECHO'),'#e8d090',15);}catch(x){}
+  const es=isEs(),out=[];if(td)out.push(td+(es?' de da\u00f1o':' damage'));if(th)out.push('+'+th+(es?' PV':' HP'));
+  addLog('<span class="log-ab">'+riteIcon('echo')+' '+t('ui.trite.b.echo')+' ('+Math.round(r.pct*100)+'%)'+(out.length?': '+out.join(', '):'')+'</span>');
+  renderBattle();return n;}
+function riteEchoStep(id){
+  const r=G._riteEchoRec;if(!r)return false;
+  const busy=()=>G.capActive||(G.captureQueue&&G.captureQueue.length)||G._belicCascading; /* those own the turn flow: never hold it */
+  const wait=ms=>{const ph=G.battlePhase;G.battlePhase='player_acting';epochTimeout(()=>{if(G.battlePhase==='player_acting')G.battlePhase=ph;advanceTurn(id);},ms);return true;};
+  if(G._multiHitPending&&!busy()&&performance.now()-r.t<4000)return wait(120);
+  return (riteEchoFire()&&!busy())?wait(paceMs(650)):false;}
 /* v1985: Captive's Tribute -- the first capture of each battle */
-function riteFirstCapture(){const lv=riteLv('capt');if(!lv||G._riteCapt)return;G._riteCapt=true;const p=0.05*lv;
+function riteFirstCapture(){const lv=riteLv('capt');if(!lv||G._riteCapt)return;G._riteCapt=true;const p=0.2*lv;
   (G.units||[]).filter(u=>u&&u.isAlly&&u.currentHp>0&&!u._sacVictim).forEach(u=>{
     const h=healGain(u,Math.round((u.maxHp||0)*p));const n0=u.currentNP||0;if(u.maxNP)u.currentNP=Math.max(n0,Math.min(u.maxNP,n0+Math.round(u.maxNP*p)));
     const d=(u.currentNP||0)-n0;setTimeout(()=>{try{if(h>0)animateHit(u.id,h,true);if(d>0)animateTpGain(u.id,d);}catch(e){}},450);});
-  addLog(isEs()?'<span class="log-heal">'+riteIcon('capt')+' Tributo del Cautivo: +'+(5*lv)+'% PV y PT al grupo</span>':'<span class="log-heal">'+riteIcon('capt')+" Captive's Tribute: +"+(5*lv)+'% HP and TP to the party</span>');}
+  addLog(isEs()?'<span class="log-heal">'+riteIcon('capt')+' Tributo del Cautivo: +'+(20*lv)+'% PV y PT al grupo</span>':'<span class="log-heal">'+riteIcon('capt')+" Captive's Tribute: +"+(20*lv)+'% HP and TP to the party</span>');}
 /* v1985: Xochitl Harvest -- a share of the Flower value of every enemy in the spoils (same value Ball Game Ring uses) */
 function riteHarvest(rows){const lv=riteLv('harvest');if(!lv)return 0;
   const v=(rows||[]).reduce((a,e)=>a+(e&&e.unit?_sacFPBase(e.unit,e.unit.enemyLevel||1):0),0);return v>0?Math.max(1,Math.round(v*0.02*lv)):0;}
@@ -34173,7 +34256,7 @@ function riteRoundTick(aP){const hl=riteLv('teyolia'),tl=riteLv('tonalli');if(!h
   if(any){try{renderBattle();}catch(e){}}
   if(any)addLog(isEs()?'<span class="log-heal">'+(hl?'\u{1F497} Regeneraci\u00f3n Teyolia +'+(2*hl)+'% PV ':'')+(tl?'Calor Tonalli +'+(5*tl)+' PT':'')+'</span>':'<span class="log-heal">'+(hl?'\u{1F497} Teyolia Regen +'+(2*hl)+'% HP ':'')+(tl?'Tonalli Heat +'+(5*tl)+' TP':'')+'</span>');}
 /* Cuauhtli Talon: the capturing unit gains Chimalli */
-function riteOnCapture(dead,actor){try{riteFirstCapture();}catch(e){}try{const lv=riteLv('talon');if(!lv)return;let a=actor;
+function riteOnCapture(dead,actor){const _er=G._riteEchoRec;if(_er)_er.hold=true;try{riteFirstCapture();}catch(e){}if(_er)_er.hold=false;try{const lv=riteLv('talon');if(!lv)return;let a=actor;
   if(!a&&dead&&dead._killerId)a=(G.units||[]).find(u=>u&&u.id===dead._killerId);
   if(!a||!a.isAlly||a.currentHp<=0)return;const n=grantChimalli(a,0.05*lv);
   addLog(isEs()?'<span class="log-cp">\u{1F985} Garra de Cuauhtli: '+liveName(a)+' +'+n+' Chimalli</span>':'<span class="log-cp">\u{1F985} Cuauhtli Talon: '+a.name+' +'+n+' Chimalli</span>');}catch(e){}}
@@ -38322,6 +38405,53 @@ html.phone #training-list .tc-sel .tc-right{min-width:0!important;flex-direction
 html.phone #training-list .tc-sel .tc-right>*{flex:0 0 auto;max-width:100%}
 html.phone #training-list .tc-sel .tc-action-top{width:100%!important}
 </style>
-
-
-
+<style id="tab-css">
+/* ═══ v1990 [Genaro: tablet play]: TABLET LAYOUT. Everything here is under html.tablet, so desktop and phones never see it. ═══ */
+html.tablet{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+/* clock / battery band: stays opaque, content starts under it (Home Screen app and fullscreen; 0 in a normal Safari tab) */
+html.tablet body{padding-top:var(--sat)}
+html.tablet body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bd);z-index:90;pointer-events:none}
+html.tablet #screen-battle{overflow-x:clip} /* a wide turn banner made the page wider than the screen for a moment, and Safari zoomed out to show it */
+/* iPad mini portrait (under 760px) used the narrow layout, which shows the battle name twice */
+html.tablet body.codex-ui #screen-battle .battle-head{display:none}
+html.tablet .battle-sticky,html.tablet .shop-sticky,html.tablet .res-bar,html.tablet .div-header{top:var(--sat)}
+html.tablet #mo{padding-top:calc(1rem + var(--sat))}
+html.tablet #mo:not(.ssm-mode) .mb{max-height:calc(100vh - 32px - var(--sat))!important}
+html.tablet #screen-mictlan-map.active{height:calc(100dvh - var(--sat))}
+html.tablet body.codex-ui #act-panel-area{padding-bottom:calc(var(--sab)*.5)}
+/* Safari fullscreen: iPadOS keeps its own 60x47 X button at the top left (20px in) and a page cannot remove it, so every header leaves that corner free */
+html.tablet-fs{--xw:74px;--xh:54px}
+html.tablet-fs .res-bar,html.tablet-fs .relic-bar#relic-bar,html.tablet-fs .div-header,html.tablet-fs .amx-top{padding-left:var(--xw)}
+html.tablet-fs .shop-sticky .res-bar,html.tablet-fs #rb-deploy{min-height:52px} /* one row alone is shorter than the X; keeps the title under it clear */
+html.tablet-fs .screen.active:not(#screen-battle):not(#screen-shop):not(#screen-intro):not(#screen-mictlan-map):not(#screen-amox):not(#screen-divinity):not(#screen-champions):not(#screen-deploy)::before{content:'';float:left;width:var(--xw);height:var(--xh)}
+html.tablet-fs .amx-top{min-height:42px}
+html.tablet .amx-scroll{max-height:calc(100vh - 216px - var(--sat))}
+html.tablet .amx-col{max-height:calc(100vh - 176px - var(--sat))}
+html.tablet #notif{top:calc(var(--sat) + 10px)}
+@media (orientation:landscape){
+  html.tablet .res-bar{column-gap:10px} /* resources, logo and battle map stay on one row beside the X and on 10-inch screens */
+  html.tablet .rb-head>i{width:104px;height:23px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  html.tablet .act-dock .dock-who{flex-basis:130px}
+}
+@media (orientation:portrait){
+  html.tablet .amx-top{grid-template-columns:150px 1fr 150px}
+  html.tablet-fs .amx-top{grid-template-columns:140px 1fr 70px}
+  html.tablet #screen-mictlan-map.active{min-height:calc(100vh - var(--sat))}
+}
+/* god select: six patrons on one row in portrait (was 5 + 1), title and Main Menu on one line */
+@media (orientation:portrait) and (max-width:900px){
+  html.tablet .god-grid{zoom:.9;max-width:none}
+  html.tablet .god-head .btn{white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+  html.tablet #screen-god .god-head-c{zoom:.72}
+}
+@media (orientation:portrait) and (max-width:825px){html.tablet .god-grid{zoom:.86}}
+@media (orientation:portrait) and (max-width:780px){html.tablet .god-grid{zoom:.78}}
+@media (orientation:portrait){html.tablet-fs #screen-intro.active{padding-top:60px}}
+/* one card size per battle, set by tabFit() */
+html.tablet body.codex-ui #screen-battle #erow>.uc,html.tablet body.codex-ui #screen-battle #party-section>.unit-row>.uc{zoom:var(--tabz,1)}
+html.tablet body.codex-ui #screen-battle #erow.cx-bf.cx-tight>.uc:not(.cx-big){zoom:calc(var(--tabz,1)*var(--cxz,1))}
+/* finger-sized sound and fullscreen buttons (were 33x23 and 20x16); the negative margin keeps the bar's height */
+html.tablet .rb-head>.aud-mute,html.tablet .rb-head>.fs-btn{min-width:44px;min-height:44px;margin:-12px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;opacity:1}
+html.tablet .rb-head>.fs-btn svg{width:22px;height:22px}
+html.tablet .rb-head{gap:2px}
+</style>
