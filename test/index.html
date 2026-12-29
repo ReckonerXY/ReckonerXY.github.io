@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2010</title>
+<title>Teotlan TEST v2011</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9376,7 +9376,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2010'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2011'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -10128,7 +10128,7 @@ const GODS=[
     locked:true,unlockCriteria:'Reach Chiconahualoyán with no fallen ally, or after 100 sacrifices'},
   {id:'toci',name:'Toci',flavor:'Grandmother Goddess of Steam',flavorEs:'Diosa Abuela del Vapor',element:'fire',icon:'♨️',
     type:'MAG',hp:170,atk:0,mag:16,def:9,res:13,np:42,npCost:25,
-    passive:'Tlalli Iyollo: Healing can carry allies past MAX HP (up to 120%), and the excess persists between battles. +1 Status and Buff Stack.',passiveEs:'Tlalli Iyollo: la curación puede llevar a los aliados por encima de sus PV MÁX. (hasta 120%), y el excedente persiste entre batallas. +1 carga de estado y de mejora.',pk:'tlalliIyollo',pv:.20,
+    passive:'Tlalli Iyollo: Healing can carry allies past MAX HP (up to 120%), and the excess persists between battles. +1 max Status and Buff Stack.',passiveEs:'Tlalli Iyollo: la curación puede llevar a los aliados por encima de sus PV MÁX. (hasta 120%), y el excedente persiste entre batallas. +1 carga máxima de estado y de mejora.',pk:'tlalliIyollo',pv:.20,
     ability:'Tlalli Steam',abilityEs:'Vapor Tlalli',ad:'Heals all allies 25% HP + Cleanse + {{st:burn}} ×1 to ALL enemies',adEs:'Cura 25% de PV a todos los aliados + Limpieza + {{st:burn}} ×1 a TODOS los enemigos',ak:'tlalliSteam',
     locked:true,unlockCriteria:'Bathe in her temazcal in Chiconahualoyán'},
   {id:'patecatl',name:'Patecatl',flavor:'Apothecary God of Medicine',flavorEs:'Dios Boticario de la Medicina',element:'humanity',icon:'🍶',
@@ -15993,7 +15993,7 @@ const GOD_SELECT_DESC={
   cocijo:{passive:'Yanhuitl\u00e1n Fervor: every 5th unit sacrificed at the altar grants a free Soul Surge to a random deployed {{elem:thunder}} unit',passiveEs:'Fervor de Yanhuitl\u00e1n: cada 5.\u00aa unidad sacrificada en el altar otorga una Oleada de Alma gratis a una unidad {{elem:thunder}} desplegada al azar',ability:'Forked Jolt',abilityEs:'Rayo B\u00edfido',ad:'Heals all allies 20% HP + Cleanse + 0.6\u00d7MAG lightning to up to 4 random enemies',adEs:'Cura 20% de PV a todos los aliados + Limpieza + rayos de 0.6\u00d7MAG a hasta 4 enemigos al azar' /* v1615 audit: multiplier was missing */}, /* v1586 */
   xochiquetzal:{passive:'Floral Sepulture: Every unit sacrificed at the altar yields +20% Flowers.',passiveEs:'Sepultura Floral: cada unidad sacrificada en el altar rinde +20% de Flores.',ability:'Ixiptlatli Bloom',abilityEs:'Floración Ixiptlatli',ad:'1.1×MAG to 5 targets + Chimalli worth 3% max HP to every {{elem:nature}} unit in party',adEs:'1.1×MAG a 5 enemigos + Chimalli por 3% de PV máx. a cada unidad {{elem:nature}} del grupo'},
   huitzilopochtli:{passive:'Golden War Cry: {{elem:day}} allies +10% ATK and PHYS/MIX allies +10% ATK at battle start (can be stacked)',passiveEs:'Grito de Guerra Dorado: los aliados {{elem:day}} +10% ATQ y los aliados FÍS/MIX +10% ATQ al inicio de la batalla (es acumulable)',ability:'Xiuhcoatl Might',abilityEs:'Poder de Xiuhcoatl',ad:'0.5×ATK, 3 hits to random enemies + if it defeats an enemy, that hit restores 10% TP and grants {{st:atkup}} ×1 to ALL allies',adEs:'0.5×ATQ, 3 golpes a enemigos al azar + si derrota a un enemigo, ese golpe restaura 10% de PT y otorga {{st:atkup}} ×1 a TODOS los aliados'},
-  toci:{passive:'Tlalli Iyollo: Healing can carry allies past MAX HP (up to 120%), and the excess persists between battles. +1 Status and Buff Stack.',passiveEs:'Tlalli Iyollo: la curación puede llevar a los aliados por encima de sus PV MÁX. (hasta 120%), y el excedente persiste entre batallas. +1 carga de estado y de mejora.',ability:'Tlalli Steam',abilityEs:'Vapor Tlalli',ad:'Heals all allies 25% HP + Cleanse + {{st:burn}} ×1 to ALL enemies',adEs:'Cura 25% de PV a todos los aliados + Limpieza + {{st:burn}} ×1 a TODOS los enemigos'},
+  toci:{passive:'Tlalli Iyollo: Healing can carry allies past MAX HP (up to 120%), and the excess persists between battles. +1 max Status and Buff Stack.',passiveEs:'Tlalli Iyollo: la curación puede llevar a los aliados por encima de sus PV MÁX. (hasta 120%), y el excedente persiste entre batallas. +1 carga máxima de estado y de mejora.',ability:'Tlalli Steam',abilityEs:'Vapor Tlalli',ad:'Heals all allies 25% HP + Cleanse + {{st:burn}} ×1 to ALL enemies',adEs:'Cura 25% de PV a todos los aliados + Limpieza + {{st:burn}} ×1 a TODOS los enemigos'},
   quetzalcoatl:{passive:"Divinity Mercy: Captures give bonus resources",passiveEs:'Piedad Divina: las capturas dan recursos extra' /* v1896 [Genaro] */ /* v1387 */,ability:'Feather Embrace',abilityEs:'Abrazo de Plumas',ad:'1.6×MAG to 1 target, if it defeats the enemy it auto-captures for 2× the capture reward',adEs:'1.6×MAG a 1 enemigo, si derrota al enemigo lo captura automáticamente por el doble de recompensa'},
   opochtli:{passive:'Ueyiatl Tactics: Opochtli & all allies +15% CRIT at battle start',passiveEs:'Tácticas Ueyiatl: Opochtli y todos sus aliados +15% CRIT al inicio de la batalla',ability:'Sinistral Minacachalli',abilityEs:'Minacachalli Siniestro',ad:'1.2×ATK to 3 targets, +15% CRIT + on any crit grants {{st:atkup}} ×1 to all allies',adEs:'1.2×ATQ a 3 enemigos, +15% CRIT + con cualquier crítico otorga {{st:atkup}} ×1 a todos los aliados'},
   mayahuel:{passive:'Inebriated Reverie: ally {{st:drunk}} never misfires — each stack grants +5% ATK/MAG/DEF/RES',passiveEs:'Ensueño Ebrio: la {{st:drunk}} aliada nunca falla — cada carga otorga +5% ATQ/MAG/DEF/RES',ability:'Octli Drench',abilityEs:'Baño de Octli',ad:'1.5×MAG to 1 target + 10% splash damage to the rest + {{st:drunk}} ×1 to ALL enemies + as Patron, also {{st:drunk}} ×1 to ALL allies',adEs:'1.5×MAG a 1 enemigo + 10% salpicadura al resto + {{st:drunk}} ×1 a TODOS los enemigos + como patrón, también {{st:drunk}} ×1 a TODOS los aliados'},
@@ -27124,8 +27124,8 @@ function enemyOverhealActive(){return (G.enemies||[]).some(e=>e&&e.currentHp>0&&
    enemy self-buffs (boss specials buffing their own side), and putting the gate in the helper
    means those sites need no classification and cannot drift out of sync later. */
 const BUFF_CAP_BASE=4;
-/* v1053: Tlalli Iyollo — debuffs YOUR SIDE inflicts land with one extra stack. v2010: the cap on
-   enemies is 5 too, see statusCap().
+/* v1053: extra stacks on debuffs YOUR SIDE inflicts. v2011: only Nahualli's Curse adds one now;
+   Tlalli Iyollo raises the cap instead, see statusCap().
 
    The helpers take (target, stacks) and are never told who applied it, so side is inferred from
    the TARGET: a debuff on an enemy came from the player. Strict `isAlly===false` (mkEnemy always
@@ -27139,7 +27139,7 @@ const BUFF_CAP_BASE=4;
        Reverie from being boosted by the player's own patron. */
 function statusStackBonus(target,friendly){
   if(friendly)return 0;
-  return ((target&&target.isAlly===false&&tlalliIyolloOn())?1:0)+riteCurseBonus(target); /* v1984 */
+  return riteCurseBonus(target); /* v1984 · v2011 [Genaro]: Tlalli Iyollo no longer adds a stack on applying (too strong with Nahualli's Curse); it only raises the cap, see statusCap() */
 }
 /* v1984 [Genaro]: Nahualli's Curse -- the first stacking status each ally inflicts in a battle gets +1 stack */
 function riteCurseBonus(target){
@@ -29717,7 +29717,7 @@ function mfxBeatPatch(uid){
       ((e.maxHp>0&&e.currentHp>e.maxHp)?'linear-gradient(90deg,#2e8b57,#4fd67f)':'var(--en)'));
   }else{
     const _np=u.currentNP||0,_mnp=u.maxNP||1;
-    patchBarsOnEl(el,Math.min(100,Math.round(u.currentHp/u.maxHp*100)),`${Math.round(u.currentHp)}/${u.maxHp}`,Math.round(_np/_mnp*100),`${Math.round(_np)}/${_mnp}`,alStatusHtml(u),u.armor||0,u.maxHp);
+    patchBarsOnEl(el,Math.min(100,Math.round(u.currentHp/u.maxHp*100)),`${Math.round(u.currentHp)}/${u.maxHp}`,Math.round(_np/_mnp*100),`${Math.round(_np)}/${_mnp}`,alStatusHtml(u),u.armor||0,u.maxHp,((u.maxHp>0&&u.currentHp>u.maxHp)?'linear-gradient(90deg,#2e8b57,#4fd67f)':'var(--hp)')); /* v2011: overheal green, as in the create path */
   }
   return true;
 }
@@ -29734,7 +29734,7 @@ function patchBarsOnEl(el,hpPct,hpTxt,npPct,npTxt,statusHtml,armor,maxHp,hpBg){ 
     /* v1086: the fill COLOUR is re-derived here too. The create path sets it from live state but
        this patch path only ever updated the width, so a card kept whatever colour it was born
        with -- a miniboss stayed blue after its Chimalli broke and nothing could repaint it. */
-    if(f&&hpBg)f.style.background=hpBg;if(l){const _ht=fmtN(hpTxt.split('/')[0])+'/'+fmtN(hpTxt.split('/')[1])||hpTxt;if(l.textContent!==_ht)l.textContent=_ht;} /* v1650: only when changed */
+    if(f&&hpBg)f.style.background=hpBg;if(l){const _hs=hpTxt.split('/'),_ht=fmtN(_hs[0])+'/'+fmtN(_hs[1])+(+_hs[0]>+_hs[1]?' \u2191':''); /* v2011: keep the overheal arrow the create path draws */if(l.textContent!==_ht)l.textContent=_ht;} /* v1650: only when changed */
     if(armor!==undefined){const a=rows[0].querySelector('.bar-armor'),sb=rows[0].querySelector('.bar-shield-badge');const ap=maxHp>0?Math.min(100,Math.round((armor||0)/maxHp*100)):0;if(a){a.style.display=(armor||0)>0?'block':'none';a.style.width=ap+'%';}if(sb){sb.style.display=(armor||0)>0?'block':'none';sb.innerHTML='<svg class="tl tl-chimalli" style="width:16px;height:16px;vertical-align:-.18em"><use href="#tl-chimalli"/></svg> '+fmtN(Math.round(armor||0)); /* v1077: was raw. renderBattle has a CREATE path and a PATCH path; v1076 abbreviated the create path only, so a shield re-rendered in place reverted to 5 raw digits. */const _bw=sb.parentElement;if(_bw)_bw.classList.toggle('has-shield',(armor||0)>0);}}}
   if(rows[1]){const f=rows[1].querySelector('.bar-fill'),l=rows[1].querySelector('.bar-lbl');if(f)f.style.width=npPct+'%';if(l&&l.textContent!==String(npTxt))l.textContent=npTxt;}
   if(statusHtml!==undefined){const sr=el.querySelector('.status-row');if(sr&&sr._sh!==statusHtml){sr.innerHTML=statusHtml;sr._sh=statusHtml;}} /* v1650: pips only rebuilt when they changed */
@@ -30244,7 +30244,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
       const _np=u.currentNP||0,_mnp=u.maxNP||1,_npPct=Math.round(_np/_mnp*100);
       const existing=_psOldCards.get(u.id);
       if(existing&&!existing.classList.contains('fallen-ally')&&u.currentHp>0){
-        patchBarsOnEl(existing,_pct,`${Math.round(u.currentHp)}/${u.maxHp}`,_npPct,`${Math.round(_np)}/${_mnp}`,alStatusHtml(u),u.armor||0,u.maxHp);
+        patchBarsOnEl(existing,_pct,`${Math.round(u.currentHp)}/${u.maxHp}`,_npPct,`${Math.round(_np)}/${_mnp}`,alStatusHtml(u),u.armor||0,u.maxHp,((u.maxHp>0&&u.currentHp>u.maxHp)?'linear-gradient(90deg,#2e8b57,#4fd67f)':'var(--hp)')); /* v2011: overheal green, as in the create path */
         const isSel=u.id===G.selectedActorId;
         const isAct=G.actedIds.has(u.id);
         const isAllyTarget=G.battlePhase==='player_ally_targeting'&&u.isAlly&&u.currentHp>0;
