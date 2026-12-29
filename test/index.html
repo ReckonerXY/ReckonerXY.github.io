@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2018</title>
+<title>Teotlan TEST v2019</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -7565,7 +7565,8 @@ function fxCallout(resolve,label,col,delayBase,key){
   _stCalloutT=now;
   const slot=_stCalloutN++;
   const _slot=_coTakeSlot(key);   /* claimed NOW, in call order, so the labels read top-to-bottom */
-  setTimeout(()=>{
+  const show=()=>{
+    if(cxIntroOn()){cxAfterIntro(()=>setTimeout(show,slot*110));return;} /* v2019 */
     const el=(typeof resolve==='function')?resolve():resolve;
     if(!el||!el.getBoundingClientRect)return;
     const r=el.getBoundingClientRect();
@@ -7576,7 +7577,8 @@ function fxCallout(resolve,label,col,delayBase,key){
     pop.style.cssText=`color:${col};left:${r.left+r.width/2-40}px;top:${r.top+30+_slot*_CO_SLOT_H}px`; /* v1029 */
     document.body.appendChild(pop);
     setTimeout(()=>{try{pop.remove();}catch(e){}},1380);
-  },(delayBase==null?260:delayBase)+slot*110);
+  };
+  setTimeout(show,(delayBase==null?260:delayBase)+slot*110);
 }
 /* Reads the stack count lazily inside the callback so it reflects the value AFTER the applicator
    incremented it. 260ms lands just past the damage number: cause reads before effect. */
@@ -9385,7 +9387,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2018'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2019'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -11850,29 +11852,35 @@ function cxVictoryThen(next){
 }
 /* v2017: battle-start meter, only with ?perf=1 in the address. Each battle start prints one line at the bottom left (script time,
    frames drawn, slowest frames and when) for a screenshot from a real iPad. */
-try{if(/[?&]perf=1/.test(location.search))window._startMeter=function(){const T=performance.now(),L=[],R=window._smRun=(window._smRun||0)+1;let l=T,js=0,at=0;const N=G.layer+'-'+G.battleNum;
+try{if(/[?&]perf=1/.test(location.search))window._startMeter=function(){let K='';window._smMark=m=>{K+='  '+m+'@'+Math.round(performance.now()-T);};const T=performance.now(),L=[],R=window._smRun=(window._smRun||0)+1;let l=T,js=0,at=0;const N=G.layer+'-'+G.battleNum;
   Promise.resolve().then(()=>{js=performance.now()-T;});
   const f=()=>{const n=performance.now();L.push([Math.round(l-T),Math.round(n-l)]);l=n;if(!at&&G.battlePhase==='player_choose')at=Math.round(n-T);
-    if(n-T<7000&&(!at||n-T<at+1000)){requestAnimationFrame(f);return;}
+    if(n-T<12000&&(!at||n-T<at+1000)){requestAnimationFrame(f);return;}
     let d=document.getElementById('start-meter');if(!d){d=document.createElement('div');d.id='start-meter';d.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99999;background:#000d;color:#9f9;font:12px/1.4 monospace;padding:4px 7px;white-space:pre-wrap;max-width:96vw;pointer-events:none';document.body.appendChild(d);}
     const slow=L.filter(x=>x[1]>60).sort((a,b)=>b[1]-a[1]).slice(0,6).sort((a,b)=>a[0]-b[0]).map(x=>x[1]+'ms@'+x[0]).join('  ');
-    d.textContent=(d.textContent?d.textContent.split('\n').slice(-3).join('\n')+'\n':'')+GAME_VERSION+' #'+R+' L'+N+'  script '+Math.round(js)+'ms  turn at '+at+'ms  '+L.length+' frames  slow: '+(slow||'none');};
+    d.textContent=(d.textContent?d.textContent.split('\n').slice(-3).join('\n')+'\n':'')+GAME_VERSION+' #'+R+' L'+N+'  script '+Math.round(js)+'ms  turn at '+at+'ms'+K+'  '+L.length+' frames  slow: '+(slow||'none');};
   requestAnimationFrame(f);};}catch(_e){}
 /* v2017 [Genaro, iPad: battle starts stall and the Guardian/boss introductions get cut off]: the intro ran on wall-clock timers.
    When the browser needs half a second to draw a frame, CSS animations and timers keep counting, so the intro was over before it
-   had been shown. introClock counts SHOWN time instead: a late frame is worth 50ms at most, and the running intro animations are
-   moved back by the rest. Same length as before when frames are on time; a slow device gets it whole, a little later.
-   at = [[ms,fn],...]; returns stop(). Never adds more than 3s. */
-function introClock(sc,at){
+   had been shown. introClock counts SHOWN time instead: a late frame is worth 50ms at most, so a slow device gets the whole intro,
+   a little later. at = [[ms,fn],...]; returns stop(). Never adds more than 3s.
+   v2019 [Genaro's iPad recording]: v2017 also moved the running CSS animations back after a late frame. Safari had already shown them
+   further along, so the cards appeared, vanished and turned open a second time. They are left alone now, and `ready` holds the
+   whole start until the board has been drawn (see cxIntroPlay). */
+function introClock(at,ready){
   let run=true,t=0,prev=performance.now(),lost=0;const q=at.slice().sort((a,b)=>a[0]-b[0]);
-  const step=()=>{if(!run)return;const n=performance.now(),d=n-prev;prev=n;let use=d;
-    if(d>70&&lost<3000){const l=Math.min(d-50,3000-lost);use=d-l;lost+=l;
-      try{document.getAnimations().forEach(a=>{const el=a.effect&&a.effect.target;if(el&&a.animationName&&/^(ka|cx)/.test(a.animationName)&&sc.contains(el)&&a.playState==='running'&&a.currentTime>0)a.currentTime=Math.max(0,a.currentTime-l);});}catch(_e){}}
+  const step=()=>{if(!run)return;const n=performance.now(),d=n-prev;prev=n;
+    if(ready){if(!ready(d)){requestAnimationFrame(step);return;}ready=null;if(run)requestAnimationFrame(step);return;}
+    let use=d;if(d>70&&lost<3000){const l=Math.min(d-50,3000-lost);use=d-l;lost+=l;}
     t+=use;while(run&&q.length&&q[0][0]<=t){const f=q.shift()[1];try{f();}catch(e){console.error(e);}}
     if(run&&q.length)requestAnimationFrame(step);};
   requestAnimationFrame(step);
   return ()=>{run=false;};
 }
+/* v2019: Chimalli labels and sparkles from the battle setup wait for the intro, instead of landing on cards that are not there yet */
+let _cxAfterQ=[];
+function cxIntroOn(){const s=document.getElementById('screen-battle');return !!(s&&s.classList.contains('active')&&(s.classList.contains('cx-intro')||s.classList.contains('cx-hold')));}
+function cxAfterIntro(f){if(cxIntroOn()){_cxAfterQ.push(f);return;}f();}
 const CX_HOLD_MS=520; /* v1689: how long the battle scene shows alone before the UI arrives · v1690 [Genaro]: 650 -> 520, 20% quicker */
 function cxIntroThen(done,_held){
   let fired=false;const go=()=>{if(fired)return;fired=true;try{done();}catch(e){console.error(e);}};
@@ -11897,6 +11905,9 @@ function cxIntroThen(done,_held){
   }
   cxIntroPlay(scr,go);
 }
+/* v2019 [Genaro: "card unfurl -> boss animation graphic -> boss name and title"]: a boss start plays in that order, nothing overlapping.
+   1 the codices open and the cards turn open, the boss card landing last; 2 the boss's cinematic, if it has one (the MFX loop holds it
+   while _cxHoldEnt is set); 3 the name plate; then the first round. A tap skips all of it. Guardians have no cinematic: 1 then 3. */
 function cxIntroPlay(scr,go){
   const K=0.825;scr.style.setProperty('--kaK',String(K)); /* v1359: 10% slower (Genaro) */
   /* v1359: one sweep across the whole field, left to right by on-screen position (both pages together);
@@ -11916,29 +11927,41 @@ function cxIntroPlay(scr,go){
   const cols=[];pos.forEach(p=>{if(!cols.length||Math.abs(p.x-cols[cols.length-1])>8)cols.push(p.x);});
   pos.forEach(p=>{const col=cols.findIndex(x=>Math.abs(p.x-x)<=8);p.c.style.setProperty('--cxi',String(col<0?0:col));p.c.classList.add('cx-unfold');});
   const steps=Math.max(1,cols.length);
-  scr.classList.add('cx-intro');
+  scr.classList.add('cx-intro');window._cxHoldEnt=window._cxSeq=true;
   let total=((.25+Math.max(0,steps-1)*.08+.55)*K+.05)*1000;
-  let tm=null;const timers=[];let plate=null;const ep=document.getElementById('cx-enemy');
+  let tm=null;const timers=[];let plate=null,mkPlate=null;const ep=document.getElementById('cx-enemy');
   if(bossEl&&bossE){
     const sweepEnd=(.25+Math.max(0,steps-1)*.08+.55)*K;
     const bd=Math.max(.35*K,sweepEnd-.1*K);            /* boss starts as the sweep lands */
     bossEls.forEach((b,i)=>{b.classList.add('cx-boss-rise');b.style.setProperty('--cxbd',(bd+i*.12*K).toFixed(3)+'s');});
     scr.classList.add(isMini?'cx-intro-mini':'cx-intro-boss');
-    if(ep){plate=document.createElement('div');plate.className='cx-plate';
+    mkPlate=()=>{if(!ep)return;plate=document.createElement('div');plate.className='cx-plate';
       plate.innerHTML=grp?('<b>'+grp.name+'</b>'+(grp.sub?'<span>'+grp.sub+'</span>':'')):('<b>'+(G._cipactliPhase?'Cipactli':bossE.name)+'</b>'+(bossE.flavor?'<span>'+flavorDisp(bossE)+'</span>':''));
-      plate.style.setProperty('--cxpd',Math.max(0,bd-.35*K).toFixed(3)+'s');ep.appendChild(plate);}
+      plate.style.setProperty('--cxpd','0s');ep.appendChild(plate);};
     const impact=(bd+.5*K)*1000;
     timers.push([impact,()=>{AUD.play('boss_enter'); /* v1916 [Genaro]: thud on the landing -- silent until Eduardo's file is in AUDIO_READY */if(ep){ep.classList.remove('cx-impact');void ep.offsetWidth;ep.classList.add('cx-impact');}}]);
-    total=Math.max(total,(bd+(bossEls.length-1)*.12*K+.95*K)*1000,(Math.max(0,bd-.35*K)+1.8*K)*1000)+50;
+    total=Math.max(total,(bd+(bossEls.length-1)*.12*K+.95*K)*1000);
   }
-  const finish=()=>{if(tm){tm();tm=null;}
+  const finish=()=>{if(tm){tm();tm=null;}window._cxHoldEnt=window._cxSeq=false;if(window._mfxEntSkip)window._mfxEntSkip();
     document.removeEventListener('pointerdown',finish,true);document.removeEventListener('keydown',finish,true);
-    cards.forEach(c=>{c.classList.remove('cx-unfold','cx-boss-rise');c.style.removeProperty('--cxi');c.style.removeProperty('--cxbd');});
+    scr.classList.remove('cx-arm');cards.forEach(c=>{c.classList.remove('cx-unfold','cx-boss-rise');c.style.removeProperty('--cxi');c.style.removeProperty('--cxbd');});
     if(plate&&plate.parentNode)plate.parentNode.removeChild(plate);
     if(ep)ep.classList.remove('cx-impact');
-    scr.classList.remove('cx-intro','cx-intro-boss','cx-intro-mini');scr.querySelectorAll('.cx-page,.cx-fold').forEach(x=>{x.style.animation='';});go();};
+    scr.classList.remove('cx-intro','cx-intro-boss','cx-intro-mini');scr.querySelectorAll('.cx-page,.cx-fold').forEach(x=>{x.style.animation='';});
+    const q=_cxAfterQ;_cxAfterQ=[];q.forEach(f=>{try{f();}catch(e){}});go();};
   document.addEventListener('pointerdown',finish,true);document.addEventListener('keydown',finish,true);
-  tm=introClock(scr,[...timers,[total,finish]]);
+  const plateMs=1.8*K*1000+50;
+  const showPlate=()=>{if(window._smMark)window._smMark('name');mkPlate();tm=introClock([[plateMs,finish]]);};
+  /* the board is laid out: let the cinematic go, then wait it out (capped, so a stuck effect can never stall the battle) */
+  const next=()=>{window._cxHoldEnt=false;
+    if(!(window._mfxEntBusy&&window._mfxEntBusy()))return mkPlate?showPlate():finish();
+    if(window._smMark)window._smMark('graphic');
+    if(!mkPlate&&window._mfxEntName){const nm=window._mfxEntName();if(nm)mkPlate=()=>{if(!ep)return;plate=document.createElement('div');plate.className='cx-plate';plate.innerHTML='<b>'+nm[0]+'</b>'+(nm[1]?'<span>'+nm[1]+'</span>':'');ep.appendChild(plate);};}
+    const t0=performance.now();tm=introClock([[0,()=>mkPlate?showPlate():finish()]],()=>!window._mfxEntBusy()||performance.now()-t0>9000);};
+  /* tablets: the cards are drawn while they wait edge-on, and only start turning once frames come on time again (1.5s at most) */
+  let ok=0;const t1=performance.now(),arm=!!(window.isTab&&isTab());
+  if(arm)scr.classList.add('cx-arm');
+  tm=introClock([...timers,[total,next]],arm?d=>{ok=d<40?ok+1:0;if(ok<3&&performance.now()-t1<1500)return false;scr.classList.remove('cx-arm');if(window._smMark)window._smMark('cards');return true;}:null);
 }
 function debugToggleForceCrit(){window.DBG_FORCECRIT=!window.DBG_FORCECRIT;const b=document.getElementById('dbg-forcecrit-btn');if(b)b.textContent='Force Crit: '+(window.DBG_FORCECRIT?'ON':'OFF');notify('⚡ Force Crit '+(window.DBG_FORCECRIT?'ENABLED — every hit crits':'disabled'),'#ffd700');}
 function dbgPochIntro(){ /* v1326: re-arm the run-1 intro stall + popup for the next Tianguis */
@@ -22266,6 +22289,7 @@ function fxHeal(uid){ // green rising motes + soft pulse — rides with the heal
 function fxShield(uid){ // Chimalli gain shimmer — fired from the patchBars armor diff (source-agnostic)
   if(!(window._audBsT&&Date.now()-window._audBsT<1500))AUD.play('chimalli_gain',{gap:400}); /* v1901: not on the opening render, where battle_start plays */
   if(!fxOn())return;
+  if(cxIntroOn()){cxAfterIntro(()=>fxShield(uid));return;} /* v2019 */
   /* v2016: a round start can shield the whole board in one render, and each card then forced its own layout. Collected and
      played together on the next frame: all positions read first, then all the sparkles added. */
   if(_fxShQ){_fxShQ.add(uid);return;}
@@ -37064,6 +37088,8 @@ const S={on:true,fx:null,key:null,host:null,enemiesRef:null,boss:null,bossKind:n
   lastSid:null,lastFight:null,ov:null,ovT:0};
 try{if(localStorage.getItem('teotlan_mfx')==='off'||window._safeGfx)S.on=false;}catch(e){} /* v1965: safe graphics */
 window._mfxEntBusy=function(){return !!(S.on&&(S.entPending||S.entT));}; /* v1602: lets the battle start wait out a boss entrance */
+window._mfxEntSkip=function(){if(S.entPending){S.entPending=false;S.entDoneUid=S.bossUid;}}; /* v2019: the intro was tapped away, or is over */
+window._mfxEntName=function(){return entName();};
 let bg=null,fg=null;
 function ensureCanvases(){
   if(bg)return;
@@ -37079,17 +37105,20 @@ function clearAll(){if(bg)bg.getContext('2d').clearRect(0,0,bg.width,bg.height);
    boss's greca title plate (it lives inside the screen). Now everything is dimmed EXCEPT the plate:
    every sibling along the path from the plate up to the screen is dimmed, the path itself is not.
    If the plate isn't there yet it keeps polling briefly; with no plate the whole screen dims as before. */
+function dimEl(el){S.entDim.push([el,el.style.transition]);if(window.isTab&&isTab()){if(el.matches('.cx-page,.cx-fold'))el.style.animation='none';el.style.transition='opacity .25s';el.style.opacity='.2';}else{el.style.transition='filter .25s';el.style.filter='brightness(.2)';}} /* v2017: tablets fade instead */ /* filter, not opacity: the intro's kaUnroll animates opacity on the codex pages and would override it */
 function dimExceptPlate(scr){
-  const dim=el=>{S.entDim.push([el,el.style.transition]);if(window.isTab&&isTab()){if(el.matches('.cx-page,.cx-fold'))el.style.animation='none';el.style.transition='opacity .25s';el.style.opacity='.2';}else{el.style.transition='filter .25s';el.style.filter='brightness(.2)';}}; /* v2017: tablets fade instead */ /* filter, not opacity: the intro's kaUnroll animates opacity on the codex pages and would override it */
+  const dim=dimEl;
   S.entDim=[];const pl=scr.querySelector('.cx-plate');
   if(!pl){dim(scr);S.entPoll=(S.entPoll||0)+1;
     /* v1480: wait up to ~0.4s for the codex intro's plate; a boss whose fight has none (Tonatiuh, Cipactli)
        gets an MFX-made greca plate with its name instead */
     setTimeout(()=>{if(S.entScr!==scr)return;if(!scr.querySelector('.cx-plate')&&S.entPoll>=8)makePlate(scr);undim();dimExceptPlate(scr);},50);return;}
   S.entPoll=0;let n=pl;while(n&&n!==scr){const p=n.parentElement;if(!p)break;for(const c of p.children)if(c!==n)dim(c);n=p;}}
+function entName(){let nm,sub;if(S.boss==='cipactli'){nm='Cipactli';sub=isEs()?'Monstruo Primordial de la Tierra':'Primordial Earth Monster';}
+  else{const e=(G.enemies||[]).find(x=>x&&String(x.id)===S.bossUid)||(G.enemies||[]).find(x=>x&&x.isBoss);if(!e)return null;nm=e.name;try{sub=flavorDisp(e);}catch(_){sub=e.flavor||'';}}
+  return [nm,sub];}
 function makePlate(scr){const ep=scr.querySelector('#cx-enemy');if(!ep)return;
-  let nm,sub;if(S.boss==='cipactli'){nm='Cipactli';sub=isEs()?'Monstruo Primordial de la Tierra':'Primordial Earth Monster';}
-  else{const e=(G.enemies||[]).find(x=>x&&String(x.id)===S.bossUid)||(G.enemies||[]).find(x=>x&&x.isBoss);if(!e)return;nm=e.name;try{sub=flavorDisp(e);}catch(_){sub=e.flavor||'';}}
+  const r=entName();if(!r)return;const nm=r[0],sub=r[1];
   const pl=document.createElement('div');pl.className='cx-plate mfx-plate';pl.innerHTML='<b>'+nm+'</b>'+(sub?'<span>'+sub+'</span>':'');
   const dur=S.fx&&S.fx.cine?S.fx.cine.dur:2;pl.style.setProperty('--cxpd','0s');pl.style.setProperty('--kaK',String(Math.max(1,(dur-.3)/1.8)));
   ep.appendChild(pl);S.entPlate=pl;}
@@ -37202,8 +37231,8 @@ function tick(dt){
   if(fx.p.inward||fx.p.inwardSouls){const at=attractFor(sid);fx.attract=at||[.5,.45];}
   /* v1479: wait while a modal is open or Cipactli's parts are still being revealed */
   const _moOpen=(()=>{const m=document.getElementById('mo');return !!(m&&m.classList.contains('open'));})();
-  if(battle&&S.entPending&&!_moOpen&&!g._cipactliRevealing&&!g._cipactliReveal){S.entPending=false;S.entDoneUid=S.bossUid;fx.play(S.entK);
-    S.entScr=scr;dimExceptPlate(scr);S.entC=fx.cine;S.entT=setTimeout(()=>endEntrance(false),fx.cine.dur*1000+3000);}
+  if(battle&&S.entPending&&!window._cxHoldEnt&&!_moOpen&&!g._cipactliRevealing&&!g._cipactliReveal){S.entPending=false;S.entDoneUid=S.bossUid;fx.play(S.entK);
+    S.entScr=scr;if(window._cxSeq){S.entDim=[];S.entPoll=0;dimEl(scr);}else dimExceptPlate(scr); /* v2019: in a battle intro the name comes after, so the whole screen dims as one */S.entC=fx.cine;S.entT=setTimeout(()=>endEntrance(false),fx.cine.dur*1000+3000);}
   /* v2017: ends on the entrance's own clock, which slow frames hold back; the timer above is only a safety net */
   if(S.entT&&S.entC&&(fx.cine!==S.entC||S.entC.t>=S.entC.dur-.25)){S.entC=null;endEntrance(false);}
   /* v1479: during an entrance, aim the focal point below the boss's greca plate and keep its band clear */
@@ -38629,6 +38658,8 @@ html.tablet body.codex-ui #screen-battle.cx-intro .cx-page::before{content:"";po
 html.tablet body.codex-ui #screen-battle.cx-intro .cx-page::before,html.tablet body.codex-ui #screen-battle.cx-intro .cx-page::after{transform-origin:0 50%;animation:cxtOpen calc(.5s*var(--kaK,1.25)) cubic-bezier(.3,.6,.2,1) both}
 html.tablet body.codex-ui #screen-battle.cx-intro .cx-page>.row-lbl,html.tablet body.codex-ui #screen-battle.cx-intro .cx-page>.cmb-chip,html.tablet body.codex-ui #screen-battle.cx-intro .cx-fold{animation:cxtUnroll calc(.5s*var(--kaK,1.25)) ease-out backwards}
 html.tablet body.codex-ui .uc.cx-unfold{animation-name:cxtUnfold}
+html.tablet body.codex-ui #screen-battle.cx-intro .uc:is(.cx-unfold,.cx-boss-rise){will-change:transform,opacity}
+html.tablet body.codex-ui #screen-battle.cx-arm .uc:is(.cx-unfold,.cx-boss-rise){animation-play-state:paused}
 html.tablet body.codex-ui .uc.cx-boss-rise{animation-name:cxtRise}
 html.tablet body.codex-ui .cx-plate{animation-name:cxtPlate}
 html.tablet body.codex-ui #screen-battle.cx-intro-boss #cx-enemy.cx-impact,html.tablet body.codex-ui #screen-battle.cx-intro-mini #cx-enemy.cx-impact{animation:cxShake .38s linear both}
