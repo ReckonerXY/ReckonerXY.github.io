@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2015</title>
+<title>Teotlan TEST v2016</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -1618,6 +1618,7 @@ body.fx-min .amx-pend{animation:none}
 .uc.belic-acting{border-color:#c8a050;background:#1c1408;box-shadow:0 0 0 1px rgba(224,192,96,.45),0 0 18px rgba(200,160,80,.30)}
 @media (prefers-reduced-motion: reduce){.uc.belic-queued{animation:none}}
 .uc.slain{opacity:.6;border-color:#5a1010;background:#1a0404}
+.uc.mfx-down{opacity:.6;filter:grayscale(1)} /* v2016: fell while a special is still playing */
 .uc.fallen-ally{opacity:.6;border-color:#5a1010;background:#1a0404}
 .uc.captured-enemy{opacity:.6;border-color:#1a5a2a;background:#041a0a}
 /* v1947 [Ian]: the codex frame is a 16px mask border at inset 0, so the 7px card padding let long names
@@ -9384,7 +9385,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2015'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2016'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -22205,10 +22206,10 @@ function fxBurst(uid,element){
   }
 }
 // ═══ v561: support-action juice ═══
-function fxMotes(uid,glyphs,col,dir,n){ // generic mote spawner — shares .fx-part
+function fxMotes(uid,glyphs,col,dir,n,_r){ // generic mote spawner — shares .fx-part
   if(!fxOn())return;
   const el=fxCard(uid);if(!el)return;
-  const r=el.getBoundingClientRect();
+  const r=_r||el.getBoundingClientRect();
   for(let i=0;i<(n||3);i++){
     const s=document.createElement('span');
     s.className='fx-part';
@@ -22238,9 +22239,14 @@ function fxHeal(uid){ // green rising motes + soft pulse — rides with the heal
 function fxShield(uid){ // Chimalli gain shimmer — fired from the patchBars armor diff (source-agnostic)
   if(!(window._audBsT&&Date.now()-window._audBsT<1500))AUD.play('chimalli_gain',{gap:400}); /* v1901: not on the opening render, where battle_start plays */
   if(!fxOn())return;
-  const el=fxCard(uid);if(el){el.style.setProperty('--fxc','#7ec8e3');fxClass(el,'fx-pulse',400);}
-  fxMotes(uid,['#tl-chimalli','✨'],'#7ec8e3','rad',3);
+  /* v2016: a round start can shield the whole board in one render, and each card then forced its own layout. Collected and
+     played together on the next frame: all positions read first, then all the sparkles added. */
+  if(_fxShQ){_fxShQ.add(uid);return;}
+  _fxShQ=new Set([uid]);requestAnimationFrame(()=>{const q=[..._fxShQ];_fxShQ=null;
+    const m=q.map(id=>{const el=fxCard(id);return el&&{id,el,r:el.getBoundingClientRect()};}).filter(Boolean);
+    m.forEach(o=>{o.el.style.setProperty('--fxc','#7ec8e3');fxClass(o.el,'fx-pulse',400);fxMotes(o.id,['#tl-chimalli','✨'],'#7ec8e3','rad',3,o.r);});});
 }
+let _fxShQ=null;
 function fxSummon(uid){ // arrival: card pop-in + cloud puff (after the pending render lands)
   if(!fxOn())return;
   setTimeout(()=>{
@@ -22414,8 +22420,10 @@ function enemyDefeatScan(){
   try{(G.enemies||[]).forEach(function(e){
     if(!e)return;
     if(e.currentHp>0){e._dfFx=false;return;}
-    if(e._dfFx)return;e._dfFx=true;
-    const id=e.id;setTimeout(function(){enemyDefeatFx(id);},200);
+    if(e._dfFx)return;
+    if(G._mfxPendKill&&G._mfxPendKill[e.id]>performance.now()){e._dfHeld=true;return;} /* v2016: the burst waits for the special to reach the card */
+    e._dfFx=true;
+    const id=e.id,w=e._dfHeld?0:200;e._dfHeld=false;setTimeout(function(){enemyDefeatFx(id);},w);
   });}catch(e){}
 }
 function fxImpact(uid){
@@ -23810,7 +23818,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
       let raw=Math.max(1,Math.round(bpn(u)*(((u.atk||0)*0.5*(isG?2:1)-(tgt.def||0)*0.4))));
       if(rollCrit(0,false,u))raw=Math.round(raw*(u._critMult||2));
       const h=applyArmorDamage(tgt,raw,false);onHitContact(u,tgt);
-      if(h>0){tgt.currentHp=Math.max(0,tgt.currentHp-h);tot+=h;hits++;renderBattle();animateHit(tgt.id,h,false,rollCrit._lc);if(tgt.currentHp<=0)handleDeath(tgt);}
+      if(h>0){tgt.currentHp=Math.max(0,tgt.currentHp-h);tot+=h;hits++;animateHit(tgt.id,h,false,rollCrit._lc);renderBattle();if(tgt.currentHp<=0)handleDeath(tgt);}
       gbI++;setTimeout(gbDart,GB_GAP);
     }
     G._multiHitPending=true;
@@ -23909,7 +23917,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
     refreshCaptureTargets();
     if(pickT.currentHp<=0&&!G.captureProcessed.has(pickT.id))handleDeath(pickT);
   }
-  else if(gd.ak==='torridTornado'){
+  else if(gd.ak==='torridTornado'){ /* v2016: here and in the other timed multi-hit specials animateHit now runs BEFORE renderBattle -- it is what marks a killed foe to stay up until the special reaches it */
     const ae=G.enemies.filter(e=>e.currentHp>0&&!G.captureProcessed.has(e.id));
     if(!ae.length)return;
     const boost=1; /* v1781: Special Boost is applied once in applyArmorDamage */
@@ -23930,7 +23938,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
       if(rollCrit(-0.05,false,u)){dmgRaw=Math.round(dmgRaw*(u._critMult||2));addLog(isEs()?`<span style="color:#ffd700;font-size:10px">⚡ ¡Crítico!</span>`:`<span style="color:#ffd700;font-size:10px">⚡ Critical!</span>`);}
       const ttPreArmor=t.armor||0; /* v1175: same fix as seismicRoar */
       const h=applyArmorDamage(t,dmgRaw,false);
-      if(h>0){t.currentHp=Math.max(0,t.currentHp-h);renderBattle();animateHit(t.id,h,false,rollCrit._lc);
+      if(h>0){t.currentHp=Math.max(0,t.currentHp-h);animateHit(t.id,h,false,rollCrit._lc);renderBattle();
         ttBurned.add(t.id);applySlowToUnit(t,ttPreArmor);onHitContact(u,t);
         if(t.currentHp<=0)handleDeath(t);}
       ttH++;setTimeout(ttHit,160);
@@ -23973,7 +23981,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
       const dmgCs=applyArmorDamage(tgt,rawCs,false);
       tgt.currentHp=Math.max(0,tgt.currentHp-dmgCs);
       hitTargets.add(tgt.id);refreshCaptureTargets();
-      renderBattle();animateHit(tgt.id,dmgCs,false,csIsCrit);
+      animateHit(tgt.id,dmgCs,false,csIsCrit);renderBattle();
       onHitContact(u,tgt);
       if(tgt.currentHp<=0)handleDeath(tgt);
       h++;setTimeout(csHit,160);
@@ -24002,7 +24010,7 @@ function fireGodSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.p
       const dmgCF=applyArmorDamage(tgt,rawCF,false);
       tgt.currentHp=Math.max(0,tgt.currentHp-dmgCF);
       refreshCaptureTargets();
-      renderBattle();animateHit(tgt.id,dmgCF,false,false);
+      animateHit(tgt.id,dmgCF,false,false);renderBattle();
       onHitContact(u,tgt);
       if(tgt.currentHp<=0)handleDeath(tgt);
       hCF++;setTimeout(cfHit,160);
@@ -24539,7 +24547,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
       let dmg=Math.max(1,Math.round(bpn(u)*(((u.atk||0)*0.6-(tgt.def||0)*0.4)))); /* v1503 [Genaro]: now reduced by target DEF/RES like every other special */
       const isC=rollCrit(-0.05,false,u);if(isC){dmg=Math.round(dmg*(u._critMult||2));crits++;}
       const h=applyArmorDamage(tgt,dmg,false);
-      if(h>0){tgt.currentHp=Math.max(0,tgt.currentHp-h);tot+=h;renderBattle();animateHit(tgt.id,h,false,isC);onHitContact(u,tgt);if(!poisoned.has(tgt.id)){applyParalyze(tgt,1);poisoned.add(tgt.id);}refreshCaptureTargets();if(tgt.currentHp<=0&&!G.captureProcessed.has(tgt.id))handleDeath(tgt);}
+      if(h>0){tgt.currentHp=Math.max(0,tgt.currentHp-h);tot+=h;animateHit(tgt.id,h,false,isC);renderBattle();onHitContact(u,tgt);if(!poisoned.has(tgt.id)){applyParalyze(tgt,1);poisoned.add(tgt.id);}refreshCaptureTargets();if(tgt.currentHp<=0&&!G.captureProcessed.has(tgt.id))handleDeath(tgt);}
       hn++;setTimeout(doHit,160);
     })();
     return;
@@ -24737,7 +24745,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
       let dmg=Math.max(1,Math.round(bpn(u)*(((u.atk||0)*0.5-(tgt.def||0)*0.4)))); /* v1503 [Genaro]: now reduced by target DEF/RES like every other special */
       if(isCrit){dmg=Math.round(dmg*(u._critMult||2));addLog(isEs()?`<span style="color:#ffd700;font-size:10px">⚡ ¡Crítico!</span>`:`<span style="color:#ffd700;font-size:10px">⚡ Critical!</span>`);}
       const h2=applyArmorDamage(tgt,dmg,false);
-      if(h2>0){tgt.currentHp=Math.max(0,tgt.currentHp-h2);renderBattle();animateHit(tgt.id,h2,false,rollCrit._lc);onHitContact(u,tgt);refreshCaptureTargets();if(tgt.currentHp<=0)handleDeath(tgt);}
+      if(h2>0){tgt.currentHp=Math.max(0,tgt.currentHp-h2);animateHit(tgt.id,h2,false,rollCrit._lc);renderBattle();onHitContact(u,tgt);refreshCaptureTargets();if(tgt.currentHp<=0)handleDeath(tgt);}
       h++;setTimeout(bcHit,160);
     }
     bcHit();
@@ -24811,7 +24819,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
       const tgt=live[Math.floor(Math.random()*live.length)];
       let dmg=dmgPer;if(rollCrit(-0.05,false,u)){dmg=Math.round(dmg*(u._critMult||2));addLog(isEs()?`<span style="color:#ffd700;font-size:10px">⚡ ¡Crítico!</span>`:`<span style="color:#ffd700;font-size:10px">⚡ Critical!</span>`);}
       const hpHit=applyArmorDamage(tgt,dmg,false);
-      if(hpHit>0){tgt.currentHp=Math.max(0,tgt.currentHp-hpHit);totalDmg+=hpHit;hitTargets.add(tgt.id);renderBattle();animateHit(tgt.id,hpHit,false,rollCrit._lc);refreshCaptureTargets();if(tgt.currentHp<=0)handleDeath(tgt);}
+      if(hpHit>0){tgt.currentHp=Math.max(0,tgt.currentHp-hpHit);totalDmg+=hpHit;hitTargets.add(tgt.id);animateHit(tgt.id,hpHit,false,rollCrit._lc);renderBattle();refreshCaptureTargets();if(tgt.currentHp<=0)handleDeath(tgt);}
       h++;setTimeout(rjHit,160);
     }
     rjHit();
@@ -24848,7 +24856,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
         let dmg=Math.max(1,Math.round(bpn(u)*(((u.mag||0)*0.7-(tgt.res||0)*0.4)))); /* v1503 [Genaro]: now reduced by target DEF/RES like every other special; (boost was applied twice) */
         if(rollCrit(-0.05,false,u)){dmg=Math.round(dmg*(u._critMult||2));addLog(isEs()?`<span style="color:#ffd700;font-size:10px">⚡ ¡Crítico!</span>`:`<span style="color:#ffd700;font-size:10px">⚡ Critical!</span>`);}
         const hh=applyArmorDamage(tgt,dmg,false);
-        if(hh>0){tgt.currentHp=Math.max(0,tgt.currentHp-hh);hitTargets.add(tgt.id);renderBattle();animateHit(tgt.id,hh,false,rollCrit._lc);refreshCaptureTargets();if(tgt.currentHp<=0&&!G.captureTargets.has(tgt.id))handleDeath(tgt);}
+        if(hh>0){tgt.currentHp=Math.max(0,tgt.currentHp-hh);hitTargets.add(tgt.id);animateHit(tgt.id,hh,false,rollCrit._lc);renderBattle();refreshCaptureTargets();if(tgt.currentHp<=0&&!G.captureTargets.has(tgt.id))handleDeath(tgt);}
       }
       h++;setTimeout(sbHit,160);
     }
@@ -25257,7 +25265,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
       const dmg=Math.max(1,Math.round(bpn(u)*((u.atk*0.6-(tgt.def||0)*0.4))));
       const h=applyArmorDamage(tgt,dmg,false);
       if(h>0){tgt.currentHp=Math.max(0,tgt.currentHp-h);total+=h;burnedIds.add(tgt.id);
-        renderBattle();animateHit(tgt.id,h,false,false,rollCrit._lc);
+        animateHit(tgt.id,h,false,false,rollCrit._lc);renderBattle();
         onHitContact(u,tgt);refreshCaptureTargets();if(tgt.currentHp<=0)handleDeath(tgt);}
       sfH++;setTimeout(sfHit,160);
     }
@@ -29236,11 +29244,13 @@ function handleDeath(dead){
   G.captureProcessed.add(dead.id);
   try{cocijoEnemyFervor(dead);}catch(e){} /* v1588 */
   try{wildfireOnDeath(dead);}catch(e){} /* v1753: Wildfire */
-  AUD.play(dead.isAlly?'death_ally':'death_enemy',{gap:250}); /* v1901 */
+  /* v2016: when a special's animation has yet to reach this foe, its death sound and skulls wait for that beat too */
+  const _dfx=()=>{AUD.play(dead.isAlly?'death_ally':'death_enemy',{gap:250}); /* v1901 */
   /* v1128: Miquiztli rises off the card as it falls. Fires once per death, before
      the re-render tears the card out -- fxMotes reads the rect and appends to
      document.body at position:fixed, so the motes outlive their card. */
-  try{fxMotes(dead.id,['#tl-skull'],'#e8d5b0','up',5);}catch(e){}
+  try{fxMotes(dead.id,['#tl-skull'],'#e8d5b0','up',5);}catch(e){}};
+  if(!dead.isAlly&&(G._mfxPendKillN||{})[dead.id]>0)(G._mfxDeathFx=G._mfxDeathFx||{})[dead.id]=_dfx;else _dfx();
   if(!G._spoilIds)G._spoilIds=new Set();
   if(!G._deathProcessed)G._deathProcessed=new Set();
   // Guard against double-firing for the same enemy unit
@@ -30043,11 +30053,26 @@ function tabFit(force){
   const cap=key===_tabKey&&!force?(er._tabZ||9):9;_tabKey=key;
   const port=vh>vw;
   const steps=G._cipactliPhase?[1]:port?[1.4,1.3,1.2,1.1,1,.94,.88,.82,.76,.7,.66]:[1.2,1.1,1,.94,.88,.82,.76,.7,.66];
-  for(let i=0;i<steps.length;i++){if(steps[i]>cap)continue;
-    er._tabZ=steps[i];sc.style.setProperty('--tabz',steps[i]);if(zTextOn())sc.style.setProperty('--tabp',(steps[i]*100)+'%');G._erLockH=0;er.style.minHeight='';cxBossLayout(er);
-    if(room()>=0)break;
+  /* v2016 [Genaro: every battle hitched at the start]: this tried every size from the top, twice, and each try lays out the
+     whole board. Same answer (the largest size that fits), but it starts from the size the last such battle used, jumps by the
+     space measured, and the second pass stops at once when the board has not changed height since the first. */
+  const ok=steps.filter(function(z){return z<=cap;});if(!ok.length)return;
+  const sig=function(){return [room(),er.offsetHeight,ps.offsetHeight].join('|');};
+  if(force&&er._tabSig&&er._tabSigK===key&&er._tabSig===sig())return;
+  const set=function(z){er._tabZ=z;sc.style.setProperty('--tabz',z);if(zTextOn())sc.style.setProperty('--tabp',(z*100)+'%');G._erLockH=0;er.style.minHeight='';cxBossLayout(er);return room();};
+  const n=ok.length,seen={},fits=function(i){if(!(i in seen))seen[i]=set(ok[i]);return seen[i]>=0;};
+  const mk=key.split('|').slice(0,-1).join('|'),mem=window._tabMem=window._tabMem||{};
+  let i=ok.indexOf(mem[mk]);if(i<0)i=ok.indexOf(1);if(i<0)i=0;
+  if(!(i===n-1&&!fits(i))){
+    fits(i);
+    {const h=er.offsetHeight+ps.offsetHeight,z=ok[i]*(1+seen[i]/Math.max(1,h));let j=ok.findIndex(function(q){return q<=z;});if(j<0)j=n-1;i=j;}
+    while(i<n-1&&!fits(i))i++;
+    while(i>0&&fits(i-1))i--;
   }
+  if(er._tabZ!==ok[i])set(ok[i]);
+  mem[mk]=ok[i];
   G._erLockH=er.offsetHeight;er.style.minHeight=G._erLockH+'px';
+  er._tabSigK=key;er._tabSig=sig();
 }
 window.addEventListener('resize',function(){if(window.isTab&&isTab())setTimeout(function(){try{if(typeof G!=='undefined'&&G&&G.enemies)tabFit(true);}catch(e){}},60);});
 function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComboUI();}catch(e){}});}catch(_cmb){} /* v1791 */try{amoxScanSeen();}catch(_amx){} /* v1440 */
@@ -30111,6 +30136,16 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
       const _lc=_erOldCards.get(e.id);
       if(_lc&&_lc.classList.contains('uc')&&!_lc.classList.contains('slain')&&!_lc.classList.contains('cap-pending')&&!_lc.classList.contains('captured-enemy')){
         if(_erSync){_erBuilt.push(_lc);return;} _placeCip(_lc,e);_dest(e).appendChild(_lc);return;}
+    }
+    /* v2016 [Genaro: Torrid Tornado lost its targets once several foes fell]: a defeated card is much narrower, so each death
+       slid the whole row while the special was still hopping along it. The card now goes grey in place and only collapses
+       when the special's animation is over. */
+    if(e.currentHp<=0&&_erSync&&window.MFX&&MFX.cineLive&&MFX.cineLive()&&!(G._capCard&&G._capCard.id===e.id)){
+      const _lc=_erOldCards.get(e.id);
+      if(_lc&&!_lc.classList.contains('slain')&&!_lc.classList.contains('cap-pending')&&!_lc.classList.contains('captured-enemy')){
+        if(!_lc.classList.contains('mfx-down')){_lc.classList.add('mfx-down');_lc.classList.remove('targeting-valid','tw-boost','aoe-picked','active-enemy');_lc.onclick=null;
+          try{patchBarsOnEl(_lc,0,'0/'+e.maxHp,e.maxNP>0?Math.round(e.currentNP/e.maxNP*100):0,`${Math.round(e.currentNP||0)}/${e.maxNP||0}`,'',0,e.maxHp);}catch(_pd){}}
+        _erBuilt.push(_lc);return;}
     }
     if(e.currentHp<=0&&G._capCard&&G._capCard.id===e.id){ /* v1546: capture / slay on the card */
       const d=document.createElement('div');
@@ -30182,7 +30217,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
       ${isTargetable?'<div class="targeting-label">🎯 Target</div>':''}</div>`;
     // Try to patch bars on existing card to avoid flash
     const _existingEnemy=_erOldCards.get(e.id);
-    if(_existingEnemy&&e.currentHp>0&&_existingEnemy.classList.contains('uc')&&!_existingEnemy.classList.contains('slain')&&!_existingEnemy.classList.contains('captured-enemy')){
+    if(_existingEnemy&&e.currentHp>0&&_existingEnemy.classList.contains('uc')&&!_existingEnemy.classList.contains('mfx-down')&&!_existingEnemy.classList.contains('slain')&&!_existingEnemy.classList.contains('captured-enemy')){
       const _eSzNew=G.enemies.filter(x=>x.currentHp>0&&!G.captureProcessed.has(x.id)).length;
       patchBarsOnEl(_existingEnemy,Math.min(100,Math.round(e.currentHp/e.maxHp*100)), /* v1065 */`${Math.round(e.currentHp)}/${e.maxHp}`,e.maxNP>0?Math.round(e.currentNP/e.maxNP*100):0,`${Math.round(e.currentNP||0)}/${e.maxNP||0}`,enStatusHtml(e),e.armor||0,e.maxHp,
         /* v1086: same expression the create path uses for _eHpBg, so create and patch agree. */
@@ -30311,6 +30346,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
      still connected and the check passes, and then the very repaint we were guarding against
      detaches it -- the tooltip survives and the fix does nothing. */
   relicTipReap();
+  try{if(window.MFX&&MFX.reaim)MFX.reaim();}catch(_ra){} /* v2016 */
 }
 
 /* v1151: the panel snaps under the selected card again (v600 behaviour), but its width
@@ -37160,6 +37196,7 @@ function tick(dt){
   /* v1666: while a special's cinematic plays, the action hold (capture window, next actor) can't end before it does --
      on slow frames its clock runs behind real time */
   try{const _C=fx.cine;if(_C&&S.rec&&S.rec.cine===_C){const _u=performance.now()+Math.max(0,_C.dur-_C.t)*1000/(_C.sp||1)+150;if(!(window._mfxHoldUntil>=_u))window._mfxHoldUntil=_u;}}catch(_e){}
+  {const _l=!!(S.rec&&S.rec.cine&&fx.cine===S.rec.cine);if(S._cineWas&&!_l)mfxRerender();S._cineWas=_l;} /* v2016: fallen cards collapse now */
   fx.draw();
   if(S.old){S.oldT+=dt;S.old.fade=Math.max(0,1-S.oldT/.9);S.old.draw();if(S.oldT>=.9)S.old=null;}
 }
@@ -37289,6 +37326,17 @@ window.MFX={
     if(u.isGod&&(G.units||[]).includes(u)){const gd=(typeof GODS!=='undefined'&&GODS.find(g=>g.id===u.baseGodId))||G.god,ob=G._useOblationSpecial;
       return !!specialKey(ob?G._oblationAk:(gd&&gd.ak),ob?G._oblationAbility:(gd&&gd.ability),ob?null:gd);}
     return !!specialKey(u.ak,u.ability,u)||((G.units||[]).includes(u)&&!!vassalSpecialKey(u))||((G.enemies||[]).includes(u)&&!!enemyVassalKey(u));}, /* v1678: vassals + Guardian allies · v1679: enemy vassals */
+  /* v2016 [Genaro: Torrid Tornado]: true while the running special's cinematic is on screen */
+  cineLive(){const r=S.rec;if(!r)return false;if(!r.started)return performance.now()-r.t0<900; /* about to start: the first hit lands before it does */
+    return !!(r.cine&&S.fx&&S.fx.cine===r.cine);},
+  /* v2016: the special aims at card positions measured when it started. After any render mid-cinematic, follow the cards that
+     moved or were rebuilt. Under 5 canvas px is just the hit shake. A fallen card keeps its old height so the aim stays level. */
+  reaim(){if(!MFX.cineLive()||!S.rec.cine)return;const sp=S.rec.cine.spec;if(!sp)return;
+    [...new Set([].concat(sp.foes||[],sp.friends||[],sp.caster&&sp.caster.uid?[sp.caster]:[]))].forEach(r=>{const n=r&&r.uid&&rectOf(r.uid);if(!n)return;
+      if(n.el!==r.el){try{r.el.style.transform='';}catch(_e){}r.el=n.el;}
+      const u=unitOf(r.uid),dx=n.x+n.w/2-(r.x+r.w/2);
+      if(!(u&&u.currentHp>0)){if(Math.abs(dx)>5)r.x+=dx;}
+      else if(Math.abs(dx)>5||Math.abs(n.y-r.y)>5){r.x=n.x;r.y=n.y;r.w=n.w;r.h=n.h;}});},
   /* v1496 [Genaro]: how long a number waits so it pops on the animation's impact, not before it.
      Seconds from the special's start; i = this hit's order, f = the target's order (main target first). */
   _numDelay(uid,isHeal,attIdx){const rec=S.rec;if(!rec||rec.k==null||performance.now()-rec.t0>1200)return 0;
@@ -37358,7 +37406,11 @@ window.MFX={
   if(typeof aad0==='function')window.applyArmorDamage=function(t){try{const rec=S.rec;
       if(rec&&t&&t.id&&performance.now()-rec.t0<1500){const their=rec.side==='p'?G.enemies:G.units;
         if((their||[]).includes(t)){(rec.att=rec.att||[]).push(t.id);rec._lastAtt=rec.att.length-1;}}}catch(_e){}
-    try{return aad0.apply(this,arguments);}finally{try{if(S.rec)S.rec._lastAtt=null;}catch(_e){}}};
+    try{const _r=aad0.apply(this,arguments);
+      /* v2016: these specials land one hit at a time and draw nothing for a hit Chimalli takes whole, so the animation never heard
+         of it and every later stop was one target ahead of its number */
+      try{const rec=S.rec;if(!(_r>0)&&rec&&rec._lastAtt!=null&&(rec.k==='tornado'||rec.k==='blowgun')&&rec.side==='p'&&rec.cine)MFX._hit(t.id,0,false,false);}catch(_e){}
+      return _r;}finally{try{if(S.rec)S.rec._lastAtt=null;}catch(_e){}}};
   /* v1569 [Genaro]: Chimalli's own numbers (chip / break / shatter) wait for the same beat as the hit that caused them */
   ['animateArmorHit','animateArmorBreak','animateArmorShatter'].forEach(function(nm){const f0=window[nm];if(typeof f0!=='function')return;
     window[nm]=function(uid){let w=0;try{const rec=S.rec;if(rec&&rec._lastAtt!=null&&rec.att&&rec.att[rec._lastAtt]===uid){
@@ -37388,6 +37440,7 @@ window.MFX={
         const _far=performance.now()+wait+3000;if(!(_pk[uid]>_far))_pk[uid]=_far;}}}catch(_e){}
       mfxAtBeat(rec,beatT,wait,()=>{ah0.apply(self,a);
         if(_dying){try{const _pn=G._mfxPendKillN||{};_pn[uid]=Math.max(0,(_pn[uid]||1)-1);
+          if(!_pn[uid]&&G._mfxDeathFx&&G._mfxDeathFx[uid]){const _df=G._mfxDeathFx[uid];delete G._mfxDeathFx[uid];try{_df();}catch(_e){}}
           if(!_pn[uid]&&G._mfxPendKill){G._mfxPendKill[uid]=performance.now()+200; /* animateHit pops its number ~200ms after the call */
             setTimeout(function(){mfxRerender(uid);},216);}}catch(_e){}}
         mfxRerender(uid);});return;} /* v1653: +uid -> beat patch */
