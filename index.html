@@ -1407,6 +1407,7 @@ body.codex-ui .uc.cx-unfold{transform-origin:0 50%;animation:kaUnfold calc(.55s*
 .amx-num{font-size:7px;color:#4a3a2a;line-height:1}
 .amx-c3 .amx-num{color:#9a7d5a}
 .amx-star{font-size:12px;line-height:1;color:#d4af37;text-shadow:0 0 6px rgba(212,175,55,.55)}
+.amx-marks{display:inline-flex;align-items:center;gap:3px;flex:none}.amx-marks .amx-bnd{width:17px;height:17px;color:#7fd6a0}.amx-lbl .amx-bnd{width:24px;height:24px;color:#7fd6a0} /* v2015: same green as a captured battle card */
 .amx-art{width:64px;height:64px;image-rendering:pixelated}
 .amx-grid.c8 .amx-art{width:96px;height:96px}
 .amx-art-emo{height:64px;display:flex;align-items:center;font-size:24.5px}
@@ -1486,6 +1487,9 @@ body.codex-ui .uc.cx-unfold{transform-origin:0 50%;animation:kaUnfold calc(.55s*
 .amx-cell img,.amx-cell .amx-art-emo,.amx-cell .amx-name{position:relative;z-index:1}
 .amx-crow{position:relative;z-index:3}
 .amx-tag{display:inline-block;font-size:6.5px;line-height:1;padding:1px 5px;border-radius:3px;color:#1a1009;background:#d4af37;margin-left:4px}
+@media (max-width:1300px){.amx-c3 .amx-crow .amx-tag{position:absolute;left:5px;top:23px;margin:0;z-index:2}} /* v2015: room for the captive and the star */
+@media (max-width:1000px){.amx-grid.c12{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:500px){.amx-grid.c12{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .amx-tag.fx{animation:amxKTag .9s cubic-bezier(.3,1.4,.5,1) both}
 .amx-star.fx,.amx-lstar.fx{display:inline-block;animation:amxKStar .8s cubic-bezier(.3,1.4,.5,1) both}
 .amx-sflash{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,230,140,.9),rgba(212,175,55,0) 70%);animation:amxKStarFlash .8s ease-out both}
@@ -9367,7 +9371,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2014'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2015'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -12610,6 +12614,8 @@ function amxTabPct(){
   const c=R.creatures.filter(function(e){return _amxT(e)>=3;}).length;
   return {gods:Math.round(100*g/R.gods.length),gN:g,cre:Math.round(100*c/R.creatures.length),cN:c};
 }
+/* v2015 [Genaro]: bound creatures carry the captive glyph, left of the Mictlan star */
+function amxBoundIco(e,tt){return e.cat!=='god'&&tt>=3?'<svg class="tl tl-captive amx-bnd" role="img" aria-label="'+_amxEsc(t('ui.amox.recBound'))+'"><use href="#tl-captive"/></svg>':'';}
 function amxCellHtml(e,fx){
   fx=fx||{};
   const r0=_amxRec(e),ov=AMX.ovr&&AMX.ovr[e.key];
@@ -12625,7 +12631,7 @@ function amxCellHtml(e,fx){
     +(fx.rays?'<div class="amx-ov amx-fx-rays"></div>':'')
     +(fx.land?'<div class="amx-ov amx-fx-flash"></div><div class="amx-ov amx-fx-sweep"></div>':'')
     +'<div class="amx-crow"><span><span class="amx-num">'+amoxNum(e)+'</span>'+(tag?'<span class="amx-tag'+(fx.tag?' fx':'')+'" style="background:'+tag.bg+'">'+_amxEsc(tag.txt)+'</span>':'')+'</span>'
-    +(star?'<span style="position:relative;display:inline-block">'+(fx.star?'<span class="amx-sflash"></span>':'')+'<span class="amx-star'+(fx.star?' fx':'')+'" aria-label="★">★</span></span>':'')+'</div>'
+    +'<span class="amx-marks">'+amxBoundIco(e,tt)+(star?'<span style="position:relative;display:inline-block">'+(fx.star?'<span class="amx-sflash"></span>':'')+'<span class="amx-star'+(fx.star?' fx':'')+'" aria-label="★">★</span></span>':'')+'</span></div>'
     +art
     +'<div class="amx-name">'+_amxEsc(nm)+'</div></button>';
 }
@@ -12920,7 +12926,7 @@ function amxEntryHtml(){
     +'<div class="amx-crumb">'+(isGod?t('ui.amox.crumbGods')+' · '+amoxNum(e):t('ui.amox.crumbCreatures')+' · '+_amxEsc(where))+'</div>'
     +'<div class="amx-nav"><button class="btn" onclick="amxStep(-1)" aria-label="‹">‹</button><button class="btn" onclick="amxStep(1)" aria-label="›">›</button></div></div>';
   h+='<div class="amx-ent"><div class="amx-pane" style="--amx-pc:'+pc+';--amx-pbg:'+pbg+'">'
-    +'<div class="amx-lbl">'+amoxNum(e)+(r.star&&full?'<span class="amx-star">★</span>':'')+'</div>'
+    +'<div class="amx-lbl">'+amoxNum(e)+amxBoundIco(e,tt)+(r.star&&full?'<span class="amx-star">★</span>':'')+'</div>'
     +'<div class="amx-port">'+amxArtHtml(e,'',tt===1,boss)+'</div>'
     +'<div class="amx-ename'+(full?' full':'')+'">'+_amxEsc(L(e.tpl,'name'))+'</div>';
   if(tt>=2){
