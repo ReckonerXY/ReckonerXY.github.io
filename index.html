@@ -570,6 +570,8 @@ body.fx-min #screen-god.gt-intro *,body.fx-min #screen-god.gt-intro .god-head-c:
 /* v1721 [Genaro, Tianguis polish]: slim party strip in the header + sub-tab row under the parent tab */
 #shop-party-chips.pstrip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:0 auto 0 18px;padding:4px 8px 3px;background:rgba(18,13,10,.6);border:1px solid #5a4520;border-radius:8px}
 #shop-party-chips.pstrip::after{display:none}
+#shop-party-chips.pstrip.ps-tight{gap:3px;margin-left:10px;padding:4px 6px 3px}.pstrip.ps-tight .party-chip{min-width:50px;margin:0}.pstrip.ps-tight .ps-pi{width:50px;height:50px}.pstrip.ps-tight .ps-pi img,.pstrip.ps-tight .ps-pi canvas{width:42px!important;height:42px!important} /* v2013 */
+@media(min-width:700px){#screen-shop #continue-btn{white-space:nowrap}}
 .pstrip .ps-col{display:flex;flex-direction:column;gap:4px;align-self:center}
 .pstrip .ps-cnt{font-size:11px;font-weight:600;color:var(--am);border:1px solid #6a5220;border-radius:4px;padding:0 6px;line-height:1.5;text-align:center;white-space:nowrap}
 .pstrip #edit-party-btn{font-size:11px;padding:5px 10px;white-space:nowrap}
@@ -9365,7 +9367,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2012'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2013'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -33616,6 +33618,22 @@ function tcBuildStrip(el,tiles){
   tcStripArrows();tcFitList();requestAnimationFrame(function(){tcFitList();tcStripArrows();});
 }
 /* v1774: the list fills the screen below the tabs so the strip rests at the bottom without being fixed */
+/* v2013 [Genaro: keep Continue on the right, beside the party]: the button shrinks until it fits on the party row; with 6+ units the
+   party tiles get a little smaller first. Phones have no room for both, so there it keeps its own row. */
+function contFit(){
+  const b=document.getElementById('continue-btn'),ch=document.getElementById('shop-party-chips');if(!b||!ch||!b.offsetParent)return;
+  const row=b.parentElement,put=z=>{b.style.zoom=z===1?'':z.toFixed(2);b.style.webkitTextSizeAdjust='';if(z!==1)zText(b);};
+  const fits=()=>b.getBoundingClientRect().top<ch.getBoundingClientRect().bottom-4&&((window.isTab&&isTab())||ch.getBoundingClientRect().top<row.getBoundingClientRect().top+20);
+  const run=min=>{for(let z=1;z>=min;z-=.04){put(z);if(fits())return true;}return false;};
+  ch.classList.remove('ps-tight');b.style.marginLeft='auto';
+  if((window.isPhone&&isPhone())||innerWidth<(window.isTab&&isTab()?700:900)){put(1);return;}
+  if(run(.7))return;ch.classList.add('ps-tight');if(run(.44))return;
+  ch.classList.remove('ps-tight');put(1);
+}
+document.addEventListener('DOMContentLoaded',function(){const b=document.getElementById('continue-btn'),ch=document.getElementById('shop-party-chips');if(!b||!ch)return;
+  let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{contFit();tcFitList();}catch(e){}});};
+  new MutationObserver(go).observe(b,{childList:true,characterData:true,subtree:true});new MutationObserver(go).observe(ch,{childList:true});
+  window.addEventListener('resize',go);try{document.fonts.ready.then(go);}catch(e){}});
 function tcFitList(){const el=document.getElementById('training-list');if(!el||!el.offsetParent)return;
   el.style.zoom='';el.style.minHeight='';el.style.webkitTextSizeAdjust='';
   const top=el.getBoundingClientRect().top+(window.scrollY||0),avail=Math.max(200,Math.floor((window.innerHeight||800)-top-18));
@@ -38515,6 +38533,10 @@ html.txz body.codex-ui #screen-battle #erow.cx-bf.cx-tight>.uc:not(.cx-big){-web
 @media (orientation:landscape){html.tablet #title-keyart-wrap{max-width:clamp(480px,calc((100dvh - 450px)*1.854),960px)!important}} /* title screen: art and buttons fit under the browser bar */
 html.tablet #screen-deploy .pen-panel.sq-frame{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0!important;padding:10px 24px!important;--sqw:30px} /* one line, as in the Tianguis */
 html.tablet #screen-deploy .pen-panel>div:first-child{margin:0!important;white-space:nowrap}
+/* v2013 [Genaro]: the title sits above the party, so the party row has room for Continue */
+html.tablet #screen-shop .shop-sticky>div:not(.res-bar){row-gap:3px!important}
+html.tablet #screen-shop .shop-sticky h2{flex:0 0 100%;margin:0!important;line-height:1.1}
+html.tablet #screen-shop #shop-party-chips.pstrip{margin-left:0}
 html.tablet .bar-lbl{white-space:nowrap} /* the overheal arrow dropped to a second line */
 html.tablet .gdp-main{top:20.5%;bottom:21%} /* v2008: the special's box no longer sits on the frame line */
 </style>
