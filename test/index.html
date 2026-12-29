@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2011</title>
+<title>Teotlan TEST v2012</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -49,6 +49,16 @@ var ios=/iPad|Macintosh/.test(navigator.userAgent)&&(navigator.maxTouchPoints||0
 var tab=!h.classList.contains('phone')&&(ios||(coarseTab()&&Math.min(screen.width||0,screen.height||0)>500));
 function coarseTab(){return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
 window.isTab=function(){return tab;};window.isTabApp=function(){return tab&&ios&&navigator.standalone===true;};window.isPadWeb=function(){return tab&&ios&&navigator.standalone!==true;}; /* v2008: iPad, in a browser tab */
+/* v2012 [Genaro: names and HP numbers ran over their cards on the iPad]: with text-size-adjust at 100%, iPad Safari keeps text full size inside a
+   CSS-zoomed box, so only the art and frames shrank. Telling it the zoom as the text size fixes that. Measured, not guessed from the browser
+   name: newer Safari versions scale the text by themselves, and then this stays off. zText(el) = call after setting an element's zoom. */
+window.zTextOn=function(){if(!tab)return false;if(window._ztx!==undefined)return window._ztx;if(!document.body)return false;
+  var w=function(z,p){var o=document.createElement('div');o.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;display:inline-block';
+    o.innerHTML='<div style="display:inline-block;font:40px monospace!important;zoom:'+z+';-webkit-text-size-adjust:'+p+'%">XXXXXXXXXX</div>';document.body.appendChild(o);var r=o.getBoundingClientRect().width;o.remove();return r;};
+  var full=w(1,100);if(!(full>0))return false;window._ztx=w(.5,100)>full*.75&&w(.5,50)<full*.75;h.classList.toggle('txz',window._ztx);return window._ztx;};
+window.zText=function(el){if(!el||!window.zTextOn())return;var z=1;for(var e=el;e&&e.nodeType===1;e=e.parentElement){var v=parseFloat(getComputedStyle(e).zoom);if(v>0)z*=v;}
+  el.style.webkitTextSizeAdjust=z===1?'':(z*100).toFixed(1)+'%';};
+if(tab)document.addEventListener('DOMContentLoaded',function(){window.zTextOn();});
 if(tab){h.classList.add('tablet');if(window.isTabApp())h.classList.add('tablet-app');
 var fs=function(){h.classList.toggle('tablet-fs',ios&&!!(document.fullscreenElement||document.webkitFullscreenElement));};
 ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,fs);});}
@@ -4466,10 +4476,6 @@ Object.assign(T_EN,{
   'ui.opt.sfx':'Sound effects','ui.opt.sfxSub':'Effects volume',
   'ui.opt.sound':'Sound','ui.opt.soundOnSub':'Sound is on','ui.opt.soundOffSub':'Everything is muted',
   'ui.opt.mute':'Mute','ui.opt.unmute':'Unmute',
-  'ui.home.title':'Play full screen from your Home Screen','ui.home.tip':'Tip: add Teotlan to your Home Screen to play full screen','ui.home.battleTip':'Tip: play full screen from your Home Screen (button at the top right)','ui.home.copy':'Copy save code',
-  'ui.home.why':'On iPad, the browser interrupts full screen games with a typing warning. Opened from its own icon, Teotlan fills the screen without the browser.',
-  'ui.home.s1':'Copy your save code with the button below. The icon keeps its own save, separate from the browser.','ui.home.s2':'Tap the browser\'s Share button, then <strong>Add to Home Screen</strong>.','ui.home.s3':'Open Teotlan from the new icon, go to <strong>Options > Save Files</strong>, paste the code and tap Load Save.',
-  'ui.home.run':'The code does not include a run in progress. Finish your run here first.', /* v2008 */
   'ui.battle.fsTip':'Tip: play in fullscreen for the best experience (button at the top right)', /* v1947 */'ui.opt.fullscreen':'Fullscreen','ui.opt.fullscreenSub':'Play without the browser bars (Esc to leave)','ui.opt.fsExit':'Exit fullscreen','ui.opt.fsEnterBtn':'Go fullscreen','ui.opt.fsExitBtn':'Exit',
   'ui.opt.langSub':'English','ui.opt.langBtn':'Español',
   'ui.opt.contact':'Contact','ui.opt.contactSub':'Report a bug or send feedback',
@@ -5720,10 +5726,6 @@ Object.assign(T_ES,{
   'ui.opt.sfx':'Efectos de sonido','ui.opt.sfxSub':'Volumen de los efectos',
   'ui.opt.sound':'Sonido','ui.opt.soundOnSub':'El sonido está activado','ui.opt.soundOffSub':'Todo está silenciado',
   'ui.opt.mute':'Silenciar','ui.opt.unmute':'Activar sonido',
-  'ui.home.title':'Juega en pantalla completa desde tu pantalla de inicio','ui.home.tip':'Consejo: agrega Teotlan a tu pantalla de inicio para jugar en pantalla completa','ui.home.battleTip':'Consejo: juega en pantalla completa desde tu pantalla de inicio (botón arriba a la derecha)','ui.home.copy':'Copiar código',
-  'ui.home.why':'En el iPad, el navegador interrumpe los juegos en pantalla completa con un aviso sobre escribir. Si lo abres desde su propio ícono, Teotlan llena la pantalla sin el navegador.',
-  'ui.home.s1':'Copia tu código de guardado con el botón de abajo. El ícono tiene su propia partida guardada, separada del navegador.','ui.home.s2':'Toca el botón Compartir del navegador y luego <strong>Agregar a Inicio</strong>.','ui.home.s3':'Abre Teotlan desde el nuevo ícono, ve a <strong>Opciones > Archivos de partida</strong>, pega el código y toca Cargar partida.',
-  'ui.home.run':'El código no incluye una partida en curso. Termina tu partida aquí primero.', /* v2008 */
   'ui.battle.fsTip':'Consejo: juega en pantalla completa para una mejor experiencia (botón arriba a la derecha)', /* v1947 */'ui.opt.fullscreen':'Pantalla completa','ui.opt.fullscreenSub':'Juega sin las barras del navegador (Esc para salir)','ui.opt.fsExit':'Salir de pantalla completa','ui.opt.fsEnterBtn':'Activar','ui.opt.fsExitBtn':'Salir',
   'ui.opt.langSub':'Español','ui.opt.langBtn':'English',
   'ui.opt.contact':'Contacto','ui.opt.contactSub':'Reporta un error o envía comentarios',
@@ -9376,7 +9378,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2011'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2012'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -9595,24 +9597,9 @@ const AUDIO_UI_ON=true; /* v1880: on -- Eduardo's first music + UI sounds are in
    (iPhone Safari), every fullscreen button hides itself. Esc / the browser's own exit also works;
    fullscreenchange keeps the buttons in sync either way. */
 const FS_SVG='<svg class="fs-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h4v1h-4zM12 0h4v1h-4zM0 1h2v1h-2zM14 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM0 14h2v1h-2zM14 14h2v1h-2zM0 15h4v1h-4zM12 15h4v1h-4z"/></svg>'; /* v1861 [Genaro]: 16x16 pixel icon from his Fullscreen.png */
-function fsSupported(){if(window.isTabApp&&isTabApp())return false; /* v1990: the Home Screen app already fills the screen; fullscreen there would only bring the X back */const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
+function fsSupported(){if(window.isPadWeb&&isPadWeb())return false; /* v2012 [Genaro]: no fullscreen button on iPad -- Safari interrupts it with its typing alert */if(window.isTabApp&&isTabApp())return false; /* v1990: the Home Screen app already fills the screen; fullscreen there would only bring the X back */const d=document,e=d.documentElement;return !!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(e.requestFullscreen||e.webkitRequestFullscreen);}
 function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
-/* v2008 [Genaro: "It looks like you are typing while in full screen" kept popping up on his iPad]: that is Safari's own
-   anti-phishing alert, set off by quick taps in web fullscreen, and a page can't turn it off. On an iPad the fullscreen
-   button explains the Home Screen icon instead, which fills the screen with no alert and no X. */
-async function showHomeTip(){
-  let code='';try{code=await _utf8ToB64(JSON.stringify(_saveCodeObj()));}catch(e){}
-  const li=k=>'<li style="margin:0 0 9px">'+t(k)+'</li>';
-  showMo('',t('ui.home.title'),'<div style="text-align:left;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">'+t('ui.home.why')+'</p><ol style="margin:0;padding-left:1.5em">'+li('ui.home.s1')+li('ui.home.s2')+li('ui.home.s3')+'</ol><p style="margin:4px 0 0;color:#e8c040">'+t('ui.home.run')+'</p></div>',
-    [{label:t('ui.home.copy'),cls:'btn-cap',fn:()=>{
-        const ok=()=>notify(t('ui.msg.codeCopied'),'#50e090'),no=()=>notify(t('ui.msg.copyFailed'),'#e07070');
-        try{code?navigator.clipboard.writeText(code).then(ok,no):no();}catch(e){no();}
-        showHomeTip();}},
-     {label:t('ui.common.close'),fn:()=>{}}]);
-}
-window.showHomeTip=showHomeTip;
 function toggleFullscreen(){
-  if(window.isPadWeb&&isPadWeb()&&!fsActive()){showHomeTip();return;} /* v2008 */
   const d=document,e=d.documentElement;
   try{
     if(fsActive()){const x=d.exitFullscreen||d.webkitExitFullscreen;if(x){const p=x.call(d);if(p&&p.catch)p.catch(()=>{});}}
@@ -9620,10 +9607,10 @@ function toggleFullscreen(){
   }catch(err){console.warn('[fullscreen]',err&&err.message);}
 }
 function syncFsUi(){
-  const on=fsActive(),ok=fsSupported(),pad=!!(window.isPadWeb&&isPadWeb()),tip=t(on?'ui.opt.fsExit':'ui.opt.fullscreen');
+  const on=fsActive(),ok=fsSupported(),tip=t(on?'ui.opt.fsExit':'ui.opt.fullscreen');
   document.querySelectorAll('.fs-btn').forEach(b=>{b.style.display=ok?'':'none';b.title=tip;b.setAttribute('aria-label',tip);b.classList.toggle('fs-on',on);});
   const ib=document.getElementById('fs-intro-btn');if(ib){ib.style.display=ok?'inline-flex':'none';ib.innerHTML=FS_SVG;ib.title=tip;ib.setAttribute('aria-label',tip);ib.classList.toggle('fs-on',on);} /* v1861: icon only, like Cells */
-  const ft=document.getElementById('fs-tip');if(ft&&pad){ft.setAttribute('data-i18n','ui.home.tip');ft.textContent=t('ui.home.tip');} /* v2008 */if(ft)ft.style.display=(ok&&!on&&!document.documentElement.classList.contains('phone'))?'':'none'; /* v1947 */
+  const ft=document.getElementById('fs-tip');if(ft)ft.style.display=(ok&&!on&&!document.documentElement.classList.contains('phone'))?'':'none'; /* v1947 */
 }
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,syncFsUi));
 document.addEventListener('dragstart',function(e){const el=e.target;if(el&&el.nodeType===1&&(el.matches('img,canvas,svg')||el.closest('.uc')))e.preventDefault();},true); /* v1947: no ghost-image drags of pixel art */
@@ -11787,7 +11774,7 @@ function cxBossLayout(er){
   const setP=(el,p,v)=>{const cur=el.style.getPropertyValue(p);if(v==null){if(cur!=='')el.style.removeProperty(p);}else if(cur!==v)el.style.setProperty(p,v);};
   const apply=()=>{for(const [c,w] of want){setC(c,'cx-big',w.big);setP(c,'--cxc',w.c);setP(c,'--cxr',w.r);}
     setC(er,'cx-bf',ew.bf);setC(er,'cx-solo',ew.solo);setP(er,'--cxrows',ew.rows);setP(er,'--cxcols',ew.cols);setP(er,'--cxbig',ew.big);setP(er,'--cxdiv',ew.div);
-    setC(er,'cx-tight',ew.tight);setP(er,'--cxz',ew.z);};
+    setC(er,'cx-tight',ew.tight);setP(er,'--cxz',ew.z);if(window.isTab&&isTab()&&zTextOn())setP(er,'--cxp',ew.z?((er._tabZ||1)*ew.z*100).toFixed(1)+'%':'');};
   if(G._cipactliPhase)return apply();
   const en=id=>(G.enemies||[]).find(e=>e&&e.id===id);
   const alive=c=>{const e=en(c.dataset.uid);return e&&e.currentHp>0?e:null;};
@@ -14073,7 +14060,7 @@ function godTitleMist(){
   setTimeout(end,fold+Math.round(700*k));
   scr.addEventListener('pointerdown',end,true);
 }
-function showScr(id){clearTransientFx();relicTipHide();{const _pt=document.getElementById('party-overflow-tip');if(_pt)_pt.remove();}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='screen-god')try{godTitleMist();}catch(_e){}if(id==='screen-battle'&&!window._fsTipDone)setTimeout(function(){try{ /* v1947 [Ian]: battle info cut off below the fold -> suggest fullscreen once per session */if(window._fsTipDone||fsActive()||!fsSupported()||document.documentElement.classList.contains('phone'))return;const sb=document.getElementById('screen-battle');if(!sb||!sb.classList.contains('active'))return;if(document.documentElement.scrollHeight<=window.innerHeight+4)return;window._fsTipDone=1;notify(FS_SVG+' '+t(window.isPadWeb&&isPadWeb()?'ui.home.battleTip':'ui.battle.fsTip'),'#e8c040');const n=document.getElementById('notif');if(n){clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',6000);}}catch(_e){}},1500);try{const _m=musicFor(id);if(_m)AUD.music(_m);}catch(_e){}} /* v1880: per-screen music */ // v655: hide any orphaned tooltip — a screen torn down under the cursor never fires mouseleave
+function showScr(id){clearTransientFx();relicTipHide();{const _pt=document.getElementById('party-overflow-tip');if(_pt)_pt.remove();}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='screen-god')try{godTitleMist();}catch(_e){}if(id==='screen-battle'&&!window._fsTipDone)setTimeout(function(){try{ /* v1947 [Ian]: battle info cut off below the fold -> suggest fullscreen once per session */if(window._fsTipDone||fsActive()||!fsSupported()||document.documentElement.classList.contains('phone'))return;const sb=document.getElementById('screen-battle');if(!sb||!sb.classList.contains('active'))return;if(document.documentElement.scrollHeight<=window.innerHeight+4)return;window._fsTipDone=1;notify(FS_SVG+' '+t('ui.battle.fsTip'),'#e8c040');const n=document.getElementById('notif');if(n){clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',6000);}}catch(_e){}},1500);try{const _m=musicFor(id);if(_m)AUD.music(_m);}catch(_e){}} /* v1880: per-screen music */ // v655: hide any orphaned tooltip — a screen torn down under the cursor never fires mouseleave
 function notify(msg,col){const n=document.getElementById('notif');
   /* v1178: innerHTML, not textContent -- offering icons can be tl- SVG tokens (Moctezuma
      Shield) and were being printed as raw tags. All callers build from internal strings. */
@@ -16391,12 +16378,12 @@ function fitGodGrid(){
   try{
     const el=document.getElementById('god-grid');if(!el||!el.offsetParent)return;
     const fst=document.getElementById('gdp-size-style')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'gdp-size-style'}));
-    el.style.zoom='';el.style.maxWidth='';
+    el.style.zoom='';el.style.maxWidth='';el.style.webkitTextSizeAdjust='';
     if(innerWidth<900||innerHeight<520){if(fst.textContent){fst.textContent='';gdpFit();}return;}
     const cards=el.querySelectorAll('.god-card').length;if(!cards)return;
     /* v1738: one size per screen + roster -- picking gods never re-zooms the grid (only a resize, language or roster change does) */
     const _key=cards+'|'+innerWidth+'x'+innerHeight+'|'+(typeof LANG!=='undefined'?LANG:'');
-    if(fitGodGrid._k===_key){el.style.maxWidth=fitGodGrid._mw;if(fitGodGrid._z)el.style.zoom=fitGodGrid._z;
+    if(fitGodGrid._k===_key){el.style.maxWidth=fitGodGrid._mw;if(fitGodGrid._z){el.style.zoom=fitGodGrid._z;zText(el);}
       if(fst.textContent!==fitGodGrid._fst){fst.textContent=fitGodGrid._fst;gdpFit();}return;}
     const rows=Math.ceil(cards/10),per=Math.ceil(cards/rows);
     const Wn=per*144+4;el.style.maxWidth=Wn+'px';
@@ -16427,8 +16414,8 @@ function fitGodGrid(){
       z=Math.min(ZMAX,W/Wn,avail()/H1);
     }
     z=Math.max(0.55,Math.floor(z*40)/40);
-    if(z!==1)el.style.zoom=z.toFixed(3);
-    for(let k=0;k<12&&el.getBoundingClientRect().height>avail()+1&&z>0.55;k++){z=Math.round((z-0.025)*1000)/1000;el.style.zoom=z.toFixed(3);}
+    if(z!==1){el.style.zoom=z.toFixed(3);zText(el);}
+    for(let k=0;k<12&&el.getBoundingClientRect().height>avail()+1&&z>0.55;k++){z=Math.round((z-0.025)*1000)/1000;el.style.zoom=z.toFixed(3);zText(el);}
     fitGodGrid._k=_key;fitGodGrid._z=el.style.zoom;fitGodGrid._mw=el.style.maxWidth;fitGodGrid._fst=fst.textContent; /* v1738 */
   }catch(e){}
 }
@@ -16447,7 +16434,7 @@ function gdpFit(){
        browsers disagree on the units of a zoomed element's own scrollHeight. Top-aligned while measuring: with the
        normal centring, half of the overflow sits above the box and isn't counted. */
     let z=1;main.style.justifyContent='flex-start';
-    while(main.scrollHeight>main.clientHeight&&z>0.5){z=Math.round((z-0.02)*100)/100;st.textContent='#gdp-in{zoom:'+z+'}';}
+    while(main.scrollHeight>main.clientHeight&&z>0.5){z=Math.round((z-0.02)*100)/100;st.textContent='#gdp-in{zoom:'+z+(zTextOn()?';-webkit-text-size-adjust:'+Math.round(z*100)+'%':'')+'}';}
     main.style.justifyContent='';
   }catch(e){}
 }
@@ -17877,19 +17864,27 @@ function enemyCardHtml(u,o){ecFitSoon(); /* v1667: Battle Spoils adds cards one 
    level/element line that's too wide is scaled down. Requested by the card builders, so every screen that shows them gets it. */
 let _ecFitRaf=0;
 function ecFitSoon(){if(_ecFitRaf)return;_ecFitRaf=requestAnimationFrame(function(){_ecFitRaf=0;ecFitCards();});}
-function ecFitCards(){
+/* v2012 [Genaro]: iPad landscape under the browser bar -- the enemy row shrinks (never below 68%) until the party row is on screen too */
+function padDeployFit(){
+  const el=document.getElementById('enemy-preview-list');if(!el||!(window.isTab&&isTab()))return;
+  if(el.style.zoom){el.style.zoom='';el.style.webkitTextSizeAdjust='';}
+  const se=document.scrollingElement||document.documentElement;if(!el.offsetParent||se.clientWidth<se.clientHeight)return;
+  for(let z=.94;se.scrollHeight>se.clientHeight+1&&z>.67;z-=.06){el.style.zoom=z.toFixed(2);zText(el);}
+}
+window.addEventListener('resize',function(){try{if(window.isTab&&isTab())ecFitSoon();}catch(e){}});
+function ecFitCards(){try{padDeployFit();}catch(e){}
   try{
     const nms=[...document.querySelectorAll('.ec .ec-nm')].filter(e=>e.offsetParent);
     const tops=[...document.querySelectorAll('.ec .ec-top')].filter(e=>e.offsetParent);
     if(!nms.length&&!tops.length)return;
-    nms.forEach(e=>e.style.removeProperty('font-size'));tops.forEach(e=>e.style.removeProperty('zoom'));
+    nms.forEach(e=>e.style.removeProperty('font-size'));tops.forEach(e=>{e.style.removeProperty('zoom');e.style.webkitTextSizeAdjust='';});
     const mn=nms.map(e=>({e,cw:e.clientWidth,sw:e.scrollWidth,fs:parseFloat(getComputedStyle(e).fontSize)||13}));
     const mt=tops.map(e=>({e,cw:e.clientWidth,sw:e.scrollWidth}));
     mn.forEach(o=>{if(o.cw>8&&o.sw>o.cw+0.5){o.f=Math.max(Math.round(o.fs*0.5),Math.floor(o.fs*(o.cw-8)/(o.sw-8)));o.e.style.setProperty('font-size',o.f+'px','important');}});
     /* second pass: font metrics don't scale perfectly linearly -- trim whatever still overflows */
     mn.forEach(o=>{if(o.f){o.sw2=o.e.scrollWidth;o.cw2=o.e.clientWidth;}});
     mn.forEach(o=>{if(o.f&&o.sw2>o.cw2+0.5){const f2=Math.max(Math.round(o.fs*0.5),Math.floor(o.f*(o.cw2-8)/(o.sw2-8))-1);o.e.style.setProperty('font-size',f2+'px','important');}});
-    mt.forEach(o=>{if(o.cw>0&&o.sw>o.cw+0.5)o.e.style.zoom=String(Math.max(0.6,o.cw/o.sw).toFixed(3));});
+    mt.forEach(o=>{if(o.cw>0&&o.sw>o.cw+0.5){o.e.style.zoom=String(Math.max(0.6,o.cw/o.sw).toFixed(3));zText(o.e);}});
   }catch(e){}
 }
 function enemyCardRow(list,o){ecFitSoon();
@@ -30041,7 +30036,7 @@ function tabFit(force){
   const port=vh>vw;
   const steps=G._cipactliPhase?[1]:port?[1.4,1.3,1.2,1.1,1,.94,.88,.82,.76,.7,.66]:[1.2,1.1,1,.94,.88,.82,.76,.7,.66];
   for(let i=0;i<steps.length;i++){if(steps[i]>cap)continue;
-    er._tabZ=steps[i];sc.style.setProperty('--tabz',steps[i]);G._erLockH=0;er.style.minHeight='';cxBossLayout(er);
+    er._tabZ=steps[i];sc.style.setProperty('--tabz',steps[i]);if(zTextOn())sc.style.setProperty('--tabp',(steps[i]*100)+'%');G._erLockH=0;er.style.minHeight='';cxBossLayout(er);
     if(room()>=0)break;
   }
   G._erLockH=er.offsetHeight;er.style.minHeight=G._erLockH+'px';
@@ -33635,13 +33630,13 @@ function tcBuildStrip(el,tiles){
 }
 /* v1774: the list fills the screen below the tabs so the strip rests at the bottom without being fixed */
 function tcFitList(){const el=document.getElementById('training-list');if(!el||!el.offsetParent)return;
-  el.style.zoom='';el.style.minHeight='';
+  el.style.zoom='';el.style.minHeight='';el.style.webkitTextSizeAdjust='';
   const top=el.getBoundingClientRect().top+(window.scrollY||0),avail=Math.max(200,Math.floor((window.innerHeight||800)-top-18));
   const pl=el.querySelector('.train-card.tc-sel'),st=document.getElementById('tc-strip');
   const need=(pl?pl.offsetHeight:0)+(st?st.offsetHeight:0)+4;
   /* short screens (penance + offerings, small laptops): scale plate + strip together so both fit without scrolling */
   const z=need>avail?Math.max(.72,avail/need):1;
-  if(z<1)el.style.zoom=z.toFixed(3);el.style.minHeight=Math.floor(avail/z)+'px';}
+  if(z<1){el.style.zoom=z.toFixed(3);zText(el);}el.style.minHeight=Math.floor(avail/z)+'px';}
 window.addEventListener('resize',function(){try{tcFitList();tcStripArrows();}catch(e){}});
 function tcStripArrows(){
   const w=document.getElementById('tc-strip');if(!w)return;const row=w.querySelector('.tcs-row');if(!row)return;
@@ -34217,19 +34212,19 @@ function rgFit(){
        WHOLE document, twice per call. Now only the stage itself is reset for the measurement (an inline override, so
        just its own subtree restyles), and the rule is only rewritten when the numbers actually change. */
     const pre=host+' .rg-stage{',cur=st.textContent;
-    stage.style.zoom='1';stage.style.marginTop='0px';
+    stage.style.zoom='1';stage.style.marginTop='0px';if(zTextOn())stage.style.webkitTextSizeAdjust='100%';
     const sy=window.scrollY||0,H=window.innerHeight,W=window.innerWidth;
     const tr=document.querySelector('#screen-shop .tab-row'),sk=document.querySelector('#screen-shop .shop-sticky');
     let top=tr?tr.getBoundingClientRect().bottom+sy:0;if(sk)top=Math.max(top,sk.getBoundingClientRect().bottom);
     const _deep=(stage.dataset.mode==='obl'||stage.dataset.mode==='done')?8:0; /* v1740: oblation cards are taller -- feet at row 99, still on the table top */
     const sc=Math.max(W/375,Math.max(120,H-top)/157),table=H-(66-_deep)*sc+sy; /* row 91: the cards' feet rest on the table's surface */
     const r=stage.getBoundingClientRect(),y0=r.top+sy,natH=r.height,natW=r.width;
-    stage.style.zoom='';stage.style.marginTop='';
+    stage.style.zoom='';stage.style.marginTop='';stage.style.webkitTextSizeAdjust='';
     const avail=table-6-y0,availW=pa.getBoundingClientRect().width-8;
     const zMin=Math.min(1.15,Math.max(.7,(0.16*W)/222)); /* v1746 [Genaro: still tiny cards]: never smaller than ~16% of the screen width per card */
     let z=Math.min(1.15,avail/natH,availW/natW);z=Math.min(Math.max(zMin,z),availW/natW);
     const mt=Math.max(4,(avail-natH*z)/z);
-    const css=pre+'zoom:'+z.toFixed(3)+';margin-top:'+Math.round(mt)+'px}';
+    const css=pre+'zoom:'+z.toFixed(3)+(zTextOn()?';-webkit-text-size-adjust:'+(z*100).toFixed(1)+'%':'')+';margin-top:'+Math.round(mt)+'px}';
     if(css!==cur)st.textContent=css;
   }catch(e){}}
 if(typeof window!=='undefined')window.addEventListener('resize',function(){try{rgFit();}catch(e){}});
@@ -35120,7 +35115,7 @@ async function _b64ToUtf8(b64){
   }
   return plain; // let the caller's JSON.parse raise the usual "Invalid save code"
 }
-function _saveCodeObj(){ /* v2008: shared with showHomeTip() */
+function _saveCodeObj(){ 
   return {
     dt:{
       teotl:DT.teotl,
@@ -38483,7 +38478,7 @@ html.tablet #screen-battle{overflow-x:clip} /* a wide turn banner made the page 
 html.tablet body.codex-ui #screen-battle .battle-head{display:none}
 html.tablet .battle-sticky,html.tablet .shop-sticky,html.tablet .res-bar,html.tablet .div-header{top:var(--sat)}
 html.tablet #mo{padding-top:calc(1rem + var(--sat))}
-html.tablet #mo:not(.ssm-mode) .mb{max-height:calc(100vh - 32px - var(--sat))!important}
+html.tablet #mo:not(.ssm-mode) .mb{max-height:calc(100dvh - 32px - var(--sat))!important}
 html.tablet #screen-mictlan-map.active{height:calc(100dvh - var(--sat))}
 html.tablet body.codex-ui #act-panel-area{padding-bottom:calc(var(--sab)*.5)}
 /* Safari fullscreen: iPadOS keeps its own 60x47 X button at the top left (20px in) and a page cannot remove it, so every header leaves that corner free */
@@ -38492,8 +38487,8 @@ html.tablet-fs .res-bar,html.tablet-fs .relic-bar#relic-bar,html.tablet-fs .div-
 html.tablet-fs .shop-sticky .res-bar,html.tablet-fs #rb-deploy{min-height:52px} /* one row alone is shorter than the X; keeps the title under it clear */
 html.tablet-fs .screen.active:not(#screen-battle):not(#screen-shop):not(#screen-intro):not(#screen-mictlan-map):not(#screen-amox):not(#screen-divinity):not(#screen-champions):not(#screen-deploy)::before{content:'';float:left;width:var(--xw);height:var(--xh)}
 html.tablet-fs .amx-top{min-height:42px}
-html.tablet .amx-scroll{max-height:calc(100vh - 216px - var(--sat))}
-html.tablet .amx-col{max-height:calc(100vh - 176px - var(--sat))}
+html.tablet .amx-scroll{max-height:calc(100dvh - 216px - var(--sat))}
+html.tablet .amx-col{max-height:calc(100dvh - 176px - var(--sat))}
 html.tablet #notif{top:calc(var(--sat) + 10px)}
 @media (orientation:landscape){
   html.tablet .res-bar{column-gap:10px} /* resources, logo and battle map stay on one row beside the X and on 10-inch screens */
@@ -38503,7 +38498,7 @@ html.tablet #notif{top:calc(var(--sat) + 10px)}
 @media (orientation:portrait){
   html.tablet .amx-top{grid-template-columns:150px 1fr 150px}
   html.tablet-fs .amx-top{grid-template-columns:140px 1fr 70px}
-  html.tablet #screen-mictlan-map.active{min-height:calc(100vh - var(--sat))}
+  html.tablet #screen-mictlan-map.active{min-height:calc(100dvh - var(--sat))}
 }
 /* god select: six patrons on one row in portrait (was 5 + 1), title and Main Menu on one line */
 @media (orientation:portrait) and (max-width:900px){
@@ -38522,5 +38517,17 @@ html.tablet .rb-head>.aud-mute,html.tablet .rb-head>.fs-btn{min-width:44px;min-h
 html.tablet .rb-head>.fs-btn svg{width:22px;height:22px}
 html.tablet .rb-head{gap:2px}
 html.tablet{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* v2008: iPad Safari may not enlarge text by itself (phones already had this) */
+/* v2012: text follows the card size on iPad Safari (see zTextOn) */
+html.txz body.codex-ui #screen-battle #erow>.uc,html.txz body.codex-ui #screen-battle #party-section>.unit-row>.uc{-webkit-text-size-adjust:var(--tabp,100%)}
+html.txz body.codex-ui #screen-battle #erow.cx-bf.cx-tight>.uc:not(.cx-big){-webkit-text-size-adjust:var(--cxp,100%)}
+@media (orientation:portrait) and (max-width:900px){html.txz .god-grid{-webkit-text-size-adjust:90%}html.txz #screen-god .god-head-c{-webkit-text-size-adjust:72%}}
+@media (orientation:portrait) and (max-width:825px){html.txz .god-grid{-webkit-text-size-adjust:86%}}
+@media (orientation:portrait) and (max-width:780px){html.txz .god-grid{-webkit-text-size-adjust:78%}}
+/* v2012 [Genaro: Toci's sprite was smaller than the other gods]: the patron had its own size on short touch screens; every god shares it now */
+@media (pointer:coarse) and (max-height:860px) and (orientation:landscape){html.tablet body.codex-ui #screen-battle #party-section .uc:is(.tier-god,.tier-patron) .uc-art img{width:108px!important;height:108px!important}}
+@media (orientation:landscape){html.tablet #title-keyart-wrap{max-width:clamp(480px,calc((100dvh - 450px)*1.854),960px)!important}} /* title screen: art and buttons fit under the browser bar */
+html.tablet #screen-deploy .pen-panel.sq-frame{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0!important;padding:10px 24px!important;--sqw:30px} /* one line, as in the Tianguis */
+html.tablet #screen-deploy .pen-panel>div:first-child{margin:0!important;white-space:nowrap}
+html.tablet .bar-lbl{white-space:nowrap} /* the overheal arrow dropped to a second line */
 html.tablet .gdp-main{top:20.5%;bottom:21%} /* v2008: the special's box no longer sits on the frame line */
 </style>
