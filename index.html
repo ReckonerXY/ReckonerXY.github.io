@@ -37,12 +37,12 @@ var tab=!h.classList.contains('phone')&&(ios||(coarseTab()&&Math.min(screen.widt
 function coarseTab(){return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
 window.isTab=function(){return tab;};window.isTabApp=function(){return tab&&ios&&navigator.standalone===true;};window.isPadWeb=function(){return tab&&ios&&navigator.standalone!==true;}; /* v2008: iPad, in a browser tab */
 /* v2012 [Genaro: names and HP numbers ran over their cards on the iPad]: with text-size-adjust at 100%, iPad Safari keeps text full size inside a
-   CSS-zoomed box, so only the art and frames shrank. Telling it the zoom as the text size fixes that. Measured, not guessed from the browser
+   CSS-zoomed box, so only the art and frames shrank. (v2014: 'none' on html.tablet is the real fix; what follows is a backup for a browser where 'none' isn't enough.) Telling it the zoom as the text size fixes that. Measured, not guessed from the browser
    name: newer Safari versions scale the text by themselves, and then this stays off. zText(el) = call after setting an element's zoom. */
 window.zTextOn=function(){if(!tab)return false;if(window._ztx!==undefined)return window._ztx;if(!document.body)return false;
   var w=function(z,p){var o=document.createElement('div');o.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;display:inline-block';
-    o.innerHTML='<div style="display:inline-block;font:40px monospace!important;zoom:'+z+';-webkit-text-size-adjust:'+p+'%">XXXXXXXXXX</div>';document.body.appendChild(o);var r=o.getBoundingClientRect().width;o.remove();return r;};
-  var full=w(1,100);if(!(full>0))return false;window._ztx=w(.5,100)>full*.75&&w(.5,50)<full*.75;h.classList.toggle('txz',window._ztx);return window._ztx;};
+    o.innerHTML='<div style="display:inline-block;font:40px monospace!important;zoom:'+z+';-webkit-text-size-adjust:'+p+'">XXXXXXXXXX</div>';document.body.appendChild(o);var r=o.getBoundingClientRect().width;o.remove();return r;};
+  var full=w(1,'none');if(!(full>0))return false;window._ztx=w(.5,'none')>full*.75&&w(.5,'50%')<full*.75;h.classList.toggle('txz',window._ztx);return window._ztx;};
 window.zText=function(el){if(!el||!window.zTextOn())return;var z=1;for(var e=el;e&&e.nodeType===1;e=e.parentElement){var v=parseFloat(getComputedStyle(e).zoom);if(v>0)z*=v;}
   el.style.webkitTextSizeAdjust=z===1?'':(z*100).toFixed(1)+'%';};
 if(tab)document.addEventListener('DOMContentLoaded',function(){window.zTextOn();});
@@ -9367,7 +9367,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2013'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2014'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -38474,7 +38474,7 @@ html.phone #training-list .tc-sel .tc-action-top{width:100%!important}
 </style>
 <style id="tab-css">
 /* ═══ v1990 [Genaro: tablet play]: TABLET LAYOUT. Everything here is under html.tablet, so desktop and phones never see it. ═══ */
-html.tablet{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+html.tablet{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:none}
 /* clock / battery band: stays opaque, content starts under it (Home Screen app and fullscreen; 0 in a normal Safari tab) */
 html.tablet body{padding-top:var(--sat)}
 html.tablet body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bd);z-index:90;pointer-events:none}
@@ -38521,7 +38521,7 @@ html.tablet body.codex-ui #screen-battle #erow.cx-bf.cx-tight>.uc:not(.cx-big){z
 html.tablet .rb-head>.aud-mute,html.tablet .rb-head>.fs-btn{min-width:44px;min-height:44px;margin:-12px 0;padding:0;display:inline-flex;align-items:center;justify-content:center;opacity:1}
 html.tablet .rb-head>.fs-btn svg{width:22px;height:22px}
 html.tablet .rb-head{gap:2px}
-html.tablet{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* v2008: iPad Safari may not enlarge text by itself (phones already had this) */
+html.tablet{-webkit-text-size-adjust:none;text-size-adjust:none} /* v2014 [Genaro: buff text crammed on the iPad]: iPad Safari ignores percentages here, and its text autosizing undoes CSS zoom, so shrunken cards kept full-size text. Only 'none' turns that off. Never set this back to 100%. */ /* v2008: iPad Safari may not enlarge text by itself (phones already had this) */
 /* v2012: text follows the card size on iPad Safari (see zTextOn) */
 html.txz body.codex-ui #screen-battle #erow>.uc,html.txz body.codex-ui #screen-battle #party-section>.unit-row>.uc{-webkit-text-size-adjust:var(--tabp,100%)}
 html.txz body.codex-ui #screen-battle #erow.cx-bf.cx-tight>.uc:not(.cx-big){-webkit-text-size-adjust:var(--cxp,100%)}
