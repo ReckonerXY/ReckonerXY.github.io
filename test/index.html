@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2009</title>
+<title>Teotlan TEST v2010</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9376,7 +9376,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2009'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2010'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -14621,7 +14621,7 @@ function smPoisonOnBurn(target,isBossSide){
   // v385: only the Scalding-Miasma owner's burns also poison the OPPOSING side
   const targetIsOpposing=(hasPassive('scaldingMiasma'))?(!target.isAlly):target.isAlly;
   if(!targetIsOpposing)return;
-  target.poisonStacks=Math.min(4,(target.poisonStacks||0)+(isBossSide?2:1)+statusStackBonus(target)); /* v1053 */
+  target.poisonStacks=Math.min(statusCap(target),(target.poisonStacks||0)+(isBossSide?2:1)+statusStackBonus(target)); /* v1053 */
 }
 // Central burn applicator — always triggers Scalding Miasma if active
 // v303 (12): active Chimalli (armor>0) blocks NEW status applications; existing statuses persist.
@@ -14629,7 +14629,7 @@ function applyBurn(target,stacks){
   if(perkImmune(target,'burn')){immuneFx(target,'burn');return false;} /* v1748: Wildfire */
   if((target.armor||0)>0||target._armorJustBroke){immuneFx(target,'burn');return false;} // v327: shatter blocks same-hit statuses
   statusFx(target,'burn'); /* v1025 */
-  target.burnStacks=Math.min(4,(target.burnStacks||0)+stacks+statusStackBonus(target)); /* v1053 */
+  target.burnStacks=Math.min(statusCap(target),(target.burnStacks||0)+stacks+statusStackBonus(target)); /* v1053 */
   smPoisonOnBurn(target,false);
   maybeStatusTut('burn',target); // v583
   return true;
@@ -14661,7 +14661,7 @@ function statusCount(u){
 function applyPoison(target,stacks,bypassArmor){
   if(!bypassArmor&&((target.armor||0)>0||target._armorJustBroke)){immuneFx(target,'poison');return false;} /* v1748 */
   statusFx(target,'poison'); /* v1025: only past the armour guard, so a blocked hit stays silent */
-  target.poisonStacks=Math.min(4,(target.poisonStacks||0)+stacks+statusStackBonus(target)); /* v1053 */
+  target.poisonStacks=Math.min(statusCap(target),(target.poisonStacks||0)+stacks+statusStackBonus(target)); /* v1053 */
   maybeStatusTut('poison',target); // v583
   return true;
 }
@@ -14669,7 +14669,7 @@ function applyParalyze(target,stacks){
   if(perkImmune(target,'paralyze')){immuneFx(target,'paralyze');return false;} /* v1748: Stormborn */
   if((target.armor||0)>0||target._armorJustBroke){immuneFx(target,'paralyze');return false;}
   statusFx(target,'paralyze'); /* v1025 */
-  target.paralyzStacks=Math.min(4,(target.paralyzStacks||0)+stacks+statusStackBonus(target)); /* v1053 */
+  target.paralyzStacks=Math.min(statusCap(target),(target.paralyzStacks||0)+stacks+statusStackBonus(target)); /* v1053 */
   maybeStatusTut('paralyze',target); // v583
   return true;
 }
@@ -14711,7 +14711,7 @@ function applyDrunk(target,stacks,friendly){
   // drunk onto the OPPOSING side still respects the shield.
   if(!friendly&&((target.armor||0)>0||target._armorJustBroke)){immuneFx(target,'drunk');return false;} /* v1748 */
   statusFx(target,'drunk'); /* v1025 */
-  target.drunkStacks=Math.min(4,(target.drunkStacks||0)+stacks+statusStackBonus(target,friendly)); /* v1053 */
+  target.drunkStacks=Math.min(friendly?Math.max(4,target.drunkStacks||0):statusCap(target),(target.drunkStacks||0)+stacks+statusStackBonus(target,friendly)); /* v1053 */
   reverieRecalc(target);
   return true;
 }
@@ -17217,7 +17217,7 @@ function rollCrit(bonus=0,isEnemy=false,unit=null){
 }
 /* v1748: bpn() is the multiplier every special's damage passes through (vassal, god and enemy
    specials, plus the action-panel preview), so Sun's Price's +10% special damage rides here. */
-function bpn(u){return (((u&&u.burnStacks)||0)>0?(1-Math.min(u.burnStacks,4)*0.15):1);} /* v1781: Burn only (a debuff, stays multiplicative). Sun's Price, Huehuecoyotl Ayotl and Ixtab Rope moved into the additive damage bucket (actorBonusPct) */ /* v1764: Ayotl + Ixtab Rope specials live here -- specialDmg() was never called */
+function bpn(u){return (((u&&u.burnStacks)||0)>0?(1-Math.min(u.burnStacks,5)*0.15):1);} /* v1781: Burn only (a debuff, stays multiplicative). Sun's Price, Huehuecoyotl Ayotl and Ixtab Rope moved into the additive damage bucket (actorBonusPct) */ /* v1764: Ayotl + Ixtab Rope specials live here -- specialDmg() was never called */
 /* ═══════════ v1748: ELEMENTAL PERKS (step 1) ═══════════
    Every unit, ally or enemy, carries its element's perk. Perks are self-contained: each one
    changes only the unit that has it (Bedrock counts Earth units but still only grows Earth units).
@@ -17576,7 +17576,7 @@ function strikeDmg(actor,target){
   const atkMult=1+(0.10*(actor.atkBuffStacks||0)); /* v1780: dead obsidianEdge x1.20 removed -- nothing set it; Obsidian Edge works through atkMult (audit D1) */
   const defMult=1+(0.10*(target.defBuffStacks||0));
   let raw=a*atkMult-r*defMult*0.4+Math.random()*4-2;
-  if((actor.burnStacks||0)>0)raw*=(1-Math.min(actor.burnStacks,4)*0.15);
+  if((actor.burnStacks||0)>0)raw*=(1-Math.min(actor.burnStacks,5)*0.15);
   raw=Math.round(raw); /* v1781: Strike Boost and Ixtab Rope moved to the additive damage bucket. This also ends enemy strikes being scaled by the PLAYER's Strike Boost (same class as audit B1) */
   const dmg=Math.max(1,Math.round(raw));
   if(rollCrit(0,false,actor)){addLog(isEs()?`<span style="color:#ffd700;font-size:10px">⚡ ¡Crítico!</span>`:`<span style="color:#ffd700;font-size:10px">⚡ Critical!</span>`);strikeDmg._lastCrit=true;return Math.round(dmg*(actor._critMult||2));}
@@ -24147,7 +24147,7 @@ function checkDeadlyButterflyContact(attacker,target){
   const isItzpap=target.baseGodId==='itzpapalotl'||target.id==='god_itzpapalotl';
   const isNight=target.element==='night';
   if(!isItzpap&&!isNight)return;
-  if((attacker.woundStacks||0)>=4)return;
+  if((attacker.woundStacks||0)>=statusCap(attacker))return;
   if(applyWound(attacker,1)){
     addLog(isEs()?`<span class="log-wound">🦋 Mariposa Mortal: ${attacker.icon} ${liveName(attacker)} → HERIDA ×${attacker.woundStacks} (golpeó a ${target.icon} ${liveName(target)})</span>`:`<span class="log-wound">🦋 Deadly Butterfly: ${attacker.icon} ${attacker.name} → WOUND ×${attacker.woundStacks} (struck ${target.icon} ${target.name})</span>`);
     renderBattle();
@@ -26648,7 +26648,7 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.pl
        hasPassive gate). Was unconditional, so a summoned Tlazolteotl poisoned Mictlantecuhtli's
        host. Gated on her own pk: kept in her Layer 8 boss fight, dropped when summoned. */
     let selfP=0;
-    if(u.pk==='uncleanPurification')ae.filter(e=>e.currentHp>0).forEach(e=>{e.poisonStacks=Math.min(4,(e.poisonStacks||0)+1);selfP++;});
+    if(u.pk==='uncleanPurification')ae.filter(e=>e.currentHp>0).forEach(e=>{e.poisonStacks=Math.min(Math.max(4,e.poisonStacks||0),(e.poisonStacks||0)+1);selfP++;});
     addLog(isEs()?`<span class="log-heal">\u{1F33A} ¡La Que Come Inmundicia! +${totHeal} PV + limpieza a su hueste \u2014 \u{1F922} Veneno \u00d71 a ${pz}${selfP?` y a ${selfP} de los suyos`:''}</span>`:`<span class="log-heal">\u{1F33A} She Who Eats Filth! +${totHeal} HP + cleanse to her host \u2014 \u{1F922} Poison \u00d71 to ${pz}${selfP?` and ${selfP} of her own`:''}</span>`);return;
   }
   if(ak==='godbaneBlowgun'&&aa.length){ /* v708: 5 random hits, doubled against gods */
@@ -27124,8 +27124,8 @@ function enemyOverhealActive(){return (G.enemies||[]).some(e=>e&&e.currentHp>0&&
    enemy self-buffs (boss specials buffing their own side), and putting the gate in the helper
    means those sites need no classification and cannot drift out of sync later. */
 const BUFF_CAP_BASE=4;
-/* v1053: Tlalli Iyollo — debuffs YOUR SIDE inflicts land with one extra stack. The CAP stays 4;
-   this only means single-stack debuffs reach that cap in two applications instead of four.
+/* v1053: Tlalli Iyollo — debuffs YOUR SIDE inflicts land with one extra stack. v2010: the cap on
+   enemies is 5 too, see statusCap().
 
    The helpers take (target, stacks) and are never told who applied it, so side is inferred from
    the TARGET: a debuff on an enemy came from the player. Strict `isAlly===false` (mkEnemy always
@@ -27160,6 +27160,8 @@ function riteThorns(target,dmg){
     addLog('<span class="log-wound">'+riteIcon('thorn')+' '+t('ui.trite.b.thorn')+': '+liveName(q.u)+' \u2212'+q.n+' '+(isEs()?'PV':'HP')+'</span>');
     try{animateHit(q.id,q.n,false);animateStatusPop(q.id,riteIcon('thorn')+' '+t('ui.trite.b.thorn'),'#9fd070',13);}catch(x){}try{renderBattle();}catch(x){}},650);
 }
+/* v2010 [Genaro]: under Tlalli Iyollo the statuses YOU inflict also stack to 5, like buffs. Enemies only: your own side still caps at 4. */
+function statusCap(target){return (target&&target.isAlly===false&&tlalliIyolloOn())?5:4;}
 function buffCap(unit){return (unit&&unit.isAlly!==false&&tlalliIyolloOn())?5:BUFF_CAP_BASE;}
 /* Allies only. Enemy heals keep the hard MAX ceiling -- a patron passive never applies to them. */
 function overhealCeil(unit){
@@ -27199,8 +27201,8 @@ function healTo(unit,amt){
   if(unit.isAlly)riteEchoNote('heal',unit,a); /* v1988 */
   return Math.min(overhealCeil(unit),(unit.currentHp||0)+a); /* v1050 */
 }
-function applyWound(unit,stacks,bypassArmor){if(!bypassArmor&&((unit.armor||0)>0||unit._armorJustBroke)){immuneFx(unit,'wound');return false;} /* v1748 */statusFx(unit,'wound'); /* v1025 */unit.woundStacks=Math.min(4,(unit.woundStacks||0)+stacks+statusStackBonus(unit)); /* v1053 */return true;} /* v998: see applyPoison */
-function applyLethargy(unit,stacks,bypassArmor){if(!bypassArmor&&((unit.armor||0)>0||unit._armorJustBroke)){immuneFx(unit,'lethargy');return false;} /* v1748 */statusFx(unit,'lethargy'); /* v1025 */unit.lethargyStacks=Math.min(4,(unit.lethargyStacks||0)+stacks+statusStackBonus(unit)); /* v1053 */return true;} /* v998: see applyPoison */
+function applyWound(unit,stacks,bypassArmor){if(!bypassArmor&&((unit.armor||0)>0||unit._armorJustBroke)){immuneFx(unit,'wound');return false;} /* v1748 */statusFx(unit,'wound'); /* v1025 */unit.woundStacks=Math.min(statusCap(unit),(unit.woundStacks||0)+stacks+statusStackBonus(unit)); /* v1053 */return true;} /* v998: see applyPoison */
+function applyLethargy(unit,stacks,bypassArmor){if(!bypassArmor&&((unit.armor||0)>0||unit._armorJustBroke)){immuneFx(unit,'lethargy');return false;} /* v1748 */statusFx(unit,'lethargy'); /* v1025 */unit.lethargyStacks=Math.min(statusCap(unit),(unit.lethargyStacks||0)+stacks+statusStackBonus(unit)); /* v1053 */return true;} /* v998: see applyPoison */
 // v535: oblated specials store a flat npCost captured at oblation time; scale it like effectiveNpCost
 // (lethargy ×1.30/stack on the patron, level gate 40+→×1.25 / 50+→×1.5) so it isn't frozen at low cost.
 /* v773: the oblated special now costs what a native special of the same base would.
@@ -28680,7 +28682,7 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
   if(G._chimX2&&_pk.armX<PERK.ireChimalli)_pk.armX=PERK.ireChimalli;
   {const _ba=perkActor(isEnemyAttacking);if(_ba&&target&&!!_ba.isAlly!==!!target.isAlly)_bp+=actorBonusPct(_ba,dmgKindOf(isEnemyAttacking))+((dmgKindOf(isEnemyAttacking)==='special'||(dmgKindOf(isEnemyAttacking)==='strike'&&G._comboAct&&G._comboAct.strike))?comboDmgPct(_ba):0) /* v1840: Unbroken Chain strike */+comboBurstPct(_ba,dmgKindOf(isEnemyAttacking));} /* v1803: + combo burst */ /* v1792: + combo share */ /* Special/Strike Boost, Sun's Price, Ayotl, Ixtab */
   /* v981 Septic Claws: +5% per Poison stack on an enemy, every source (patron passive, player only). */
-  if(!target.isAlly&&hasPassive('septicClaws')){const _pS=Math.min(4,target.poisonStacks||0);if(_pS>0)_bp+=0.05*_pS;}
+  if(!target.isAlly&&hasPassive('septicClaws')){const _pS=Math.min(5,target.poisonStacks||0);if(_pS>0)_bp+=0.05*_pS;}
   /* v882 Nappatecuhtli Reed: vs Paralyzed enemies, every source. */
   if(!target.isAlly&&(target.paralyzStacks||0)>0){const _pa=getOfferingEffects().paralyzeAmp||0;if(_pa>0)_bp+=_pa;}
   /* v1012 Coyolxauhqui Disk: Night ally, +6% per distinct negative status on the target. */
@@ -28713,7 +28715,7 @@ function applyArmorDamage(target,dmg,isEnemyAttacking){
     }
   }
   // WOUND multiplier: +10% per stack (max 4)
-  const wStacks=Math.min(4,target.woundStacks||0);
+  const wStacks=Math.min(5,target.woundStacks||0);
   if(wStacks>0)dmg=Math.round(dmg*(1+0.10*wStacks));
   /* v1781: DAMAGE REDUCTIONS add up (Yopaat Flint + Reed Raft), capped at 90%, applied once below. */
   let _red=0,_rrHit=false;
@@ -30612,13 +30614,13 @@ function renderActionPanel(){
       const def=_magStrike?(ae[0].res||0):(ae[0].def||0);
       const base=_magStrike?(actor.mag||0):(actor.atk||0);
       const boost=1+actorBonusPct(actor,'strike')+ihiyotlPct()+comboBurstPv(actor,'strike'); /* v1805: + combo burst · v1781: the real bucket (was a stale x1.2 that ignored Strike Boost II); Ihiyotl adds in */
-      const burnPenalty=actor.burnStacks>0?(1-Math.min(actor.burnStacks,4)*0.15):1;
+      const burnPenalty=actor.burnStacks>0?(1-Math.min(actor.burnStacks,5)*0.15):1;
       /* v1259: Ihiyotl Steam multiplies the whole first offensive action (applyArmorDamage).
          The preview ignored it, so the button disagreed with the hit while it was armed. */
       const _ihiM=(G._ihiyotlArmed&&!G._ihiyotlUsed)?(getOfferingEffects().ihiyotlSteam||1):1;
       const lo=Math.max(1,Math.round((base-def*0.4-2)*boost*burnPenalty));
       const hi=Math.max(1,Math.round((base-def*0.4+2)*boost*burnPenalty));
-      const burnNote=actor.burnStacks>0?` <span style="color:#e07020;font-size:9px">🔥-${Math.round(Math.min(actor.burnStacks,4)*15)}%</span>`:'';
+      const burnNote=actor.burnStacks>0?` <span style="color:#e07020;font-size:9px">🔥-${Math.round(Math.min(actor.burnStacks,5)*15)}%</span>`:'';
       const ihiNote=_ihiM>1?` <span style="color:#a0d8e0;font-size:9px" title="Ihiyotl Steam — first offensive action">💨${_ihiM}×</span>`:'';
       /* v1016: Huehuecoyotl chain readout, shown where the player is actually choosing whether to
          keep the streak alive. "armed" = one special cast, the bonus lands on the NEXT one. */
@@ -30672,7 +30674,7 @@ function renderActionPanel(){
       const lo=Math.max(1,Math.round((raw-2)*mul)),hi=Math.max(1,Math.round((raw+2)*mul));
       const nTxt=_pvo.n?(_pvo.n+'× '):'';
       const fullTxt=(_pvo.full&&t.currentHp>=t.maxHp)?(isEs()?' (×1.5 a PV completos)':' (×1.5 full HP)'):'';
-      const burnSpecNote=(actor.burnStacks||0)>0?` <span style="color:#e07020;font-size:9px">🔥-${Math.round(Math.min(actor.burnStacks,4)*15)}%</span>`:'';
+      const burnSpecNote=(actor.burnStacks||0)>0?` <span style="color:#e07020;font-size:9px">🔥-${Math.round(Math.min(actor.burnStacks,5)*15)}%</span>`:'';
       specLine2=`${nTxt}${(_pvo.r||isAoe)?'~':''}${lo===hi?hi:lo+'–'+hi} ${stIco(isM?'mag':'atk')} ${statLbl(isM?'mag':'atk')}${_pvo.r?' random':_aoeLbl}${_pvo.x||''}${fullTxt}${burnSpecNote} · ${effCost} ${statLbl('tp')}`;
     }else if(gd?.ak==='featherEmbrace'){
       // v310: mirror the actual execution formula (mag×1.5 − targetRES×0.4, ×ATK/MAG-UP, ×specialBoost)
@@ -30767,14 +30769,14 @@ function renderActionPanel(){
     if(gd)flatBonus=godSpecFlat[gd.ak]??0; /* v1502: no god handler adds the vassal +5 */
     const specMult=gd?.ak&&godSpecMult[gd.ak]?godSpecMult[gd.ak]:((actor&&!actor.isGod&&(actor.baseId||actor.id)==='ocetekuani')?1.5:(vassalSpecMult[_abEn]||1)); /* v1348: per-hit 1.5x; Chest-Render keeps 1.7 */
     if(vassalSpecMult[_abEn])flatBonus=0; // mult-based abilities don't use flat additive
-    const mixBurnPenalty=(actor.type==='MIX'&&(actor.burnStacks||0)>0)?(1-Math.min(actor.burnStacks,4)*0.15):1;
-    const burnPenalty=(actor.burnStacks||0)>0?(1-Math.min(actor.burnStacks,4)*0.15):1;
+    const mixBurnPenalty=(actor.type==='MIX'&&(actor.burnStacks||0)>0)?(1-Math.min(actor.burnStacks,5)*0.15):1;
+    const burnPenalty=(actor.burnStacks||0)>0?(1-Math.min(actor.burnStacks,5)*0.15):1;
     const _perkM=sunDmgMult(actor)*coyotlMult(actor)*ixtabMult(actor); /* v1764 */
     const lo=Math.max(1,Math.round(((base*specMult)+flatBonus-def*0.4-2)*boost*(actor.type==='MIX'?mixBurnPenalty:burnPenalty)*_perkM));
     const hi=Math.max(1,Math.round(((base*specMult)+flatBonus-def*0.4+2)*boost*(actor.type==='MIX'?mixBurnPenalty:burnPenalty)*_perkM));
       const typeEmoji=isMagSpec?'🪄':'🗡️';
       const typeLbl=statLbl(isMagSpec?'mag':'atk');
-      const burnSpecNote=(actor.burnStacks||0)>0?` <span style="color:#e07020;font-size:9px">🔥-${Math.round(Math.min(actor.burnStacks,4)*15)}%</span>`:'';
+      const burnSpecNote=(actor.burnStacks||0)>0?` <span style="color:#e07020;font-size:9px">🔥-${Math.round(Math.min(actor.burnStacks,5)*15)}%</span>`:'';
       specLine2=`${isAoe?'~':''}${lo}–${hi} ${typeEmoji} ${typeLbl}${_aoeLbl}${burnSpecNote} · ${effCost} ${statLbl('tp')}`;
     }else{
       specLine2=`${isAoe?'AoE · ':''}${effCost} TP`;
