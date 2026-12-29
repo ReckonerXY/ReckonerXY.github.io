@@ -9372,7 +9372,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2017'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2018'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -38603,12 +38603,19 @@ html.tablet #notif{top:calc(var(--sat) + 10px)}
 @media (orientation:portrait) and (max-width:780px){html.tablet .god-grid{zoom:.78}}
 @media (orientation:portrait){html.tablet-fs #screen-intro.active{padding-top:60px}}
 /* v2017: lighter battle intro on tablets. Animated filters, clipping and shadows made iPad Safari redraw every card on every frame;
-   the two codices now fade in whole, and only the boss and its name plate move. */
+   only opacity and transform move here, which the GPU does without redrawing.
+   v2018 [Genaro: "the codex unfurl animation no longer occurs"]: the unfurl is back. The codex frame and its background (::before, intro only)
+   stretch open from the left, and the cards turn open one after another with the same timing as on desktop. */
+@keyframes cxtOpen{0%{transform:scaleX(0)}100%{transform:none}}
+@keyframes cxtUnfold{0%{opacity:0;transform:rotateY(-85deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes cxtUnroll{0%{opacity:0}100%{opacity:1}}
 @keyframes cxtRise{0%{opacity:0;transform:scale(1.45) translateY(-10px)}52%{opacity:1;transform:scale(.95)}72%{transform:scale(1.03)}100%{opacity:1;transform:none}}
 @keyframes cxtPlate{0%{opacity:0;transform:translateY(-50%) scaleX(.6)}18%{opacity:1;transform:translateY(-50%)}78%{opacity:1}100%{opacity:0;transform:translateY(-50%)}}
-html.tablet body.codex-ui #screen-battle.cx-intro .cx-page,html.tablet body.codex-ui #screen-battle.cx-intro .cx-fold{animation-name:cxtUnroll;animation-fill-mode:backwards}
-html.tablet body.codex-ui .uc.cx-unfold{animation:none}
+html.tablet body.codex-ui #screen-battle.cx-intro .cx-page{animation:none;isolation:isolate;background:none!important;box-shadow:none!important}
+html.tablet body.codex-ui #screen-battle.cx-intro .cx-page::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:6px;background:var(--pbg);pointer-events:none}
+html.tablet body.codex-ui #screen-battle.cx-intro .cx-page::before,html.tablet body.codex-ui #screen-battle.cx-intro .cx-page::after{transform-origin:0 50%;animation:cxtOpen calc(.5s*var(--kaK,1.25)) cubic-bezier(.3,.6,.2,1) both}
+html.tablet body.codex-ui #screen-battle.cx-intro .cx-page>.row-lbl,html.tablet body.codex-ui #screen-battle.cx-intro .cx-page>.cmb-chip,html.tablet body.codex-ui #screen-battle.cx-intro .cx-fold{animation:cxtUnroll calc(.5s*var(--kaK,1.25)) ease-out backwards}
+html.tablet body.codex-ui .uc.cx-unfold{animation-name:cxtUnfold}
 html.tablet body.codex-ui .uc.cx-boss-rise{animation-name:cxtRise}
 html.tablet body.codex-ui .cx-plate{animation-name:cxtPlate}
 html.tablet body.codex-ui #screen-battle.cx-intro-boss #cx-enemy.cx-impact,html.tablet body.codex-ui #screen-battle.cx-intro-mini #cx-enemy.cx-impact{animation:cxShake .38s linear both}
