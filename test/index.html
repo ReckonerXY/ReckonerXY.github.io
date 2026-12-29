@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2019</title>
+<title>Teotlan TEST v2020</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9387,7 +9387,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2019'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2020'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -20497,7 +20497,7 @@ function l9TauntSummon(done){ /* v1000: done() replaces the hardcoded buildRound
     if(typeof done==='function')done(); else buildRoundQueue(); /* v1000 */
   },L9_TAUNT_HOLD_MS);
 }
-function startBattle(){try{if(window._startMeter)window._startMeter();}catch(_sm){}G._tabBattle=(G._tabBattle||0)+1; /* v1990: tabFit measures afresh each battle */ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
+function startBattle(){G._xbScene=false;try{if(window._startMeter)window._startMeter();}catch(_sm){}G._tabBattle=(G._tabBattle||0)+1; /* v1990: tabFit measures afresh each battle */ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
   if(G.pendingEvent&&G.chosenDifficulty!=='boss'){if(!G.eventHistory.includes(G.pendingEvent))G.eventHistory.push(G.pendingEvent);G.pendingEvent=null;}
   G._fromChoice=false;G._afterEv=false;G._altPathNew=false;
   G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoRec=null;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
@@ -21148,7 +21148,6 @@ function runXbalanqueEntrance(){
     def:Math.round(sc(T.def||0,lv)),res:Math.round(sc(T.res||0,lv)),
     maxNP:np,currentNP:np,enemyLevel:lv,isAlly:false};
   G.enemies.push(x);                               /* STEP 1 -- array is now 2+ */
-  fxSummon&&fxSummon(x.id);
   her.currentHp=0;                                 /* STEP 2 -- only now is she removed */
   G._unitStates=G._unitStates||{};G._unitStates[her.id]='slain';
   G._deathProcessed=G._deathProcessed||new Set();G._deathProcessed.add(her.id);
@@ -21157,8 +21156,60 @@ function runXbalanqueEntrance(){
   addLog(isEs()?`<span class="log-ab">\u{1F406} Un dardo atraviesa la garganta de Tlazolteotl. No termina de caer cuando él ya está de pie donde ella estaba.</span>`:'<span class="log-ab">\u{1F406} A dart takes Tlazolteotl through the throat. She does not finish falling before he is already standing where she stood.</span>');
   addLog(isEs()?`<span class="log-god">\u{1F406} <strong>XBALANQUE</strong> \u2014 el Gemelo que ya venció un inframundo \u2014 entra al campo.</span>`:'<span class="log-god">\u{1F406} <strong>XBALANQUE</strong> \u2014 the Twin who beat an underworld once \u2014 takes the field.</span>');
 }
+/* v2020 [Genaro: "when Xbalanque is unlocked i did not notice when Tlazolteotl was killed and replaced"]: the swap is staged at the
+   end of round 1, before the round-end effects: 1 Godbane Blowgun darts fly in from off the field and kill Tlazolteotl; 2 Xbalanque's
+   card lands in her place; 3 his cinematic; 4 his name and title; then round 2 is built as before. The data swap is still
+   runXbalanqueEntrance(), run in one go on the last dart (he is pushed before she falls, see v912), so rules and turn order are
+   unchanged. A tap skips from step 2 on; the kill always plays. With effects off the swap is instant and a banner says so. */
+function xbalSwapDue(){
+  if(!G._xbalanquePending||G._xbalanqueDone||(G.roundNum||0)<1||G._xbScene)return false;
+  if(!(G.units||[]).some(u=>u&&u.currentHp>0))return false;
+  return (G.enemies||[]).some(e=>e&&e.id==='boss_tlazolteotl_8'&&e.currentHp>0);
+}
+function xbalScene(done){
+  const scr=document.getElementById('screen-battle'),her=G.enemies.find(e=>e&&e.id==='boss_tlazolteotl_8'),en=G.enemies,rid=G._runId;
+  const reduce=(typeof matchMedia==='function')&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const same=()=>G&&G.enemies===en&&G._runId===rid&&scr&&scr.classList.contains('active');
+  const tell=()=>notify(isEs()?'<strong>Xbalanque</strong> derriba a Tlazolteotl y toma su lugar':'<strong>Xbalanque</strong> strikes down Tlazolteotl and takes her place','#e0b070');
+  if(!scr||!scr.classList.contains('active')||reduce||!document.body.classList.contains('codex-ui')||(typeof fxOn==='function'&&!fxOn())||!window._mfxDarts){
+    runXbalanqueEntrance();renderBattle();tell();done();return;}
+  G._xbScene=true;G.battlePhase='idle';G.selectedActorId=null;G._actingEnemy=null;renderBattle();
+  const ep=document.getElementById('cx-enemy'),K=0.825;let stop=null,plate=null,card=null,over=false,swapped=false;
+  const swap=()=>{if(swapped)return;swapped=true;her.currentHp=Math.max(1,her.currentHp);her.armor=0;scr.classList.add('xb-wait');runXbalanqueEntrance();AUD.play('death_enemy',{gap:250});renderBattle();};
+  const finish=()=>{if(over)return;over=true;if(stop)stop();
+    document.removeEventListener('pointerdown',finish,true);document.removeEventListener('keydown',finish,true);
+    window._cxHoldEnt=window._cxSeq=false;if(window._mfxEntSkip)window._mfxEntSkip();
+    if(plate)plate.remove();if(card)card.classList.remove('cx-boss-rise');if(ep)ep.classList.remove('cx-impact');
+    scr.classList.remove('xb-wait','cx-intro-boss');G._xbScene=false;
+    if(!same())return;
+    swap();scr.classList.remove('xb-wait');renderBattle();done();};
+  const arrive=()=>{if(over)return;if(!same()){finish();return;}
+    scr.classList.remove('xb-wait');renderBattle();
+    card=document.querySelector('#erow .uc[data-uid="boss_xbalanque_8"]');
+    document.addEventListener('pointerdown',finish,true);document.addEventListener('keydown',finish,true);
+    scr.style.setProperty('--kaK',String(K));scr.classList.add('cx-intro-boss');window._cxSeq=true;
+    if(card){card.style.setProperty('--cxbd','0s');card.classList.add('cx-boss-rise');}
+    stop=introClock([[500*K,()=>{AUD.play('boss_enter');if(ep){ep.classList.remove('cx-impact');void ep.offsetWidth;ep.classList.add('cx-impact');}}],
+      [950*K+350,()=>{if(card)card.classList.remove('cx-boss-rise');if(window._mfxBossSwap)window._mfxBossSwap('xbalanque','boss_xbalanque_8');const t0=performance.now();
+        stop=introClock([[0,name]],()=>!(window._mfxEntBusy&&window._mfxEntBusy())||performance.now()-t0>9000);}]]);};
+  const name=()=>{const x=G.enemies.find(e=>e&&e.id==='boss_xbalanque_8');
+    if(ep&&x){plate=document.createElement('div');plate.className='cx-plate';plate.innerHTML='<b>'+x.name+'</b><span>'+flavorDisp(x)+'</span>';plate.style.setProperty('--cxpd','0s');ep.appendChild(plate);}
+    stop=introClock([[1800*K+50,finish]]);};
+  /* the last action of round 1 finishes first, then a short breath */
+  const wait=Math.max(0,(window._mfxHoldUntil||0)-performance.now())+450;
+  setTimeout(()=>{if(!same()){finish();return;}
+    her.armor=0;const n=5,part=Math.max(1,Math.floor(her.currentHp/n));AUD.play('special_cast',{gap:300});
+    const ok=window._mfxDarts(her.id,n,j=>{if(!same())return;
+        const last=j===n-1,d=last?Math.max(1,her.currentHp):Math.min(part,her.currentHp-1);
+        animateHit(her.id,d,false,last);
+        if(last)swap();else{her.currentHp=Math.max(1,her.currentHp-d);if(!mfxBeatPatch(her.id))renderBattle();}},
+      ()=>setTimeout(arrive,450));
+    if(!ok){swap();tell();setTimeout(arrive,900);}
+  },wait);
+}
 function buildRoundQueue(){
-  runXbalanqueEntrance(); /* v912: BEFORE the aE snapshot below */
+  if(G._xbScene)return;
+  if(!(G.captureQueue.length&&!G.capActive)&&xbalSwapDue()){xbalScene(()=>buildRoundQueue());return;} /* v2020: staged, then this runs again */
   G._belicCascading=false; // safety: any unfinished cascade from prior round is cancelled
   if(G.captureQueue.length&&!G.capActive){processNextCap();return;}
   const aP=G.units.filter(u=>u.currentHp>0);
@@ -30137,7 +30188,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
   renderRes('rb-battle');
   const isL2=G.layer===2;const isL3=G.layer===3;const isL4=G.layer===4;
   const layerName=layerDisplayName(G.layer); // v744
-  const bt=G.battleNum===8?t('ui.ban.boss',{name:(G._cipactliPhase?'Cipactli':G.layer===5?(G.l5BossChoice==='xiuhtecuhtli'?'Xiuhtecuhtli':'Malinalxochitl'):layerBossName(G.layer))}) /* v1399: ES */ /* v778: was a hand-kept chain with no L9 case, so it announced Xolotl; now from MICTLAN_LAYERS, and names Cipactli once the second wave is up */:G.battleNum===5?(G.layer===9?t('ui.ban.deadGods'):G.layer===5?t('ui.ban.rises',{name:'Tlacateocotl'}):G.layer===7?t('ui.ban.rises',{name:'Ometochtli'}):G.layer===6?t('ui.ban.shoreDemigods'):isL4?'Mictlampehecatl!':isL3?t('ui.ban.risePl',{name:isEs()?'Xiuhnel y Mimich':'Xiuhnel & Mimich'}):isL2?t('ui.ban.rises',{name:'Quinametzin'}):t('ui.ban.rises',{name:'Xochitonal'})):t('ui.ban.battle',{layer:layerName,n:G.battleNum}); /* v1846 [Genaro]: every battle is Hard since v1809, so the [Hard]/[Difícil] tag said nothing */
+  const bt=G.battleNum===8?t('ui.ban.boss',{name:(G._cipactliPhase?'Cipactli':G.layer===8&&G._xbalanqueDone&&!G._xbScene?'Xbalanque':G.layer===5?(G.l5BossChoice==='xiuhtecuhtli'?'Xiuhtecuhtli':'Malinalxochitl'):layerBossName(G.layer))}) /* v1399: ES */ /* v778: was a hand-kept chain with no L9 case, so it announced Xolotl; now from MICTLAN_LAYERS, and names Cipactli once the second wave is up */:G.battleNum===5?(G.layer===9?t('ui.ban.deadGods'):G.layer===5?t('ui.ban.rises',{name:'Tlacateocotl'}):G.layer===7?t('ui.ban.rises',{name:'Ometochtli'}):G.layer===6?t('ui.ban.shoreDemigods'):isL4?'Mictlampehecatl!':isL3?t('ui.ban.risePl',{name:isEs()?'Xiuhnel y Mimich':'Xiuhnel & Mimich'}):isL2?t('ui.ban.rises',{name:'Quinametzin'}):t('ui.ban.rises',{name:'Xochitonal'})):t('ui.ban.battle',{layer:layerName,n:G.battleNum}); /* v1846 [Genaro]: every battle is Hard since v1809, so the [Hard]/[Difícil] tag said nothing */
   /* v1622: the layer's glyph leads the label (text goes in as a text node -- it was textContent before) */
   const _phSet=function(el){if(!el)return;el.innerHTML=mtlSym(G.layer,1,'ph-sym');el.appendChild(document.createTextNode(bt));};
   _phSet(document.getElementById('phase-ban'));
@@ -37081,7 +37132,7 @@ function sideBossFor(enemies){
   return null;}
 /* v1470: a layer boss is a god -- match the boss unit to a GODS_FX id (Malinalxochitl or Xiuhtecuhtli on L5) */
 function layerBossGodFor(enemies){
-  for(const e of (enemies||[])){if(!e||!e.isBoss||e.isMiniBoss)continue;const s=(String(e.id)+' '+String(e.baseId||'')+' '+String(e.name||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); /* ids are short ('boss_tepy_8'), names are not */
+  for(const e of (enemies||[])){if(!e||!e.isBoss||e.isMiniBoss)continue;if(e.id==='boss_tlazolteotl_8'&&G._xbalanqueDone)continue; /* v2020: he has taken her place */const s=(String(e.id)+' '+String(e.baseId||'')+' '+String(e.name||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); /* ids are short ('boss_tepy_8'), names are not */
     const g=GODS_FX.find(x=>s.indexOf(x.id)>=0);if(g)return {key:g.id,uid:String(e.id)};}
   return null;}
 const S={on:true,fx:null,key:null,host:null,enemiesRef:null,boss:null,bossKind:null,bossUid:null,entPending:false,entScr:null,entT:null,warm:false,
@@ -37090,6 +37141,20 @@ try{if(localStorage.getItem('teotlan_mfx')==='off'||window._safeGfx)S.on=false;}
 window._mfxEntBusy=function(){return !!(S.on&&(S.entPending||S.entT));}; /* v1602: lets the battle start wait out a boss entrance */
 window._mfxEntSkip=function(){if(S.entPending){S.entPending=false;S.entDoneUid=S.bossUid;}}; /* v2019: the intro was tapped away, or is over */
 window._mfxEntName=function(){return entName();};
+/* v2020: a new layer boss walks in mid-battle: his background from here on, and his entrance cinematic */
+window._mfxBossSwap=function(key,uid){if(!S.on)return;S.boss=key;S.bossKind='layer';S.bossUid=uid;S.entK=LB_ENTR[key]||null;S.entPending=!!(S.entK&&!MFX_REDUCE&&uid!==S.entDoneUid);};
+/* v2020: Godbane Blowgun with nobody on the field to blow it: n darts from off the right edge into one card. onHit(j) runs as each
+   dart lands, onEnd once the animation is over. False when it can't play. */
+window._mfxDarts=function(uid,n,onHit,onEnd){
+  if(!S.on||!S.fx||MFX_REDUCE||!bg)return false;const T=rectOf(uid);if(!T)return false;
+  S.fx.play('blowgun');const C=S.fx.cine;if(!C)return false;C.sp=.75;
+  C.spec={caster:{x:S.fx.w+8,y:T.y+T.h*.35,w:0,h:0},foes:[T],friends:[],hits:Array(n).fill(0),gods:[true],crits:[],kills:[]};
+  S.rec={k:null,caster:{id:''},side:'e',sp:C.sp,hits:[],heals:[],t0:performance.now(),started:true,cine:C};
+  let j=0;const t0=performance.now();
+  const step=()=>{const live=S.fx&&S.fx.cine===C&&performance.now()-t0<8000;
+    while(j<n&&(!live||C.t>=.19+j*.12))onHit(j++);
+    if(live)requestAnimationFrame(step);else onEnd();};
+  requestAnimationFrame(step);return true;};
 let bg=null,fg=null;
 function ensureCanvases(){
   if(bg)return;
@@ -38650,6 +38715,8 @@ html.tablet #notif{top:calc(var(--sat) + 10px)}
    stretch open from the left, and the cards turn open one after another with the same timing as on desktop. */
 @keyframes cxtOpen{0%{transform:scaleX(0)}100%{transform:none}}
 @keyframes cxtUnfold{0%{opacity:0;transform:rotateY(-85deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+#screen-battle.xb-wait .uc[data-uid="boss_xbalanque_8"]{display:none!important}
+#erow>.uc[data-uid="boss_xbalanque_8"]{order:-1} /* v2020: he stands where Tlazolteotl stood; his turn order is unchanged */
 @keyframes cxtUnroll{0%{opacity:0}100%{opacity:1}}
 @keyframes cxtRise{0%{opacity:0;transform:scale(1.45) translateY(-10px)}52%{opacity:1;transform:scale(.95)}72%{transform:scale(1.03)}100%{opacity:1;transform:none}}
 @keyframes cxtPlate{0%{opacity:0;transform:translateY(-50%) scaleX(.6)}18%{opacity:1;transform:translateY(-50%)}78%{opacity:1}100%{opacity:0;transform:translateY(-50%)}}
