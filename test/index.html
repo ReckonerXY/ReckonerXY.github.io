@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2008</title>
+<title>Teotlan TEST v2009</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -2805,6 +2805,7 @@ body.fx-min .bless-spark{display:none}
 #tecpatl-panel-shop .pen-panel.sq-frame{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0!important;padding:10px 24px!important;--sqw:30px}
 #tecpatl-panel-shop .pen-panel>div:first-child{margin:0!important;white-space:nowrap}
 #relic-bar-shop{padding:0!important;flex:0 1 auto}
+#tecpatl-panel-shop:not(:empty)~#relic-bar-shop{flex:1 1 100%} /* v2009 [Genaro]: offerings on their own row under the penance */
 /* v1801 [Genaro: the offering icons poked up under the header]: smaller plates + glyphs in the Tianguis row, a hair of top room */
 #relic-bar-shop{margin-top:3px;gap:4px}
 #relic-bar-shop .relic{width:22px;height:22px;font-size:14px;border-radius:5px}
@@ -4359,8 +4360,8 @@ Object.assign(T_EN,{
   'ev.l8holes.sluggish':'{icon} {name} surfaces sluggish: LETHARGY ×1 next battle.',
   'ev.l8holes.barely':'{icon} {name} surfaces barely moving: LETHARGY ×2 next battle.',
   'ui.spoils.enterLayer':'Enter Layer {n} →',
-  'ui.penance.activeTitle':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Active Penance (×{mult} TEOTL)',
-  'ui.penance.activeLine':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Active Penance — TEOTL ×{mult}',
+  'ui.penance.activeTitle':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Penance (×{mult} TEOTL)',
+  'ui.penance.activeLine':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Penance — TEOTL ×{mult}',
   'ui.penance.none':'No active Tecpatl modifiers this run.',
   'ui.penance.tier':'Tier {n}', /* v1300 */
   'ui.party.patron':'Patron God',
@@ -5551,8 +5552,8 @@ Object.assign(T_ES,{
   'ev.l8holes.sluggish':'{icon} {name} sale aletargado: LETARGO ×1 en la siguiente batalla.',
   'ev.l8holes.barely':'{icon} {name} sale apenas moviéndose: LETARGO ×2 en la siguiente batalla.',
   'ui.spoils.enterLayer':'Entrar al Nivel {n} →',
-  'ui.penance.activeTitle':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Penitencia activa (×{mult} TEOTL)',
-  'ui.penance.activeLine':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Penitencia activa — TEOTL ×{mult}',
+  'ui.penance.activeTitle':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Penitencia (×{mult} TEOTL)',
+  'ui.penance.activeLine':'<svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> Penitencia — TEOTL ×{mult}',
   'ui.penance.none':'No hay modificadores de Tecpatl activos en esta partida.',
   'ui.penance.tier':'Rango {n}', /* v1300 */
   'ui.party.patron':'Dios patrón',
@@ -9375,7 +9376,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2008'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2009'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
