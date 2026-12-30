@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2021</title>
+<title>Teotlan TEST v2022</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -9387,7 +9387,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2021'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2022'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -10706,7 +10706,7 @@ function _applyDayRecoilBase(u){
 
 // ── LAYER 4: CEHUÉLŌYĀN ──
 const CEHUYLOAN_WATER_CAPS=[
-  {id:'cw1',name:'Horn Lizard',nameEs:'Lagarto Cornudo',icon:'🦎',element:'water',type:'PHYS',hp:130,atk:12,mag:0,def:22,res:10,np:30,npCost:21,ability:'Spiny Guard',abilityEs:'Guardia Espinosa',ad:'Grant self + 1 random ally 10% max-HP Chimalli',adEs:'Otorga a sí mismo y a 1 aliado al azar Chimalli por 10% de PV máx.',ak:'spinyGuard',acd:13,fv:5},
+  {id:'cw1',name:'Teciuhtlazqui',nameEs:'Teciuhtlazqui',icon:'🧊',element:'water',type:'MAG',hp:130,atk:0,mag:12,def:22,res:10,np:30,npCost:21,ability:'Ice Wall',abilityEs:'Muro de Hielo',ad:'Grant self + 1 random ally 10% max-HP Chimalli',adEs:'Otorga a sí mismo y a 1 aliado al azar Chimalli por 10% de PV máx.',ak:'spinyGuard',acd:13,fv:5},
   {id:'cw2',name:'Mountain Badger',nameEs:'Tejón de Montaña',icon:'🦡',element:'water',type:'MAG',hp:100,atk:0,mag:12,def:14,res:10,np:32,npCost:28,ability:'Burrow Mend',abilityEs:'Remiendo de Madriguera',ad:'AoE heal 22% HP + 1 random ally 7% max-HP Chimalli',adEs:'Curación en área de 22% de PV + Chimalli por 7% de PV máx. a 1 aliado al azar',ak:'burrMend',acd:14,fv:5},
   {id:'cw3',name:'Frost Nahual',nameEs:'Nahual de Escarcha',icon:'🐺',element:'water',type:'PHYS',hp:75,atk:20,mag:0,def:7,res:5,np:22,npCost:12,ability:'Cold Dash',abilityEs:'Embestida Helada',ad:'1.2×ATK, 2 hits to 1 target + {{st:burn}} ×1 per hit',adEs:'1.2×ATQ, 2 golpes a 1 enemigo + {{st:burn}} ×1 por golpe',ak:'coldDash',acd:10,fv:5},
   {id:'cw4',name:'Frozen Crotalus',nameEs:'Crótalo Helado',icon:'🐍',element:'water',type:'PHYS',hp:110,atk:18,mag:0,def:10,res:6,np:24,npCost:14,ability:'Venom Coil',abilityEs:'Espiral Venenosa',ad:'1.5×ATK + {{st:poison}} ×2 + {{st:wound}} ×1',adEs:'1.5×ATQ a 1 enemigo + {{st:poison}} ×2 + {{st:wound}} ×1',ak:'venomCoil',acd:11,fv:5},
@@ -12859,7 +12859,7 @@ const AMOX_LORE={
   "on5":{en:"A titan of pure darkness, vast and long-limbed, that fills the deepest valleys of the mountain. It strikes in a storm of blows, each one slowing and wounding, until its prey can barely move. It is less a creature than a piece of the night that learned to hate.",es:"Un titán de oscuridad pura, enorme y de largas extremidades, que llena los valles más profundos de la montaña. Ataca en una tormenta de golpes, cada uno entorpeciendo e hiriendo, hasta que su presa apenas puede moverse. Es menos una criatura que un pedazo de noche que aprendió a odiar."},
   "xiuhnel":{en:"One of the two Cloud Serpents who hunted with Mixcoatl. Long ago Itzpapalotl came to them disguised as a beautiful woman and offered them drink. Xiuhnel drank and lay with her, and she tore his chest open and ate him. Now he winds through the Obsidian Mountain, his ribs still open, as a thing that drinks in turn, and every wound he deals heals his own.",es:"Una de las dos Serpientes de Nube que cazaban con Mixcoatl. Hace mucho, Itzpapalotl se les presentó disfrazada de mujer hermosa y les ofreció de beber. Xiuhnel bebió y se acostó con ella, y ella le abrió el pecho y lo devoró. Ahora serpentea por el Cerro de Obsidiana, con las costillas aún abiertas, como algo que bebe a su vez, y cada herida que inflige sana las suyas."},
   "mimich":{en:"The second Cloud Serpent, the one who refused the drink. When Itzpapalotl turned on his brother, Mimich ran, and she chased him across the land until she fell into a barrel cactus and he escaped. He has been surrounded by thorns ever since, and he shares his armor with whoever stands beside him.",es:"La segunda Serpiente de Nube, la que rechazó la bebida. Cuando Itzpapalotl se volvió contra su hermano, Mimich huyó, y ella lo persiguió por toda la tierra hasta que cayó en una biznaga y él escapó. Desde entonces está rodeado de espinas, y comparte su armadura con quien esté a su lado."},
-  "cw1":{en:"A small, spiny lizard that survives the biting cold by staying perfectly still. When danger comes, it puffs up its horns and hides behind them, and it lets its companions shelter there too. Hunters on the cold slopes once wore its horns as charms.",es:"Un lagarto pequeño y espinoso que sobrevive al frío que muerde quedándose perfectamente quieto. Cuando llega el peligro, infla sus cuernos y se esconde detrás de ellos, y deja que sus compañeros se refugien ahí también. Los cazadores de las laderas frías llevaban sus cuernos como amuletos."},
+  "cw1":{en:"A conjurer of hail who lives among the snows at the top of the volcanoes. Where others run from the storm, the teciuhtlazqui calls it down, turns it away from the fields and gathers the ice it leaves behind. One raised staff, and that ice piles into a wall that shelters whoever stands close.",es:"Quien conjura el granizo y vive entre las nieves en lo alto de los volcanes. Donde otros huyen de la tormenta, el teciuhtlazqui la llama, la desvía de las milpas y recoge el hielo que deja. Basta con alzar el bastón para que ese hielo se amontone en un muro que protege a quien esté cerca."},
   "cw2":{en:"A badger that digs its burrows beneath the frost, where the earth stays a little warmer. It is known to drag freezing travelers into its den and nurse them until they can walk again. It is gruff, and it bites anyone who tries to thank it.",es:"Un tejón que cava sus madrigueras bajo la escarcha, donde la tierra se mantiene un poco más tibia. Se sabe que arrastra a los viajeros congelados a su guarida y los cuida hasta que pueden caminar de nuevo. Es huraño, y muerde a quien intenta agradecerle."},
   "cw3":{en:"A sorcerer who wears the shape of a beast. Each nahual has one, and this one took his from the ice at the top of the mountain and never changed back. He lunges twice in a single breath, and the cuts his claws leave burn with cold.",es:"Un hechicero que viste la forma de una bestia. Cada nahual tiene la suya, y este tomó la suya del hielo en la cima de la montaña y nunca volvió a cambiar. Se lanza dos veces en un solo aliento, y los cortes de sus garras queman de frío."},
   "cw4":{en:"A rattlesnake that slept under the frost for so long that the ice became its scales. It coils in the snow and waits for anything warm. Its rattle is the only sound on a still, cold night, and its bite poisons and tears at the same time.",es:"Una serpiente de cascabel que durmió tanto tiempo bajo la escarcha que el hielo se volvió sus escamas. Se enrosca en la nieve y espera a todo lo que tenga calor. Su cascabel es el único sonido en una noche fría y quieta, y su mordida envenena y desgarra al mismo tiempo."},
@@ -17720,12 +17720,12 @@ function mkGod(gdId,b1){
   return _u;
 }
 /* v1931: species whose base stats were rebalanced -- captured copies (stat snapshots) are synced to the live template */
-const LIVE_STAT_IDS=new Set(['me1','xe5','xe8']); /* v1964: xe8 for the new Battle Tonic text */
+const LIVE_STAT_IDS=new Set(['me1','xe5','xe8','cw1']); /* v1964: xe8 for the new Battle Tonic text */
 /* v1959: renamed species -- captured copies pick up the live name too */
-const LIVE_NAME_IDS=new Set(['xe4','xe5','te4','te5','tt3','tt4','oe1','oe2','on1','on2','on4','oe4','xe2','cw3','cw4']); /* v1971: L2 renames; v1995-v2000: L3 renames */
+const LIVE_NAME_IDS=new Set(['xe4','xe5','te4','te5','tt3','tt4','oe1','oe2','on1','on2','on4','oe4','xe2','cw1','cw3','cw4']); /* v1971: L2 renames; v1995-v2000: L3 renames */
 /* v1999 [Genaro]: special TP cost -2 on these units -- captured copies pick up the new base cost */
 const LIVE_COST_IDS=new Set(['on2','on5','oe3','oe5','df3','dv2','dv4','dv5']);
-function syncCapStats(cu){try{const sp=cu&&(cu.baseId||cu.id);if(LIVE_NAME_IDS.has(sp)){const tn=tplById(sp);if(tn){if(cu.name)cu.name=tn.name;if(cu.nameEs)cu.nameEs=tn.nameEs;}}if(LIVE_COST_IDS.has(sp)){const tc=tplById(sp);if(tc&&tc.npCost)cu.npCost=tc.npCost;}if(!LIVE_STAT_IDS.has(sp))return;const t=tplById(sp);if(!t)return;['hp','atk','mag','def','res'].forEach(k=>{if(typeof t[k]==='number')cu[k]=t[k];});if(t.ad){cu.ad=t.ad;cu.adEs=t.adEs;}}catch(e){}}
+function syncCapStats(cu){try{const sp=cu&&(cu.baseId||cu.id);if(LIVE_NAME_IDS.has(sp)){const tn=tplById(sp);if(tn){if(cu.name)cu.name=tn.name;if(cu.nameEs)cu.nameEs=tn.nameEs;if(cu.icon&&tn.icon)cu.icon=tn.icon;if(cu.ability&&tn.ability){cu.ability=tn.ability;cu.abilityEs=tn.abilityEs;}}}if(LIVE_COST_IDS.has(sp)){const tc=tplById(sp);if(tc&&tc.npCost)cu.npCost=tc.npCost;}if(!LIVE_STAT_IDS.has(sp))return;const t=tplById(sp);if(!t)return;['hp','atk','mag','def','res'].forEach(k=>{if(typeof t[k]==='number')cu[k]=t[k];});if(cu.type==='PHYS'&&t.type==='MAG'){cu.type='MAG'; /* v2022: cw1 turned Magic -- its Soul Surge ATK follows */const _sg=G.surge&&G.surge[capKey(cu)];const _ih=_sg&&_sg.forces&&_sg.forces.ihiyotl;if(_ih&&_ih.atk){_ih.mag=(_ih.mag||0)+_ih.atk;_ih.atk=0;}}if(t.ad){cu.ad=t.ad;cu.adEs=t.adEs;}}catch(e){}}
 function mkCap(cu,slot,b1){
   syncCapStats(cu); /* v1931 */
   const ck=capKey(cu); // unique key per captured instance
@@ -22920,7 +22920,7 @@ function isAoeOrAutoSpecial(actor){
     // L4/L5 multi-hit (random targets)
     'Wind Lash', /* v1183: 'Cold Dash' removed -- single-target handler */
     // v327: support specials that wrongly demanded an enemy target (Basalt Shield bug report)
-    'Basalt Shield','Stone Protection','Ancestral Storm','Cinder Mend','Solar Bloom','Spiny Guard',
+    'Basalt Shield','Stone Protection','Ancestral Storm','Cinder Mend','Solar Bloom','Ice Wall',
     'Stone Mend','Call of the Sun','Sacred Arrow','Ancient Crush','Thorn Mangle',
     // v545: L7 rosters — multi-hit / pick-N / support
     'Ravenous Pack','Carrion Breath','Five-Rabbit Haze','Pulque Mending',"Reveler's Flurry",'Toast of War','Drunken Revel']);
@@ -25031,11 +25031,11 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
     addLog(isEs()?`<span class="log-wound">${u.icon} ¡Enjambre de Mariposas! 1.1×MAG en área + HERIDA×1 + ¡Veneno a todos!</span>`:`<span class="log-wound">${u.icon} Butterfly Swarm! 1.1×MAG AoE + WOUND×1 + Poison all!</span>`);return;
   }
   // ── L4 PLAYER ABILITIES ──
-  if(ab==='Spiny Guard'){
-    grantChimalli(u,0.1,'Spiny Guard');
+  if(ab==='Ice Wall'){
+    grantChimalli(u,0.1,'Ice Wall');
     const others=aa.filter(a=>a.id!==u.id&&a.currentHp>0&&a.isAlly);
-    if(others.length){const ally=others[Math.floor(Math.random()*others.length)];grantChimalli(ally,0.1,'Spiny Guard');addLog(isEs()?`<span class="log-heal">🦎 Guardia Espinosa: ¡${u.icon} Chimalli + ${ally.icon} ${liveName(ally)} Chimalli!</span>`:`<span class="log-heal">🦎 Spiny Guard: ${u.icon} Chimalli + ${ally.icon} ${ally.name} Chimalli!</span>`);}
-    else addLog(isEs()?`<span class="log-heal">🦎 Guardia Espinosa: ¡${u.icon} Chimalli arriba!</span>`:`<span class="log-heal">🦎 Spiny Guard: ${u.icon} Chimalli up!</span>`);
+    if(others.length){const ally=others[Math.floor(Math.random()*others.length)];grantChimalli(ally,0.1,'Ice Wall');addLog(isEs()?`<span class="log-heal">🧊 Muro de Hielo: ¡${u.icon} Chimalli + ${ally.icon} ${liveName(ally)} Chimalli!</span>`:`<span class="log-heal">🧊 Ice Wall: ${u.icon} Chimalli + ${ally.icon} ${ally.name} Chimalli!</span>`);}
+    else addLog(isEs()?`<span class="log-heal">🧊 Muro de Hielo: ¡${u.icon} Chimalli arriba!</span>`:`<span class="log-heal">🧊 Ice Wall: ${u.icon} Chimalli up!</span>`);
     return;
   }
   if(ab==='Burrow Mend'){
@@ -25219,7 +25219,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
     const h=applyArmorDamage(t,dmg,false);if(h>0){t.currentHp=Math.max(0,t.currentHp-h);animateHit(t.id,h,false,rollCrit._lc);onHitContact(u,t);refreshCaptureTargets();if(t.currentHp<=0)handleDeath(t);}
     applyWound(t,1);addLog(isEs()?`<span class="log-wound"><svg class="ic ic-rnd" aria-hidden="true"><use href="#ic-round"/></svg> ¡Tajo Pesado! ${h||0} + ¡HERIDA ×${t.woundStacks}!</span>`:`<span class="log-wound"><svg class="ic ic-rnd" aria-hidden="true"><use href="#ic-round"/></svg> Heavy Cleave! ${h||0} + WOUND ×${t.woundStacks}!</span>`);return;
   }
-  /* v1355: removed a duplicate Spiny Guard branch here -- unreachable (an earlier branch always returns first) */
+  /* v1355: removed a duplicate Ice Wall branch here -- unreachable (an earlier branch always returns first) */
   // L4/L5 AoE player-side handlers
   if(ab==='Ash Surge'||ab==='Solar Crush'||ab==='Sandblast'||ab==='Howling Drift'||ab==='Virulent Gale'||ab==='Death Screech'||ab==='Biting Draft'||ab==='Writhing Bloom'||ab==='Filthwater Plume'||ab==='Colony Sting'||ab==='Voltaic Discharge'){ // v682: L8 NIGHT AoEs join the generic block // v335: Biting Draft had no player handler (no-op fallback) — Cutting Gale now fires 1.1×MAG AoE + Burn ×1
     let tot=0;const boost=1; /* v1781: Special Boost is applied once in applyArmorDamage */
@@ -25428,7 +25428,7 @@ function fireUnitSpecial(u,ae,aa,ft){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.
   addLog(isEs()?`<span class="log-ab">${u.icon} ¡${abilityDisp(u)}!${dmgStr}${statusStr?' + '+statusStr:''}</span>`:`<span class="log-ab">${u.icon} ${abD}!${dmgStr}${statusStr?' + '+statusStr:''}</span>`);
 }
 
-function isHealAbl(ab){return['Gust Mend','Death Bloom','Dark Waters','Storm Mend','Ophidian Mother','Stone Mend','Stone Protection','Earth Bloom','Ancestral Storm','Basalt Shield','Holy Harvest','Uapantotli','Spiny Guard','Burrow Mend','Folk Remedy','Healing Rite','Surging Tide','Pulque Mending'].includes(ab);}
+function isHealAbl(ab){return['Gust Mend','Death Bloom','Dark Waters','Storm Mend','Ophidian Mother','Stone Mend','Stone Protection','Earth Bloom','Ancestral Storm','Basalt Shield','Holy Harvest','Uapantotli','Ice Wall','Burrow Mend','Folk Remedy','Healing Rite','Surging Tide','Pulque Mending'].includes(ab);}
 
 // ─── ENEMY AI ─────────────────────────────────────────────────
 /* v751: Undead Forces -- Mictlantecuhtli's boss passive (design v0_6 section 7.2).
@@ -26920,10 +26920,10 @@ function enemyFireSpecial(u,aa,ae){rollCrit._lc=false;if(!_audSpecHeal(u))AUD.pl
   }
   // ── L4 ENEMY ABILITIES ──
   if(ak==='spinyGuard'&&ae.length){
-    grantChimalli(u,0.1,'Spiny Guard');
+    grantChimalli(u,0.1,'Ice Wall');
     const others=ae.filter(x=>x.id!==u.id&&x.currentHp>0);
-    if(others.length){const ally=others[Math.floor(Math.random()*others.length)];grantChimalli(ally,0.1,'Spiny Guard');addLog(isEs()?`<span class="log-heal">🦎 Guardia Espinosa: ¡${u.icon} Chimalli + ${ally.icon} ${liveName(ally)} Chimalli!</span>`:`<span class="log-heal">🦎 Spiny Guard: ${u.icon} Chimalli + ${ally.icon} ${ally.name} Chimalli!</span>`);}
-    else addLog(isEs()?`<span class="log-heal">🦎 Guardia Espinosa: ¡${u.icon} Chimalli arriba!</span>`:`<span class="log-heal">🦎 Spiny Guard: ${u.icon} Chimalli up!</span>`);
+    if(others.length){const ally=others[Math.floor(Math.random()*others.length)];grantChimalli(ally,0.1,'Ice Wall');addLog(isEs()?`<span class="log-heal">🧊 Muro de Hielo: ¡${u.icon} Chimalli + ${ally.icon} ${liveName(ally)} Chimalli!</span>`:`<span class="log-heal">🧊 Ice Wall: ${u.icon} Chimalli + ${ally.icon} ${ally.name} Chimalli!</span>`);}
+    else addLog(isEs()?`<span class="log-heal">🧊 Muro de Hielo: ¡${u.icon} Chimalli arriba!</span>`:`<span class="log-heal">🧊 Ice Wall: ${u.icon} Chimalli up!</span>`);
     return;
   }
   if(ak==='burrMend'&&ae.length){
@@ -30784,7 +30784,7 @@ function renderActionPanel(){
        84-89 Strike. _abEn is the English dispatch key (god ak / live vassal ability) the handlers use. */
     const _abEn=gd?gd.ak:liveAbility(actor);
     /* v1502: pure support specials (Chimalli / buffs / summon) were priced as a 1.0x AoE hit */
-    const buffAbilities=new Set(['Basalt Shield','Spiny Guard','Toast of War','Cinder Mend','Call of the Sun']);
+    const buffAbilities=new Set(['Basalt Shield','Ice Wall','Toast of War','Cinder Mend','Call of the Sun']);
     const isHealSpec=healAbilities.has(specAbility)||healAbilities.has(specLabel)||healAbilities.has(_abEn);
     const isBuffSpec=buffAbilities.has(specAbility)||buffAbilities.has(_abEn);
     /* v1502 [Genaro] AUDIT: preview formulas taken from each special's handler, for every special whose
@@ -36561,8 +36561,12 @@ const VSP=(function(){
   /* ═══ Snowy peaks (L4) ═══ */
   D.v_cw1={dur:1.35,healish:true,beat:(i)=>.62+i*.13,draw(A,f){const t=A.t;snowfall(f*P(t,0,.3)*(1-P(t,1.1,1.35)),t,24);
     const other=heals(A).find(i=>i!==A.self);const tg=[[A.caster,.2]];if(other!=null&&A.friends[other])tg.push([A.friends[other],.36]);
-    tg.forEach(([R,t0])=>{const [x,y]=CC(R),v=P(t,t0,t0+.4);
-      for(let i=0;i<12;i++){const an=i*PI/6,r0=R.w*.18,r1=r0+E3(v)*R.w*.34;line(x+Math.cos(an)*r0,y+Math.sin(an)*r0*.9,x+Math.cos(an)*r1,y+Math.sin(an)*r1*.9,i%2?'#e8f6ff':'#c8a070',f*v*(1-P(t,1.05,1.3)),1.5);}
+    tg.forEach(([R,t0])=>{const [x,y]=CC(R),bot=R.y+R.h,out=1-P(t,1.05,1.3); /* v2022: hail falls and piles into a wall of ice blocks */
+      for(let i=0;i<10;i++){const v=P(t,t0-.18+i*.03,t0+.1+i*.03);if(v>0&&v<1)px(x+(hr(i*7)-.5)*R.w*.8,L(R.y-6,bot-6,v*v),2,3,i%2?'#ffffff':'#bfe0ff',f);}
+      const bw=Math.max(6,Math.round(R.w*.2)),bh=Math.max(5,Math.round(bw*.7));
+      for(let q=0;q<3;q++)for(let c=0;c<4-(q%2);c++){const v=E3(P(t,t0+.05+q*.1+c*.02,t0+.25+q*.1+c*.02));if(!(v>0))continue;
+        const bx=x-(4-(q%2))*(bw+1)/2+c*(bw+1),by=bot-(q+1)*(bh+1)+(1-v)*10,a=f*v*out*.88;
+        px(bx,by,bw,bh,'#4a9ad4',a);px(bx,by,bw-1,bh-1,'#9ad0ff',a);px(bx+1,by+1,bw-3,1,'#ffffff',a);px(bx+1,by+2,1,1,'#ffffff',a);}
       hexShield(x,y,R.w*.52*E3(P(t,t0+.3,t0+.55)),'#9ad0ff',f*P(t,t0+.3,t0+.4)*(1-P(t,1.05,1.35))*.9);});
     A.off(0,-2*bell(P(t,0,.3)));}};
   D.v_cw2={dur:1.55,healish:true,beat:(i)=>.72+i*.08,draw(A,f){const t=A.t,[cx]=CC(A.caster);A.off(0,4*bell(P(t,0,.35)));
