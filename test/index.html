@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2023</title>
+<title>Teotlan TEST v2024</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -1502,7 +1502,8 @@ body.codex-ui .uc.cx-unfold{transform-origin:0 50%;animation:kaUnfold calc(.55s*
 .amx-tag{display:inline-block;font-size:6.5px;line-height:1;padding:1px 5px;border-radius:3px;color:#1a1009;background:#d4af37;margin-left:4px}
 @media (max-width:1300px){.amx-c3 .amx-crow .amx-tag{position:absolute;left:5px;top:23px;margin:0;z-index:2}} /* v2015: room for the captive and the star */
 @media (max-width:1000px){.amx-grid.c12{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media (max-width:500px){.amx-grid.c12{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){html.tablet .amx-grid.c12{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:500px){.amx-grid.c8,html.tablet .amx-grid.c12,.amx-grid.c12{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .amx-tag.fx{animation:amxKTag .9s cubic-bezier(.3,1.4,.5,1) both}
 .amx-star.fx,.amx-lstar.fx{display:inline-block;animation:amxKStar .8s cubic-bezier(.3,1.4,.5,1) both}
 .amx-sflash{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,230,140,.9),rgba(212,175,55,0) 70%);animation:amxKStarFlash .8s ease-out both}
@@ -9392,7 +9393,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2023'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2024'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -13107,7 +13108,7 @@ function amxPlayQueue(){
       const old=document.querySelector('#amox-root .amx-cell[data-k="'+it.k+'"]');
       if(old){
         try{old.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}
-        const tmp=document.createElement('div');tmp.innerHTML=amxCellHtml(e,fx);old.replaceWith(tmp.firstChild);
+        const tmp=document.createElement('div');tmp.innerHTML=amxCellHtml(e,fx);const _nc=tmp.firstChild;old.replaceWith(_nc);amxFitNames(_nc);
       }
       const b=document.getElementById('amx-banner');if(b)b.textContent=t('ui.amox.recorded',{i:i+1,n:q.length});
       if(hasTier&&(toTier>=3||isGod)){const pc=amxTabPct(),el=document.getElementById('amx-pct-'+tab);
@@ -13129,7 +13130,17 @@ function amxPlayQueue(){
 function renderAmox(){
   const root=document.getElementById('amox-root');if(!root)return;
   root.innerHTML=AMX.view==='entry'?amxEntryHtml():amxDexHtml();
+  if(AMX.view!=='entry')amxFitNames(root);
 }
+/* v2024 [Genaro: "Mictlanpachecatl" ran out of its box]: a name wider than its box shrinks until it fits. All reads first, then the
+   writes; !important because the text-scale stylesheet sets the sizes with it. */
+function amxFitNames(el){try{const a=[...el.querySelectorAll('.amx-name')];
+  a.forEach(n=>n.style.removeProperty('font-size'));
+  a.map(n=>{const c=n.closest('.amx-cell'),av=c?c.clientWidth-8:0,w=Math.max(n.offsetWidth,n.scrollWidth);
+    return av>0&&w>av?[n,Math.floor(parseFloat(getComputedStyle(n).fontSize)*av/w*10)/10]:null;})
+   .forEach(x=>{if(x)x[0].style.setProperty('font-size',x[1]+'px','important');});}catch(e){}}
+{let _t=0;const _f=()=>{clearTimeout(_t);_t=setTimeout(()=>{const s=document.getElementById('screen-amox');if(s&&s.classList.contains('active')&&AMX.view!=='entry')amxFitNames(s);},150);};
+  window.addEventListener('resize',_f);try{document.fonts.ready.then(_f);}catch(e){}}
 function showAmox(){
   try{amoxSyncGods();}catch(_){} /* v1448: picks up starters played before tracking existed */
   try{const _A=amoxLoad();if(!_A.opened){_A.opened=true;amoxSave();}}catch(_){} /* v1446: clears the title NEW tag */
