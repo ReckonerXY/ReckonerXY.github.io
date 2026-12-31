@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2022</title>
+<title>Teotlan TEST v2023</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -3075,18 +3075,22 @@ body.fx-min .bless-spark{display:none}
 
     <!-- Export -->
     <div style="background:#120e04;border:0.5px solid #5a4a10;border-radius:10px;padding:12px;margin-bottom:12px">
-      <div style="font-size:12px;font-weight:600;color:#d4af37;margin-bottom:6px" data-i18n="ui.save.exportHead">📤 Export Save Code</div>
-      <div style="font-size:11px;color:var(--td);margin-bottom:8px" data-i18n="ui.save.exportDesc">Copy this code and store it somewhere safe. Paste it back to restore your progress.</div>
-      <textarea id="save-export-area" readonly style="width:100%;box-sizing:border-box;height:72px;font-size:10px;font-family:monospace;background:#0a0a0a;color:#a0c080;border:0.5px solid #3a4a2a;border-radius:6px;padding:6px;resize:none"></textarea>
-      <button class="btn" onclick="copySaveCode()" style="font-size:11px;margin-top:6px;width:100%" data-i18n="ui.save.copy">📋 Copy to Clipboard</button>
+      <div style="font-size:12px;font-weight:600;color:#d4af37;margin-bottom:6px" data-i18n="ui.save.exportHead">Save to a File</div>
+      <div style="font-size:11px;color:var(--td);margin-bottom:8px" data-i18n="ui.save.exportDesc">Keep a backup of your progress, or move it to another device. A run in progress is not included.</div>
+      <button class="btn" id="save-file-out" onclick="saveToFile()" style="font-size:11px;margin-top:6px;width:100%" data-i18n="ui.save.toFile">Save File</button>
     </div>
 
     <!-- Import -->
     <div style="background:#120e04;border:0.5px solid #5a4a10;border-radius:10px;padding:12px;margin-bottom:12px">
-      <div style="font-size:12px;font-weight:600;color:#d4af37;margin-bottom:6px" data-i18n="ui.save.importHead">📥 Import Save Code</div>
-      <div style="font-size:11px;color:var(--td);margin-bottom:8px" data-i18n="ui.save.importDesc">Paste a previously exported code below, then {tap} Load. <strong style="color:#e07070">This replaces your current save entirely.</strong></div>
-      <textarea id="save-import-area" placeholder="Paste save code here…" style="width:100%;box-sizing:border-box;height:72px;font-size:10px;font-family:monospace;background:#0a0a0a;color:#c0e0ff;border:0.5px solid #2a4a6a;border-radius:6px;padding:6px;resize:none"></textarea>
-      <button class="btn" onclick="loadSaveCode()" style="font-size:11px;margin-top:6px;width:100%" data-i18n="ui.save.load">📥 Load Save</button>
+      <div style="font-size:12px;font-weight:600;color:#d4af37;margin-bottom:6px" data-i18n="ui.save.importHead">Load from a File</div>
+      <div style="font-size:11px;color:var(--td);margin-bottom:8px" data-i18n="ui.save.importDesc">Choose a Teotlan save file. You can check it before it loads. <strong style="color:#e07070">It replaces your current save entirely.</strong></div>
+      <input type="file" id="save-file-in" style="display:none" onchange="loadSaveFile(this)">
+      <button class="btn" onclick="document.getElementById('save-file-in').click()" style="font-size:11px;margin-top:6px;width:100%" data-i18n="ui.save.fromFile">Choose File</button>
+      <button class="btn" id="save-old-btn" onclick="document.getElementById('save-old').style.display='block';this.style.display='none'" style="font-size:11px;margin-top:8px;width:100%;background:none;border-color:transparent;color:var(--td)" data-i18n="ui.save.oldCode">I have an old save code</button>
+      <div id="save-old" style="display:none;margin-top:8px">
+        <textarea id="save-import-area" style="width:100%;box-sizing:border-box;height:72px;font-size:10px;font-family:monospace;background:#0a0a0a;color:#c0e0ff;border:0.5px solid #2a4a6a;border-radius:6px;padding:6px;resize:none"></textarea>
+        <button class="btn" onclick="loadSaveCode()" style="font-size:11px;margin-top:6px;width:100%" data-i18n="ui.save.load">Load Code</button>
+      </div>
     </div>
 
     <!-- Wipe -->
@@ -3582,7 +3586,7 @@ const NO_TRANSLATE=new Set([
   'Xiuhtecuhtli','Opochtli','Mayahuel','Tlazolteotl','Xochiquetzal','Huitzilopochtli',
   'Toci','Patecatl','Cihuacoatl','Xbalanque','Mictlantecuhtli',
   'Cocijo','Camazotz','Tlaltecuhtli', /* v1615 audit */
-  'Xiuhnel','Mimich','Xochitonal','Quinametzin','Ometochtli','Mictlampehecatl','Ocetekuani','Tzinacan','Tecamatl','Tlatlatzin','Yohualitztli','Tecpatzin','Tlapixqui','Acaltetepon',
+  'Xiuhnel','Mimich','Xochitonal','Quinametzin','Ometochtli','Mictlanpachecatl','Ocetekuani','Tzinacan','Tecamatl','Tlatlatzin','Yohualitztli','Tecpatzin','Tlapixqui','Acaltetepon',
   'Teotlan','Mictlan','Teotl','Chimalli','Tecpatl','Octli','Macuahuitl','Tonalli','Tlaloque',
   'MAG','DEF','RES','CRIT',   // v1207: HP/TP/ATK now translate (PV/PT/ATQ)
   'Minacachalli',             // v1221: Nahuatl offering names keep their spelling
@@ -3805,7 +3809,7 @@ Object.assign(T_EN,{
   'ui.trite.d.capt':'Your first capture each battle restores {v}% HP and TP to the party (total {tot}%)','ui.trite.d.ichca':'Your Battle Codex starts each battle with Chimalli worth {v}% max HP (total {tot}%)',
   'ui.trite.d.harvest':"After each battle, gain Flowers equal to {v}% of the defeated enemies' Flower value (total {tot}%)",'ui.trite.d.ticitl':'+{v}% healing for your party (total +{tot}%)','ui.trite.d.edge':'+{v}% strike damage for your party (total +{tot}%)','ui.trite.b.cdmg':'Jaguar Fang','ui.trite.b.thorn':'Nopal Spines','ui.trite.b.curse':"Nahualli's Curse",'ui.trite.b.echo':'Mountain Echo',
   'ui.trite.d.cdmg':'+{v}% critical hit damage (total +{tot}%)','ui.trite.d.thorn':'Enemies take back {v}% of the damage they deal to your allies (total {tot}%)',
-  'ui.trite.d.curse':'The first status effect each ally inflicts in a battle gets +1 stack','ui.trite.d.echo':"Every special your patron casts echoes with a second hit or heal worth {v}% of the first (total {tot}%)",'ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.curse':'The first status effect each ally inflicts in a battle gets +1 stack','ui.trite.d.echo':"Every special your patron casts echoes with a second hit or heal worth {v}% of the first (total {tot}%). If the target falls, the hit echoes on a random enemy",'ui.trite.b.xiuh':'Xiuhmolpilli',
   'ui.trite.d.teyolia':'Battle Codex units heal {v}% max HP at the start of each round (total {tot}%)','ui.trite.d.tonalli':'Battle Codex units regain {v} TP at the start of each round (total {tot})',
   'ui.trite.d.warpath':'+{v}% Blood from battles (total +{tot}%)','ui.trite.d.pfavor':'+{v}% Cacao from battles (total +{tot}%)',
   'ui.trite.d.talon':'A unit that captures an enemy gains Chimalli equal to {v}% of its max HP (total {tot}%)','ui.trite.d.fury':'Slaying an enemy raises your combo by +{v} (total +{tot})',
@@ -4313,8 +4317,9 @@ Object.assign(T_EN,{
   'ui.msg.noCompassion':'Godly Compassion not unlocked!',
   'ui.msg.noSpareMerc':'Hired mercenaries cannot be spared.',
   'ui.msg.noSpareable':'No eligible units to spare.',
-  'ui.msg.codeCopied':'Save code copied!',
-  'ui.msg.copyFailed':'Copy failed — select and copy manually',
+  'ui.save.title':'SAVE FILES','ui.save.exportHead':'Save to a File','ui.save.exportDesc':'Keep a backup of your progress, or move it to another device. A run in progress is not included.','ui.save.toFile':'Save File',
+  'ui.save.importHead':'Load from a File','ui.save.importDesc':'Choose a Teotlan save file. You can check it before it loads. <strong style="color:#e07070">It replaces your current save entirely.</strong>','ui.save.fromFile':'Choose File','ui.save.oldCode':'I have an old save code','ui.save.load':'Load Code',
+  'ui.msg.fileSaved':'Save file created','ui.msg.fileFailed':'Could not create the save file','ui.msg.badFile':'This is not a Teotlan save file',
   'ui.msg.pasteFirst':'Paste a save code first',
   'ui.msg.badCode':'Invalid save code',
   'ui.msg.saveLoaded':'Save loaded!',
@@ -4690,7 +4695,7 @@ Object.assign(T_EN,{
   'ui.loadSave.tecpatl':'Highest Tecpatl Level',
   'ui.loadSave.confirm':'Replace Save',
   'ui.wipe.title':'Wipe All Progress?',
-  'ui.wipe.body':'This will permanently erase:<br><br>• All TEOTL and Divinity Tree progress<br>• All unlocked gods and victories<br>• All persistent flags and records<br><br><strong style="color:#e07070">This cannot be undone.</strong><br>Export a save code first if you want a backup.',
+  'ui.wipe.body':'This will permanently erase:<br><br>• All TEOTL and Divinity Tree progress<br>• All unlocked gods and victories<br>• All persistent flags and records<br><br><strong style="color:#e07070">This cannot be undone.</strong><br>Save to a file first if you want a backup.',
   'ui.wipe.confirm':'Yes, Wipe Everything',
   /* v1407: event outcomes */
   'ui.evr.xolo.fed':`The little dog laps the blood and rises, eyes kindling with ghostlight. It pads to your side, fierce and loyal.<br><em style="color:#c0e060">The Xolo Guide joins you — it acts at the end of every round.</em>`,
@@ -4881,7 +4886,7 @@ Object.assign(T_EN,{
   'ui.ftue.hireMerc':'💡 Hire a mercenary to bring an extra unit into battle',
   'ui.party.noAllies':'No allies selected.',
   'ui.deploy.mbL1':'Xochitonal Approaches','ui.deploy.mbL2':'Quinametzin Stirs','ui.deploy.mbL3':'Xiuhnel & Mimich',
-  'ui.deploy.mbL4':'Mictlampehecatl','ui.deploy.mbL5':'Tlacateocotl Approaches','ui.deploy.mbL6':'Demigods of the Shore',
+  'ui.deploy.mbL4':'Mictlanpachecatl','ui.deploy.mbL5':'Tlacateocotl Approaches','ui.deploy.mbL6':'Demigods of the Shore',
   'ui.deploy.mbL7':'Ometochtli & the Warren','ui.deploy.mbL8':'Ixpuxtequi & Nexoxcho',
   'ui.poch.noStall':'The Pochteca has not set up his stall this time. He may return after a future battle.',
   'ui.poch.reroll':'Reroll', /* v1703 · v1883: shortened (Genaro) */
@@ -4909,7 +4914,7 @@ Object.assign(T_EN,{
   'ui.syn.title':'Elemental Synergy','ui.syn.or':'or',
   'ui.syn.body':'For each {el} unit in party, strengthens all of them.',
   'ui.lv.noGain':'No gain yet — grows as you level',
-  'ui.msg.storageBlocked':"⚠ This browser is blocking saved data (private/incognito mode?). Progress won't persist — use Export Save Code to keep a backup.",
+  'ui.msg.storageBlocked':"⚠ This browser is blocking saved data (private/incognito mode?). Progress won't persist — use Options > Save Files to keep a backup.",
   'ui.ev.comingSoon':'This event is coming soon!',
   /* v1423: layer-clear screen */
   'ui.end.conquered':'{layer} Conquered','ui.end.unlocked':'{name} has been unlocked!',
@@ -4991,7 +4996,7 @@ Object.assign(T_ES,{
   'ui.trite.d.capt':'Tu primera captura de cada batalla restaura {v}% de PV y PT al grupo (total {tot}%)','ui.trite.d.ichca':'Tu C\u00f3dice de Batalla empieza cada batalla con Chimalli por {v}% de sus PV m\u00e1x. (total {tot}%)',
   'ui.trite.d.harvest':'Tras cada batalla, ganas Flores por {v}% del valor en Flores de los enemigos vencidos (total {tot}%)','ui.trite.d.ticitl':'+{v}% de curaci\u00f3n para tu grupo (total +{tot}%)','ui.trite.d.edge':'+{v}% de da\u00f1o de golpe para tu grupo (total +{tot}%)','ui.trite.b.cdmg':'Colmillo de Jaguar','ui.trite.b.thorn':'Espinas de Nopal','ui.trite.b.curse':'Maldici\u00f3n del Nahualli','ui.trite.b.echo':'Eco de la Monta\u00f1a',
   'ui.trite.d.cdmg':'+{v}% de da\u00f1o cr\u00edtico (total +{tot}%)','ui.trite.d.thorn':'Los enemigos reciben de vuelta {v}% del da\u00f1o que hacen a tus aliados (total {tot}%)',
-  'ui.trite.d.curse':'El primer estado que cada aliado inflige en una batalla suma +1 carga','ui.trite.d.echo':'Cada especial de tu patr\u00f3n resuena con un segundo golpe o curaci\u00f3n por {v}% del primero (total {tot}%)','ui.trite.b.xiuh':'Xiuhmolpilli',
+  'ui.trite.d.curse':'El primer estado que cada aliado inflige en una batalla suma +1 carga','ui.trite.d.echo':'Cada especial de tu patr\u00f3n resuena con un segundo golpe o curaci\u00f3n por {v}% del primero (total {tot}%). Si el objetivo cae, el golpe resuena en un enemigo al azar','ui.trite.b.xiuh':'Xiuhmolpilli',
   'ui.trite.d.teyolia':'Las unidades del C\u00f3dice de Batalla curan {v}% de PV m\u00e1x. al inicio de cada ronda (total {tot}%)','ui.trite.d.tonalli':'Las unidades del C\u00f3dice de Batalla recuperan {v} PT al inicio de cada ronda (total {tot})',
   'ui.trite.d.warpath':'+{v}% de Sangre de las batallas (total +{tot}%)','ui.trite.d.pfavor':'+{v}% de Cacao de las batallas (total +{tot}%)',
   'ui.trite.d.talon':'Una unidad que captura a un enemigo gana Chimalli igual al {v}% de su PV m\u00e1x. (total {tot}%)','ui.trite.d.fury':'Abatir a un enemigo sube tu combo +{v} (total +{tot})',
@@ -5498,8 +5503,7 @@ Object.assign(T_ES,{
   'ui.msg.noCompassion':'¡Compasión Divina no está desbloqueada!',
   'ui.msg.noSpareMerc':'Los mercenarios contratados no se pueden perdonar.',
   'ui.msg.noSpareable':'No hay unidades que se puedan perdonar.',
-  'ui.msg.codeCopied':'¡Código de guardado copiado!',
-  'ui.msg.copyFailed':'Falló la copia — selecciona y copia manualmente',
+  'ui.msg.fileSaved':'Archivo de partida creado','ui.msg.fileFailed':'No se pudo crear el archivo de partida','ui.msg.badFile':'Este no es un archivo de partida de Teotlan',
   'ui.msg.pasteFirst':'Pega primero un código de guardado',
   'ui.msg.badCode':'Código de guardado inválido',
   'ui.msg.saveLoaded':'¡Partida cargada!',
@@ -5653,12 +5657,13 @@ Object.assign(T_ES,{
   'ui.common.champions':'★ Campeones de Teotlan',
   // save files
   'ui.save.title':'ARCHIVOS DE PARTIDA',
-  'ui.save.exportHead':'📤 Exportar código de partida',
-  'ui.save.exportDesc':'Copia este código y guárdalo en un lugar seguro. Pégalo de vuelta para restaurar tu progreso.',
-  'ui.save.copy':'📋 Copiar al portapapeles',
-  'ui.save.importHead':'📥 Importar código de partida',
-  'ui.save.importDesc':'Pega abajo un código exportado y {tap} Cargar. <strong style="color:#e07070">Esto reemplaza tu partida actual por completo.</strong>',
-  'ui.save.load':'📥 Cargar partida',
+  'ui.save.exportHead':'Guardar en un archivo',
+  'ui.save.exportDesc':'Respalda tu progreso o pásalo a otro dispositivo. No incluye la partida en curso.',
+  'ui.save.toFile':'Guardar archivo',
+  'ui.save.importHead':'Cargar desde un archivo',
+  'ui.save.importDesc':'Elige un archivo de partida de Teotlan. Puedes revisarlo antes de cargarlo. <strong style="color:#e07070">Reemplaza tu partida actual por completo.</strong>',
+  'ui.save.fromFile':'Elegir archivo','ui.save.oldCode':'Tengo un código de partida antiguo',
+  'ui.save.load':'Cargar código',
   'ui.save.wipeHead':'⚠ Borrar todo el progreso',
   'ui.save.wipeDesc':'Borra permanentemente todos los datos del juego. Empezarás de nuevo como jugador nuevo.',
   'ui.save.wipeBtn':'🗑 Borrar todos los datos',
@@ -5940,7 +5945,7 @@ Object.assign(T_ES,{
   'ui.loadSave.tecpatl':'Nivel de Tecpatl más alto',
   'ui.loadSave.confirm':'Reemplazar partida',
   'ui.wipe.title':'¿Borrar todo el progreso?',
-  'ui.wipe.body':'Esto borrará para siempre:<br><br>• Todo el TEOTL y el progreso del Árbol de Divinidad<br>• Todos los dioses desbloqueados y las victorias<br>• Todas las marcas y registros persistentes<br><br><strong style="color:#e07070">Esto no se puede deshacer.</strong><br>Exporta un código de partida primero si quieres un respaldo.',
+  'ui.wipe.body':'Esto borrará para siempre:<br><br>• Todo el TEOTL y el progreso del Árbol de Divinidad<br>• Todos los dioses desbloqueados y las victorias<br>• Todas las marcas y registros persistentes<br><br><strong style="color:#e07070">Esto no se puede deshacer.</strong><br>Guarda primero un archivo si quieres un respaldo.',
   'ui.wipe.confirm':'Sí, borrar todo',
   /* v1407 */
   'ui.evr.xolo.fed':'El perrito lame la sangre y se levanta, con los ojos encendidos de luz fantasmal. Se pone a tu lado, fiero y leal.<br><em style="color:#c0e060">El Xolo Guía se une a ti — actúa al final de cada ronda.</em>',
@@ -6131,7 +6136,7 @@ Object.assign(T_ES,{
   'ui.ftue.hireMerc':'💡 Contrata un mercenario para sumar una unidad más a la batalla',
   'ui.party.noAllies':'No hay aliados seleccionados.',
   'ui.deploy.mbL1':'Se acerca Xochitonal','ui.deploy.mbL2':'Quinametzin despierta','ui.deploy.mbL3':'Xiuhnel y Mimich',
-  'ui.deploy.mbL4':'Mictlampehecatl','ui.deploy.mbL5':'Se acerca Tlacateocotl','ui.deploy.mbL6':'Semidioses de la Orilla',
+  'ui.deploy.mbL4':'Mictlanpachecatl','ui.deploy.mbL5':'Se acerca Tlacateocotl','ui.deploy.mbL6':'Semidioses de la Orilla',
   'ui.deploy.mbL7':'Ometochtli y la Madriguera','ui.deploy.mbL8':'Ixpuxtequi y Nexoxcho',
   'ui.poch.noStall':'El Pochteca no instaló su puesto esta vez. Puede volver después de una batalla futura.',
   'ui.poch.reroll':'Renovar Ofrendas', /* v1703 · v1883: shortened · v1884: Genaro's wording */
@@ -6160,7 +6165,7 @@ Object.assign(T_ES,{
   'ui.syn.title':'Sinergia Elemental','ui.syn.or':'o',
   'ui.syn.body':'Cada unidad de {el} en el grupo las fortalece a todas.',
   'ui.lv.noGain':'Sin aumento aún — crece al subir de nivel',
-  'ui.msg.storageBlocked':'⚠ Este navegador está bloqueando los datos guardados (¿modo privado/incógnito?). Tu progreso no se guardará — usa Exportar código de partida para tener un respaldo.',
+  'ui.msg.storageBlocked':'⚠ Este navegador está bloqueando los datos guardados (¿modo privado/incógnito?). Tu progreso no se guardará — usa Opciones > Archivos de partida para tener un respaldo.',
   'ui.ev.comingSoon':'¡Este evento llegará pronto!',
   /* v1423: layer-clear screen */
   'ui.end.conquered':'{layer} conquistado','ui.end.unlocked':'¡Desbloqueaste a {name}!',
@@ -8241,7 +8246,7 @@ const SPEC_FMT_U={
     fx:'1 hit at full HP, +1 for every 20% HP missing (up to 5). Each hit applies {st:wound} \u00d72.',
     fxEs:'1 golpe con los PV completos, +1 por cada 20% de PV que le falte (hasta 5). Cada golpe aplica {st:wound} \u00d72.'}, /* v1348 */
   /* v1349: batch 4 = L4 (CEHUYLOAN water/wind + TONATIUH_DAY) + L5 (PANCUET fire/wind) + their minibosses
-     (Mictlampehecatl, Tlacateocotl). cw3 Cold Dash states the LIVE 1.2x: both live branches (ally + enemy) use
+     (Mictlanpachecatl, Tlacateocotl). cw3 Cold Dash states the LIVE 1.2x: both live branches (ally + enemy) use
      1.2x; the old text and a shadowed second ally branch say 0.9x. Ruling pending. Day units' recoil = 5% own max HP. */
   cw1:{ty:'SUP',tgL:'self + 1 random ally',tgLEs:'s\u00ed mismo + 1 aliado al azar',fx:'Itself and one random ally gain Chimalli worth 10% max HP.',fxEs:'\u00c9l mismo y un aliado al azar ganan Chimalli por 10% de PV m\u00e1x.'},
   cw2:{ty:'SUP',heal:'22%',fx:'One random ally also gains Chimalli worth 7% max HP.',fxEs:'Un aliado al azar tambi\u00e9n gana Chimalli por 7% de PV m\u00e1x.'},
@@ -8704,7 +8709,7 @@ function doTlacuiloRecord(k){
    intact, and two of them at once is out of line with everything else on the roster. */
 /* v1538 [Genaro]: GUARDIANS. Captured minibosses are their own class now -- not vassals, not gods. Identity is the species
    (baseId) against every miniboss template plus MINIBOSS_CAP_STATS, because capture strips isMiniBoss from the roster entry.
-   This also fixes v890's test, which only knew the 5 species in MINIBOSS_CAP_STATS: the other 8 (Mictlampehecatl, Tlacateocotl,
+   This also fixes v890's test, which only knew the 5 species in MINIBOSS_CAP_STATS: the other 8 (Mictlanpachecatl, Tlacateocotl,
    the Lake Lords, Ometochtli, Ixpuxtequi, Nexoxcho) could be cloned and levelled at the plain vassal Blood price. */
 let _guardianIds=null;
 function guardianIds(){
@@ -9387,7 +9392,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2022'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2023'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -10645,12 +10650,12 @@ const CAMAZOTZ_BOSS_TPL={id:'boss_camazotz',name:'Camazotz',flavor:'Death Bat Go
   ability:'Rabid Bloodrink',abilityEs:'Sorbo Rabioso',ad:'1.4\u00d7ATK to 1 of yours, heals himself for the damage dealt + {{st:wound}} \u00d71 + {{st:poison}} \u00d71',adEs:'1.4\u00d7ATQ a 1 de los tuyos, se cura por el da\u00f1o infligido + {{st:wound}} \u00d71 + {{st:poison}} \u00d71',ak:'rabidBloodrink',
   hp:620,atk:34,mag:0,def:12,res:10,np:50,npCost:22,fv:0};
 const MAYAHUEL_BOSS_TPL={id:'boss_mayahuel',name:'Mayahuel',flavor:'Maguey Goddess of Pulque',flavorEs:'Diosa Maguey del Pulque',icon:'🌵',isBoss:true,isAlly:false,element:'nature',type:'MAG',pk:'inebriatedReverie',ability:'Octli Drench',abilityEs:'Baño de Octli',ad:'1.5×MAG + 10% splash + {{st:drunk}} ×1 to ALL — her own host drinks too',adEs:'1.5×MAG + 10% salpicadura + {{st:drunk}} ×1 a TODOS — su propio bando también bebe',ak:'octliDrench',hp:800,atk:0,mag:32,def:15,res:14,np:54,npCost:24,fv:0};
-const MICTLAMPEHECATL_TPL={id:'mictlampehecatl',name:'Mictlampehecatl',flavor:'Spirit of the Northern Wind',flavorEs:'Espíritu del Viento del Norte',icon:'🌪️',isMiniBoss:true,isBoss:false,isAlly:false,element:'wind',type:'MAG',ability:'Ice Burn Storm',abilityEs:'Tormenta de Hielo y Fuego',ad:'1.1×MAG to 5 targets + {{st:burn}} ×2 each',adEs:'1.1×MAG a 5 enemigos + {{st:burn}} ×2 a cada uno',ak:'iceburnStorm',hp:480,atk:0,mag:22,def:10,res:12,np:50,npCost:29,fv:0};
+const MICTLAMPEHECATL_TPL={id:'mictlampehecatl',name:'Mictlanpachecatl',flavor:'Spirit of the Northern Wind',flavorEs:'Espíritu del Viento del Norte',icon:'🌪️',isMiniBoss:true,isBoss:false,isAlly:false,element:'wind',type:'MAG',ability:'Ice Burn Storm',abilityEs:'Tormenta de Hielo y Fuego',ad:'1.1×MAG to 5 targets + {{st:burn}} ×2 each',adEs:'1.1×MAG a 5 enemigos + {{st:burn}} ×2 a cada uno',ak:'iceburnStorm',hp:480,atk:0,mag:22,def:10,res:12,np:50,npCost:29,fv:0};
 function ixquimilliUnlocked(){return layer4Unlocked();}
 const IXQUIMILLI_BOSS_TPL={id:'boss_ixqui',name:'Ixquimilli',flavor:'Punisher God of Ice',flavorEs:'Dios Castigador del Hielo',icon:'🧊',isBoss:true,isAlly:false,element:'water',type:'PHYS',
   ability:'Frost Macuahuitl',abilityEs:'Macuahuitl Helado',ad:'1.5×ATK + {{st:wound}} ×1 + {{st:lethargy}} ×2',adEs:'1.5×ATQ + {{st:wound}} ×1 + {{st:lethargy}} ×2',ak:'frostMacuahuitl',
   hp:660,atk:28,mag:0,def:12,res:8,np:50,npCost:20,fv:0};
-// Add Mictlampehecatl capturable stats
+// Add Mictlanpachecatl capturable stats
 MINIBOSS_CAP_STATS['mictlampehecatl']={hp:170,atk:0,mag:18,def:9,res:10,np:40,npCost:34,fv:6,ability:'Ice Burn Storm',ad:'1.1×MAG to 5 targets + {{st:burn}} ×2 each',adEs:'1.1×MAG a 5 enemigos + {{st:burn}} ×2 a cada uno',ak:'iceburnStorm',type:'MAG',element:'wind'} /* v1105: display name only -- ak stays 'iceburnStorm' so the enemy-side dispatcher at ak==='iceburnStorm' is untouched */; /* v1104: element follows the template -- the enemy and the captured vassal read from different objects, so both move together or the same creature has two elements */
 function layer3Unlocked(){return Object.keys(V).some(k=>k.startsWith('layer3_')&&V[k]);}
 function layer4Unlocked(){return Object.keys(V).some(k=>k.startsWith('layer4_')&&V[k]);}
@@ -10815,7 +10820,7 @@ const STORY_LINES_L4=[
   "Eight frozen peaks rise from nothing. Between them: only wind.",
   "Cold like this does not kill cleanly. It wounds, then waits.",
   "Ixquimilli walks these mountains as a punisher. He does not stop.",
-  "Mictlampehecatl howls in every gust. You already taste blood.",
+  "Mictlanpachecatl howls in every gust. You already taste blood.",
   "This cold was made to break gods. You are not broken yet.",
   "Press on. The frozen peaks cannot hold you forever.",
 ];
@@ -10997,7 +11002,7 @@ const NEXOXCHO_TPL={id:'nexoxcho',name:'Nexoxcho',flavor:'The Jestress Who Sows 
   hp:360,atk:0,mag:29,def:10,res:15,np:52,npCost:34,fv:0}; // v707: npCost 26→34
 MINIBOSS_CAP_STATS['ixpuxtequi']={hp:195,atk:0,mag:21,def:14,res:11,np:44,npCost:34,fv:8,ability:'Descent from the Trees',ad:'1.5×MAG to 1 target + 10% splash to all others + random status ×2 each',adEs:'1.5×MAG a 1 enemigo + 10% salpicadura al resto + un estado al azar ×2 a cada uno',ak:'descentFromTrees',type:'MAG',element:'night'};
 MINIBOSS_CAP_STATS['nexoxcho']={hp:190,atk:0,mag:22,def:10,res:14,np:44,npCost:33,fv:8,ability:'Jestress Nightmare',ad:'1.1×MAG drain to 5 targets (+50% vs statused) — heals 40% of damage to self + Ixpuxtequi',adEs:'1.1×MAG de drenaje a 5 enemigos (+50% contra unidades con estados) — cura 40% del daño a sí misma y a Ixpuxtequi',ak:'jestressNightmare',type:'MAG',element:'thunder'};
-MINIBOSS_CAP_STATS['tlacateocotl']={hp:175,atk:0,mag:20,def:10,res:12,np:44,npCost:36,fv:7,ability:'Death Screech',ad:'1.4×MAG to 3 targets + 2× damage to Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',adEs:'1.4×MAG a 3 enemigos + doble daño al Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',ak:'deathScreech',type:'MAG',element:'fire'}; /* v1104: see Mictlampehecatl above -- template and cap stats move together */
+MINIBOSS_CAP_STATS['tlacateocotl']={hp:175,atk:0,mag:20,def:10,res:12,np:44,npCost:36,fv:7,ability:'Death Screech',ad:'1.4×MAG to 3 targets + 2× damage to Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',adEs:'1.4×MAG a 3 enemigos + doble daño al Chimalli + {{st:burn}} ×1 + {{st:wound}} ×1',ak:'deathScreech',type:'MAG',element:'fire'}; /* v1104: see Mictlanpachecatl above -- template and cap stats move together */
 MINIBOSS_CAP_STATS['ometochtli']={hp:188,atk:0,mag:19,def:12,res:12,np:44,npCost:34,fv:7,ability:'Drunken Revel',ad:'0.3×MAG to 6 targets + {{st:drunk}} ×1 each + summon 1 Centzon Totochtin',adEs:'0.3×MAG a 6 enemigos + {{st:drunk}} ×1 a cada uno + invoca 1 Centzon Totochtin',ak:'drunkenRevel',type:'MAG',element:'nature'};
 
 /* v1024: this list existed as THREE identical local copies (resolveCap, fireGodSpecial,
@@ -12431,7 +12436,7 @@ function amoxRegistry(){
   const gods=GODS.map(function(g,i){return {id:g.id,cat:'god',tpl:g,no:i+1,key:'G:'+g.id};});
   const godById={};gods.forEach(function(e){godById[e.id]=e;});
   /* Last-resort NAME index, unique names only -- some hand-built encounter units carry neither
-     the template id nor a baseId (L4's Mictlampehecatl is spawned as 'mict_5_<r>' /
+     the template id nor a baseId (L4's Mictlanpachecatl is spawned as 'mict_5_<r>' /
      'mict_escort_8'). Same fallback tplOf() already relies on. */
   const byName={},dupe=new Set();
   creatures.concat(gods).forEach(function(e){const nm=e.tpl&&e.tpl.name;if(!nm)return;if(byName[nm])dupe.add(nm);else byName[nm]=e;});
@@ -14381,7 +14386,7 @@ function renderRes(id){
   // v512/v513: layer minimap — per-layer mini-boss icon at B5, 💀 layer boss at B8,
   // green = cleared, gold pill = current battle
   const _mbIc={1:'🦎',2:'🗿',3:'🐍',4:'🌪️',5:'🦉',6:'🏹',7:'🐇',8:'🃏',9:'❓'}[G.layer||1]||'⚔'; /* v1516 [Genaro]: L7-L9 fell back to ⚔ -- now match the layer map (Ometochtli's rabbit, the L8 duo's card, L9's taunt) */
-  const _mbNm=(isEs()?{1:'Xochitonal',2:'Quinametzin',3:'Xiuhnel y Mimich',4:'Mictlampehecatl',5:'Tlacateocotl',6:'Los Señores del Lago',7:'Ometochtli',8:'Ixpuxtequi y Nexoxcho'}:{1:'Xochitonal',2:'Quinametzin',3:'Xiuhnel & Mimich',4:'Mictlampehecatl',5:'Tlacateocotl',6:'The Lake Lords',7:'Ometochtli',8:'Ixpuxtequi & Nexoxcho'})[G.layer||1]||t('ui.hud.miniboss'); /* v1433: ES; L7/L8 named */
+  const _mbNm=(isEs()?{1:'Xochitonal',2:'Quinametzin',3:'Xiuhnel y Mimich',4:'Mictlanpachecatl',5:'Tlacateocotl',6:'Los Señores del Lago',7:'Ometochtli',8:'Ixpuxtequi y Nexoxcho'}:{1:'Xochitonal',2:'Quinametzin',3:'Xiuhnel & Mimich',4:'Mictlanpachecatl',5:'Tlacateocotl',6:'The Lake Lords',7:'Ometochtli',8:'Ixpuxtequi & Nexoxcho'})[G.layer||1]||t('ui.hud.miniboss'); /* v1433: ES; L7/L8 named */
   let _mm='';for(let _b=1;_b<=8;_b++){const _cur=_b===G.battleNum,_done=_b<G.battleNum;const _ic=_b===5?_mbIc:_b===8?'💀':'●';const _col=_cur?'#ffd060':_done?'#50c080':'#3a3428';const _pill=_cur?'background:rgba(255,208,96,.20);border:1px solid #ffd060;border-radius:7px;padding:0 3px;':'';_mm+=`<span title="${t('ui.deploy.battleN',{n:_b})}${_b===5?' — '+t('ui.hud.miniboss')+': '+_mbNm:_b===8?' — '+t('ui.hud.layerBoss'):''}" style="color:${_col};font-size:${(_b===5||_b===8)?'11px':'9px'};${_pill}margin:0 1px">${_ic}</span>`;}
   /* v1517 [Genaro]: the deploy screen draws the big battle-node map right below the bar, so the minimap here
      only repeated it. Every other run screen (battle, event, Tianguis) keeps it -- there is always one map. */
@@ -15563,7 +15568,7 @@ function initBountyWeights(){
      three minibosses that were never in the array (Ocetekuani, Ixpuxtequi, Nexoxcho) have always
      followed; the other nine now match them, and a new miniboss is correct by default.
      Ruled with the cuts understood and accepted: Tlacateocotl -27%, Atlaua -15%, Amimitl -11%,
-     Acuecueyotl -8%, Mictlampehecatl -4%; against Mimich +59%, Xiuhnel +40%, Quinametzin +21%.
+     Acuecueyotl -8%, Mictlanpachecatl -4%; against Mimich +59%, Xiuhnel +40%, Quinametzin +21%.
      Battle-level, since minibosses arrive in groups: L3 Xiuhnel+Mimich +49%, L6 Lake Lords -11%.
      Layer BOSSES were audited at the same time and needed nothing -- no boss template is in any
      cohort, so all eleven already resolve to a clean 2.0x. */
@@ -15668,7 +15673,7 @@ function liveAd(u){ // live ability description, falling back to the stored copy
   if(!u)return '';
   const bid=u.baseId||u.id;
   /* v718: a CAPTURED miniboss is rebalanced through MINIBOSS_CAP_STATS, but tplById() returns its
-     BOSS-fight template -- so the roster card was quoting the boss numbers (Mictlampehecatl read
+     BOSS-fight template -- so the roster card was quoting the boss numbers (Mictlanpachecatl read
      "1.3xMAG AoE ... all" while actually casting 1.2xMAG at 5 targets). Prefer the capture copy.
      Guarded on !isMiniBoss/!isBoss so the live boss card still shows its own text. */
   if(typeof MINIBOSS_CAP_STATS!=='undefined'&&!u.isMiniBoss&&!u.isBoss){
@@ -16081,6 +16086,8 @@ const GOD_PORTRAITS={
   /* v1970: Quinametzin, L2 Guardian (Genaro). 64x64, same 1.45 scale as Xochitonal. */
   quinametzin:{scale:1.45,src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEiUlEQVR4nNVbPY/aQBB9RGnSQB0hUyC6FAiqQzQRFZV/BZ1/Dx2/gsrVKY11V4FcpEMUZ6HUoUlJChgzXnb9ubM+XoO9njX73s5+zXo7cIQXr3upYv+enDtSZeH4Kv0HRHw19AAAm2OC7bqvtfWDU2oHJBdAXggxAVTiHH5wehDBD06Ze1dCiAjw4nUvnPjmmKTX48kU8X6nzTeeTLFhz1ZDLyOEhAjWBdCRH0+mpfNz281+lwpw/bUvglgToFrnhEw1rz6nPNwjdE3JBqy7FLV9HXHe7tU2r3ume8fTeADwSJyTVpuFH9y9426/09rahJgHAI/E85pDnsdw4Z7CA0zEOenRfJnJE0dhek325AE6IWxB1ANU4ippEw43MXTCPYUH1CVOIPs4RwhbEPWA0XyZ1iZPy4POnqc9jQfE+x0OUYi3j7/417mW+dvlgtmgB+BRCCJpss+bQTaB6DA4mi+vBLzuNWHQ03pFXXsbEF8N1m3/riAuAAfVpI4kr2mXIjgT4BCFhcToeRlbW/ji4k/UNnyIwkyaeq/LIwVxD+C1qbp4mXtpT3DaB6hkiu5dwKkAQNa11Zrnaa7gbBhU5/fA41SXp43mSydiiAQaaTpsmu0RTHN8U76niAkC14Ka9gF06/4yYTOpqLBozF3nCVX6AMmaJzjZfVFXiHmQXPnp4GRnyOQBOmQEikKRvQAOay83tfmmPblJMFvCNPYAtZ0fojCzD2gD/H2poFFoZcusUea84U4VoaonUM1rySs2TURoLICJGBcB0BMwoUreQxQ2EkBsNTiaLzNNYDX0CleBdF9XuDoQD4ltGKHUnVX3Vu4J0uQBIQH4MpZEAPAoxM1DdMQpr+6dNiEiAIW3uAjAvaYJr8kZALBA8pCfQzIu4CQixEHzfiLPryU3QU0Q7QN0q794v8Pbx1/MBr27B3jdNG08mWb2CaUh3glyxLeNEgApYbrmaUXLaJtwHhHiIOJtwnkf8NnQmgDk/uq1a7QiwGzQw2roYTboZa7bQCMB3pNzJ2+jU7fVTYRVkAhV5gBN1wGAhXiAaUVIUEXQfUBp+qiyzHtbFwAoFoHw88/vzL1pKvzr+4/c99iMFVoZBikKLL27KxEvtDoPoHZv6hcO7Nq0AAIA5ESSbH8wYX0iVCbquxp6GcKbY5Kmud4acz4M8kDJa3JO1wNtkAcsCZAXGtPB9IVIlfxVT6CYYHUUcI1WRwFOWupT9mIkaRnqilFJABNpW/H/qsgKX0+MQsM6pMt+3GzTzlS2IjFyH5Y5+/OanLHwurnb3mXtTLZl7GLlrBEvc54IxlGAk98ck8xxN36kZeF18Zqc0wLE+x226z62636m4GXsTOTL2NHvdt1Py0ti5HXShX2Aes5vu+7DD3bGAOZ4Mi110sO2HQlFZQQAP0gKO+jK8wA/OJUqCK8xF3ZXoaofqCj0gNXQgx9c3YkKQh5gckVpDxhPpljg9t+4l0XtLMsMz7U7wTzwgpiEUgts6jB1xIpQpRMUGQbbgMgwqOJzzP70qEKao/Zcuq35vwl1p8L/AY9mbYb+O09LAAAAAElFTkSuQmCC'},
   /* v2006: Layer 3 Guardians, the Cloud Serpents (Genaro) */
+/* v2023: Mictlanpachecatl, L4 Guardian (Genaro). 64x64 */
+  mictlampehecatl:{scale:1.45,src:'data:image/png;base64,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'},
   xiuhnel:{scale:1.45,src:'data:image/png;base64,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'},
   mimich:{scale:1.45,src:'data:image/png;base64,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'},
   /* v1973: Layer 2 Earth completed -- Tecamatl, Fissure Bloom (Genaro) */
@@ -16223,6 +16230,7 @@ Object.keys(GOD_PORTRAITS).forEach(function(k){if(!GOD_PORTRAITS['boss_'+k])GOD_
    these same templates, so six of his fifteen possible gods arrived as emoji too.
    Keyed to the BARE god portrait, so this stays correct if a sprite is ever replaced. */
 const BOSS_PORTRAIT_ALIASES={boss_tepy:'tepeyollotl',boss_itzpap:'itzpapalotl',boss_ixqui:'ixquimilli',boss_mal:'malinalxochitl',boss_xiu:'xiuhtecuhtli',boss_xochi:'xochipilli'};
+['mict','mict_escort'].forEach(function(k){GOD_PORTRAITS[k]=GOD_PORTRAITS.mictlampehecatl;}); /* v2023: his fight ids are 'mict_5_<r>' and 'mict_escort_8', no baseId */
 Object.keys(BOSS_PORTRAIT_ALIASES).forEach(function(k){var t=GOD_PORTRAITS[BOSS_PORTRAIT_ALIASES[k]];if(t&&!GOD_PORTRAITS[k])GOD_PORTRAITS[k]=t;});
 /* v1161: also register the BARE abbreviation. A live boss is 'boss_tepy_<layer>', which strips
    to 'tepy' -- not 'boss_tepy' -- so the v1112 aliases above never matched in an actual boss
@@ -16816,7 +16824,7 @@ function layerLvBonus(){
    regular enemy of that battle number would. Level and ATK/MAG are untouched -- HP only.
    Also: Boss Surge / Miniboss Surge always said "and their escorts" but only reached the boss itself. Escorts
    now take them too (on top of Enemy Vassal Surge, which they already had as enemy vassals). The named escorts
-   built from boss templates (L6 trio, L7 Ometochtli) already carried bossHpMult; Mictlampehecatl (L4) did not.
+   built from boss templates (L6 trio, L7 Ometochtli) already carried bossHpMult; Mictlanpachecatl (L4) did not.
    Two more Surge bugs found while here, fixed below: Miniboss Surge never reached the minibosses (they took Boss
    Surge instead), and Boss Surge never reached the L1-L5 layer bosses. */
 /* v1935 [Genaro]: Guardian (B5) and layer boss (B8) fights, escorts included, get +10% HP, ATK and MAG on every layer. */
@@ -16933,7 +16941,7 @@ function _buildEnemySetRaw(bn,diff){
       return[tlEntry,...easyEscorts];
     }
     if(isL4){
-      // Mictlampehecatl solo midboss (Hard: +3 random L4 escorts)
+      // Mictlanpachecatl solo midboss (Hard: +3 random L4 escorts)
       const mb=MICTLAMPEHECATL_TPL;
       const lv4=eLv(bn)+layerLvBonus()+hardLvBonus();
       const mbHp=Math.round(sc(mb.hp,lv4)*(diffHpMult(diff))*bHpM);
@@ -17111,7 +17119,7 @@ function _buildEnemySetRaw(bn,diff){
         maxNP,currentNP:maxNP,npCost:28,
         poisonStacks:0,burnStacks:0,defBuff:0,armor:0,slowStacks:0,woundStacks:0,lethargyStacks:0,atkBuffStacks:0,atkBuffRounds:0,defBuffStacks:0,defBuffRounds:0,
         _raged:false,enemyLevel:lv,fv:0};
-      // Escorts: 4 random L4 WATER units + Mictlampehecatl always present
+      // Escorts: 4 random L4 WATER units + Mictlanpachecatl always present
       const escPool=CEHUYLOAN_WATER_CAPS;
       const escPicks=[];const seen=new Set();
       while(escPicks.length<4){const c=escPool[Math.floor(Math.random()*escPool.length)];if(!seen.has(c.id)){seen.add(c.id);escPicks.push(c);}}
@@ -17119,7 +17127,7 @@ function _buildEnemySetRaw(bn,diff){
       const hasBadger=escPicks.some(c=>c.id==='cw2');
       if(!hasBadger){escPicks[escPicks.length-1]=CEHUYLOAN_WATER_CAPS.find(c=>c.id==='cw2');}
       const escorts=escPicks.map((c,i)=>mkEnemy(c,i+1,1.1,lv));
-      // Mictlampehecatl as 5th escort (always, regardless of difficulty)
+      // Mictlanpachecatl as 5th escort (always, regardless of difficulty)
       const mict=MICTLAMPEHECATL_TPL;
       const mictHp=Math.round(sc(200,lv)*0.9);
       const mictMag=Math.round(sc(18,lv));
@@ -17722,7 +17730,7 @@ function mkGod(gdId,b1){
 /* v1931: species whose base stats were rebalanced -- captured copies (stat snapshots) are synced to the live template */
 const LIVE_STAT_IDS=new Set(['me1','xe5','xe8','cw1']); /* v1964: xe8 for the new Battle Tonic text */
 /* v1959: renamed species -- captured copies pick up the live name too */
-const LIVE_NAME_IDS=new Set(['xe4','xe5','te4','te5','tt3','tt4','oe1','oe2','on1','on2','on4','oe4','xe2','cw1','cw3','cw4']); /* v1971: L2 renames; v1995-v2000: L3 renames */
+const LIVE_NAME_IDS=new Set(['xe4','xe5','te4','te5','tt3','tt4','oe1','oe2','on1','on2','on4','oe4','xe2','cw1','cw3','cw4','mictlampehecatl']); /* v1971: L2 renames; v1995-v2000: L3 renames */
 /* v1999 [Genaro]: special TP cost -2 on these units -- captured copies pick up the new base cost */
 const LIVE_COST_IDS=new Set(['on2','on5','oe3','oe5','df3','dv2','dv4','dv5']);
 function syncCapStats(cu){try{const sp=cu&&(cu.baseId||cu.id);if(LIVE_NAME_IDS.has(sp)){const tn=tplById(sp);if(tn){if(cu.name)cu.name=tn.name;if(cu.nameEs)cu.nameEs=tn.nameEs;if(cu.icon&&tn.icon)cu.icon=tn.icon;if(cu.ability&&tn.ability){cu.ability=tn.ability;cu.abilityEs=tn.abilityEs;}}}if(LIVE_COST_IDS.has(sp)){const tc=tplById(sp);if(tc&&tc.npCost)cu.npCost=tc.npCost;}if(!LIVE_STAT_IDS.has(sp))return;const t=tplById(sp);if(!t)return;['hp','atk','mag','def','res'].forEach(k=>{if(typeof t[k]==='number')cu[k]=t[k];});if(cu.type==='PHYS'&&t.type==='MAG'){cu.type='MAG'; /* v2022: cw1 turned Magic -- its Soul Surge ATK follows */const _sg=G.surge&&G.surge[capKey(cu)];const _ih=_sg&&_sg.forces&&_sg.forces.ihiyotl;if(_ih&&_ih.atk){_ih.mag=(_ih.mag||0)+_ih.atk;_ih.atk=0;}}if(t.ad){cu.ad=t.ad;cu.adEs=t.adEs;}}catch(e){}}
@@ -20504,7 +20512,7 @@ function l9TauntSummon(done){ /* v1000: done() replaces the hardcoded buildRound
 function startBattle(){G._xbScene=false;try{if(window._startMeter)window._startMeter();}catch(_sm){}G._tabBattle=(G._tabBattle||0)+1; /* v1990: tabFit measures afresh each battle */ /* v1809: choosing Battle over an event dismisses it, as pickDiff used to (also ends the Xochipilli gauntlet -- v389) */
   if(G.pendingEvent&&G.chosenDifficulty!=='boss'){if(!G.eventHistory.includes(G.pendingEvent))G.eventHistory.push(G.pendingEvent);G.pendingEvent=null;}
   G._fromChoice=false;G._afterEv=false;G._altPathNew=false;
-  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoRec=null;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
+  G.combo=null;G._comboAct=null;G._comboBurst=null;G._maxCombo=0;G._riteBreath=false;G._riteEchoRec=null;G._echoCapWait=false;G._riteCurse={};G._riteThorn=null;G._riteCapt=false;G._riteFreeWin=false; /* v1927 · v1932 */G._divineSwitch=false; /* v1791: combos are battle-only */try{if(window._cxVictoryFinish)window._cxVictoryFinish();}catch(_cxv){}G._erLockH=0;{const _er=document.getElementById('erow');if(_er)_er.style.minHeight='';} /* v1712 */refreshStaleEventFight(); /* v1606 */ /* v1374: never carry a popup hold into a new fight */
   try{_amoxSeenB=new Set();amoxScanBound();}catch(_amx){} /* v1440: per-battle Glimpsed reset; roster joins from shop/events */
   // v610: silent safety net — no glow class survives into a new battle (diagnostic warn removed; it fired on v609's own soft glow, since retired)
   document.querySelectorAll('.uc.ftue-glow,.uc.ftue-glow-soft').forEach(e=>e.classList.remove('ftue-glow','ftue-glow-soft'));
@@ -23165,7 +23173,7 @@ function doPlayerTarget(enemyId){
     // mark the actor as having acted and advance qIdx NOW before returning,
     // so processCurrentSlot after capture resolution doesn't re-allow the same unit to act.
     if(G.capActive||G.captureQueue.length){
-      if(G._riteEchoRec){const _ep=BATTLE_EPOCH;waitMfxHold(()=>{if(_ep===BATTLE_EPOCH&&G.battlePhase!=='done')riteEchoFire();},2500);} /* v1988: this branch skips advanceTurn */
+      if(G._riteEchoRec&&G.capActive){const _ep=BATTLE_EPOCH;waitMfxHold(()=>{if(_ep===BATTLE_EPOCH&&G.battlePhase!=='done')riteEchoFire();},2500);} /* v1988: this branch skips advanceTurn */
       G.actedIds.add(actorId);
       try{desmodusAfterAction(actorId);}catch(e){} /* v1772: Camazotz's second action -- this branch skips advanceTurn, where it is normally granted */
       /* v1768: a bonus action (Serendipity / K'uk'ulkan) never consumes a queue slot -- same rule as advanceTurn */
@@ -28718,7 +28726,7 @@ function grantChimalli(u,pct,src){
            already ship bespoke Chimalli (Heart Jaguar 25%, Toci 40%, Huitzilopochtli 40%,
            Xochiquetzal 60%) are never walked down by it.
      Q3 -- escorts take HALF the row value.
-     Q4 -- position beats flag. Mictlampehecatl rides into the L4 boss fight as the fifth escort
+     Q4 -- position beats flag. Mictlanpachecatl rides into the L4 boss fight as the fifth escort
            while still carrying isMiniBoss; he is paid as an escort.
    The Enemy Chimalli penance runs AFTER this and stays strictly additive on top.
    Mid-battle arrivals never pass through here and are deliberately unshielded -- which is what
@@ -29646,6 +29654,7 @@ function processNextCap(){
   /* v1768: one window at a time. The deferred wake-ups below and endBattle's drain loop re-enter here without
      checking, and a second call opened the next foe's window over the open one (stuck "Defeated" card). */
   if(G.capActive){G._capPendOk=false;return;}
+  if(G._echoCapWait)return; /* v2023: the echo is on screen, the window opens right after */
   if(!G.captureQueue.length){G.capActive=false;return;}
   // v559: let the impact FX settle before the capture window takes the screen. Deferred once per
   // action burst; chained capture windows (within 2.5s) flow immediately. No effect in Minimal FX.
@@ -29663,6 +29672,11 @@ function processNextCap(){
       (function _w(){if(_cqPend()&&performance.now()-_t0<4000){setTimeout(_w,60);return;}G._capPendWait=false;G._capPendOk=true;processNextCap();})();}
     return;
   }
+  /* v2023: Mountain Echo lands before the window greys the cards, so the hit on the next foe is seen */
+  {const _er=G._riteEchoRec;if(_er&&!_er.hold){const _hold=ms=>setTimeout(()=>{G._echoCapWait=false;processNextCap();},ms);G._echoCapWait=true;
+    if(!_er.q){_er.q=true;_hold(30);return;} /* never inside the special itself: its other hits are still being counted */
+    if(G._multiHitPending&&performance.now()-_er.t<4000){_hold(120);return;}
+    if(riteEchoFire()){_hold(paceMs(650));return;}G._echoCapWait=false;}}
   G._capPendOk=false;
   G._capFxReady=false;G._lastCapFxT=Date.now();
   G.capActive=true;
@@ -30192,7 +30206,7 @@ function renderBattle(){try{comboDeathCheck();queueMicrotask(()=>{try{renderComb
   renderRes('rb-battle');
   const isL2=G.layer===2;const isL3=G.layer===3;const isL4=G.layer===4;
   const layerName=layerDisplayName(G.layer); // v744
-  const bt=G.battleNum===8?t('ui.ban.boss',{name:(G._cipactliPhase?'Cipactli':G.layer===8&&G._xbalanqueDone&&!G._xbScene?'Xbalanque':G.layer===5?(G.l5BossChoice==='xiuhtecuhtli'?'Xiuhtecuhtli':'Malinalxochitl'):layerBossName(G.layer))}) /* v1399: ES */ /* v778: was a hand-kept chain with no L9 case, so it announced Xolotl; now from MICTLAN_LAYERS, and names Cipactli once the second wave is up */:G.battleNum===5?(G.layer===9?t('ui.ban.deadGods'):G.layer===5?t('ui.ban.rises',{name:'Tlacateocotl'}):G.layer===7?t('ui.ban.rises',{name:'Ometochtli'}):G.layer===6?t('ui.ban.shoreDemigods'):isL4?'Mictlampehecatl!':isL3?t('ui.ban.risePl',{name:isEs()?'Xiuhnel y Mimich':'Xiuhnel & Mimich'}):isL2?t('ui.ban.rises',{name:'Quinametzin'}):t('ui.ban.rises',{name:'Xochitonal'})):t('ui.ban.battle',{layer:layerName,n:G.battleNum}); /* v1846 [Genaro]: every battle is Hard since v1809, so the [Hard]/[Difícil] tag said nothing */
+  const bt=G.battleNum===8?t('ui.ban.boss',{name:(G._cipactliPhase?'Cipactli':G.layer===8&&G._xbalanqueDone&&!G._xbScene?'Xbalanque':G.layer===5?(G.l5BossChoice==='xiuhtecuhtli'?'Xiuhtecuhtli':'Malinalxochitl'):layerBossName(G.layer))}) /* v1399: ES */ /* v778: was a hand-kept chain with no L9 case, so it announced Xolotl; now from MICTLAN_LAYERS, and names Cipactli once the second wave is up */:G.battleNum===5?(G.layer===9?t('ui.ban.deadGods'):G.layer===5?t('ui.ban.rises',{name:'Tlacateocotl'}):G.layer===7?t('ui.ban.rises',{name:'Ometochtli'}):G.layer===6?t('ui.ban.shoreDemigods'):isL4?'Mictlanpachecatl!':isL3?t('ui.ban.risePl',{name:isEs()?'Xiuhnel y Mimich':'Xiuhnel & Mimich'}):isL2?t('ui.ban.rises',{name:'Quinametzin'}):t('ui.ban.rises',{name:'Xochitonal'})):t('ui.ban.battle',{layer:layerName,n:G.battleNum}); /* v1846 [Genaro]: every battle is Hard since v1809, so the [Hard]/[Difícil] tag said nothing */
   /* v1622: the layer's glyph leads the label (text goes in as a text node -- it was textContent before) */
   const _phSet=function(el){if(!el)return;el.innerHTML=mtlSym(G.layer,1,'ph-sym');el.appendChild(document.createTextNode(bt));};
   _phSet(document.getElementById('phase-ban'));
@@ -31006,7 +31020,7 @@ function renderActionPanel(){
    unit, so this is behaviour-preserving in English. */
 function tplOf(list,u){
   if(!list||!u)return null;
-  const b=u.baseId||u.id||'';
+  const b0=u.baseId||u.id||'',b=/^mict_/.test(b0)?'mictlampehecatl':b0; /* v2023: old saves hold him under the old spelling */
   return list.find(function(t){return t.id===b;})
       || list.find(function(t){return t.name===u.name;})
       || null;
@@ -32019,7 +32033,7 @@ const STORY_ES=new Map([
     "Ocho cumbres heladas se alzan de la nada. Entre ellas: solo viento.",
     "Un frío así no mata limpiamente. Hiere, y luego espera.",
     "Ixquimilli recorre estas montañas como verdugo. No se detiene.",
-    "Mictlampehecatl aúlla en cada ráfaga. Ya sientes el sabor de la sangre.",
+    "Mictlanpachecatl aúlla en cada ráfaga. Ya sientes el sabor de la sangre.",
     "Este frío fue hecho para quebrar dioses. A ti todavía no te ha quebrado.",
     "Sigue adelante. Las cumbres heladas no pueden retenerte para siempre."
   ]],
@@ -34446,7 +34460,8 @@ function riteEchoFire(){
   try{
     r.heal.forEach((v,u)=>{if(u.currentHp<=0||u._sacVictim)return;const h=Math.round(v*r.pct);if(h<=0)return;
       u.currentHp=Math.max(u.currentHp,Math.min(overhealCeil(u),u.currentHp+h));th+=h;n++;animateHit(u.id,h,true);});
-    r.dmg.forEach((v,e)=>{if(e.currentHp<=0||(G.captureProcessed&&G.captureProcessed.has(e.id)))return;
+    const gone=e=>e.currentHp<=0||!!(G.captureProcessed&&G.captureProcessed.has(e.id));
+    r.dmg.forEach((v,e)=>{if(gone(e)){const alive=(G.enemies||[]).filter(x=>!gone(x));if(!alive.length)return;e=alive[Math.floor(Math.random()*alive.length)];} /* v2023 [Genaro]: the target fell -- the echo hits a random opponent instead */
       G._perkAlly=null;G._noDmgBucket=true; /* the boosts are already in v; no second Tribute, Tailwind or Stormborn */
       const h=applyArmorDamage(e,Math.max(1,Math.round(v*r.pct)),false);G._noDmgBucket=nb;n++;
       if(h>0){e.currentHp=Math.max(0,e.currentHp-h);td+=h;animateHit(e.id,h,false);
@@ -34463,6 +34478,7 @@ function riteEchoStep(id){
   const busy=()=>G.capActive||(G.captureQueue&&G.captureQueue.length)||G._belicCascading; /* those own the turn flow: never hold it */
   const wait=ms=>{const ph=G.battlePhase;G.battlePhase='player_acting';epochTimeout(()=>{if(G.battlePhase==='player_acting')G.battlePhase=ph;advanceTurn(id);},ms);return true;};
   if(G._multiHitPending&&!busy()&&performance.now()-r.t<4000)return wait(120);
+  if(G.captureQueue&&G.captureQueue.length&&!G.capActive&&!G._belicCascading)return false; /* v2023: processNextCap lands it just before the capture window */
   return (riteEchoFire()&&!busy())?wait(paceMs(650)):false;}
 /* v1985: Captive's Tribute -- the first capture of each battle */
 function riteFirstCapture(){const lv=riteLv('capt');if(!lv||G._riteCapt)return;G._riteCapt=true;const p=0.2*lv;
@@ -35301,29 +35317,33 @@ function _saveCodeObj(){
     version:291
   };
 }
+let _saveTxt=''; /* v2023 [Genaro]: files instead of copy and paste. Built when the screen opens, because a share needs the tap itself */
 async function openSaveFiles(){
   showScr('screen-savefiles');
-  // Generate export code
-  const saveObj=_saveCodeObj();
-  try{
-    const code=await _utf8ToB64(JSON.stringify(saveObj));
-    const el=document.getElementById('save-export-area');
-    if(el)el.value=code;
-  }catch(e){
-    const el=document.getElementById('save-export-area');
-    if(el)el.value='Error generating save code.';
+  const o=document.getElementById('save-old'),ob=document.getElementById('save-old-btn');if(o)o.style.display='none';if(ob)ob.style.display='';
+  _saveTxt='';try{_saveTxt=await _utf8ToB64(JSON.stringify(_saveCodeObj()));}catch(e){}
+}
+async function saveToFile(){
+  if(!_saveTxt){try{_saveTxt=await _utf8ToB64(JSON.stringify(_saveCodeObj()));}catch(e){notify(t('ui.msg.fileFailed'),'#e07070');return;}}
+  const d=new Date(),p=n=>String(n).padStart(2,'0'),nm='teotlan_save_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.txt';
+  /* iPhone / iPad: the share sheet has Save to Files, and also works from the Home Screen icon, where downloads don't */
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  if(ios&&typeof File!=='undefined'&&navigator.canShare&&navigator.share){
+    try{const f=new File([_saveTxt],nm,{type:'text/plain'});
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}
+    }catch(e){if(e&&e.name==='AbortError')return;} /* closed by the player; anything else falls through to a download */
   }
+  try{const u=URL.createObjectURL(new Blob([_saveTxt],{type:'text/plain'})),a=document.createElement('a');
+    a.href=u;a.download=nm;a.style.display='none';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);notify(t('ui.msg.fileSaved'),'#50e090');
+  }catch(e){notify(t('ui.msg.fileFailed'),'#e07070');}
 }
-
-function copySaveCode(){
-  const el=document.getElementById('save-export-area');
-  if(!el||!el.value)return;
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(el.value).then(()=>notify(t('ui.msg.codeCopied'),'#50e090')).catch(()=>fallbackCopy(el));
-  }else{fallbackCopy(el);}
-}
-function fallbackCopy(el){
-  el.select();try{document.execCommand('copy');notify(t('ui.msg.codeCopied'),'#50e090');}catch(e){notify(t('ui.msg.copyFailed'),'#e07070');}
+async function loadSaveFile(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  let parsed=null;
+  try{if(f.size<5e6)parsed=JSON.parse(await _b64ToUtf8((await f.text()).trim()));}catch(e){}
+  if(!parsed||typeof parsed!=='object'||!parsed.dt){notify(t('ui.msg.badFile'),'#e07070');return;}
+  confirmLoadSave(parsed);
 }
 
 async function loadSaveCode(){
@@ -35332,7 +35352,9 @@ async function loadSaveCode(){
   let parsed;
   try{parsed=JSON.parse(await _b64ToUtf8(el.value.trim()));}
   catch(e){notify(t('ui.msg.badCode'),'#e07070');return;}
-  // Build summary for confirmation
+  confirmLoadSave(parsed,()=>{el.value='';});
+}
+function confirmLoadSave(parsed,done){
   const dtIn=parsed.dt||{};
   const vIn=parsed.v||{};
   const unlockedSet=new Set(dtIn.unlocked||[]);
@@ -35359,12 +35381,12 @@ async function loadSaveCode(){
   const _rows=[['TEOTL',teotlAmt,'#d4af37'],[t('ui.loadSave.dt'),dtPct+'%','#60e090'],[t('ui.loadSave.gods'),godsUnlocked+'/'+godsTotal,'#7ec2ff'],[t('ui.loadSave.champs'),champCount,'#d4af37']];
   if(tpLevel>0)_rows.push([t('ui.loadSave.tecpatl'),tpLevel,'#ff8080']); /* v1404: ES */
   {const _am=parsed.amox;if(_am&&_am.e){const _n=Object.values(_am.e).filter(function(r){return (r.t||0)>0;}).length;_rows.push([t('ui.amox.btn'),_n,'#c0a0ff']);}} /* v1559 */
-  showMo('📥',t('ui.loadSave.title'),
+  showMo('',t('ui.loadSave.title'),
     '<div style="font-size:13px;line-height:1.5">'+t('ui.loadSave.body')
     +'<div style="display:inline-grid;grid-template-columns:auto auto;gap:4px 18px;margin-top:.7rem;text-align:left">'
     +_rows.map(r=>'<span style="color:var(--td)">\u2726 '+r[0]+'</span><strong style="color:'+r[2]+';text-align:right">'+r[1]+'</strong>').join('')
     +'</div></div>',
-    [{label:t('ui.loadSave.confirm'),cls:'btn-sac',fn:()=>{applyImportedSave(parsed);el.value='';notify(t('ui.msg.saveLoaded'),'#50e090');}},
+    [{label:t('ui.loadSave.confirm'),cls:'btn-sac',fn:()=>{applyImportedSave(parsed);if(done)done();notify(t('ui.msg.saveLoaded'),'#50e090');}},
      {label:t('ui.common.cancel'),fn:()=>{}}]);
 }
 
