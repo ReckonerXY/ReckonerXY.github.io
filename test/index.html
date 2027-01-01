@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2027</title>
+<title>Teotlan TEST v2028</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -632,6 +632,7 @@ body.fx-min #screen-god.gt-intro *,body.fx-min #screen-god.gt-intro .god-head-c:
 .rite-vslot{display:inline-flex;width:46px;height:46px;box-sizing:border-box;align-items:center;justify-content:center;background:#21160b;border:1px dashed #6a5a40;border-radius:6px;color:#6a5a40;font-size:20px;line-height:1}
 .rite-card .rite-art .rite-slotart .rite-plus{font-size:36px}
 .rite-card .rite-desc{font-size:11px;color:var(--td);line-height:1.35;white-space:normal;margin:2px 0 6px}
+.rg-card.rite-card .rite-desc{padding:0 3px} /* v2028 */
 .rite-card.rite-back .rite-art{font-size:64px;opacity:.75}
 .rite-card.rite-back{filter:brightness(.85)}
 .rite-plate .btn{margin-left:10px;font-size:12px;padding:4px 12px}
@@ -714,6 +715,15 @@ body.tgs-draw #panel-altar .rg-stage{opacity:1}
 @keyframes rcCard{0%{transform:translateY(140px) scale(.2) rotateY(180deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes rcCardL{0%{transform:translateY(140px) scale(.2) rotateY(180deg);opacity:0;filter:brightness(3)}60%{opacity:1;filter:brightness(2) drop-shadow(0 0 24px #ffd84a)}100%{transform:none;opacity:1;filter:none}}
 @keyframes rcPick{30%{transform:translateY(-16px) scale(1.08);filter:brightness(1.6) drop-shadow(0 0 18px #ffd84a)}100%{transform:translateY(-60px) scale(.3);opacity:0}}
+/* v2028 [Genaro: Mountain Echo's % was hidden under the frame]: the frame is 18px thick and the cards had 16px of padding.
+   From 1000px wide all the cards share one row, so a 5-card chest no longer runs off the bottom. */
+@media (min-width:601px){#rchest .rc-card{width:250px;padding-left:21px!important;padding-right:21px!important}}
+@media (min-width:1000px){#rchest .rc-row{flex-wrap:nowrap;width:96vw}#rchest .rc-card{flex:0 1 250px;width:auto;min-width:0}}
+.champ-u{cursor:pointer;transition:background .15s}.champ-u:hover{background:#2a1e0c!important}
+.champ-boon{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;cursor:help;font-size:15px;color:#d4af37;border:0.5px solid #8a6a00;border-radius:6px;padding:2px 5px;background:#1f1604}
+.champ-boon.mx{border:1px solid #ffd84a}
+.champ-boon .st,.champ-boon .tl,.champ-boon .ic{width:1.3em;height:1.3em;margin:0}
+.champ-boon b{font-size:10px;color:#f0d878}
 @media (max-width:600px){#rchest .rc-card{width:44vw}#rchest .rc-title{font-size:22px}#rchest{justify-content:flex-start;padding-top:40px;overflow-y:auto}}
 #altar-gods-list .rite-card .rite-art .tl{width:48px;height:48px;vertical-align:middle;margin:0} /* v1920 [Genaro]: the altar's 1.35em glyph rule made the Blessing quincunx ~70px, over the text */
 #altar-gods-list .rite-cover .tl{width:64px;height:64px;margin:0}
@@ -8838,16 +8848,92 @@ const _CHAMP_ICON=44;
    lines before that declaration and threw a TDZ ReferenceError on load, killing the whole
    script. A function body defers the read to render time, so it is order-independent. */
 function _champBox(){return Math.ceil(_CHAMP_ICON*1.20*GOD_CARD_SCALE);}
-function _champPartyHtml(party){
+/* v2028 [Genaro]: the record also keeps each unit's stats in the final battle, its Soul Surge levels and the run's
+   Teocalli Rite boons. Older records have none of it: their boon row and stats are simply left out. */
+function _champUnitRec(u){
+  try{
+    let sg=null;for(const k of (u.isGod?['god_'+(u.baseGodId||String(u.id).replace('god_',''))]:surgeKeysFor(u))){ /* surgeKeysFor falls back to the patron's key for any god */const f=G.surge&&G.surge[k]&&G.surge[k].forces;if(!f)continue;
+      const a=['ihiyotl','teyolia','tonalli'].map(x=>(f[x]&&f[x].lv)||0);if(a[0]||a[1]||a[2]){sg=a;break;}}
+    let cost=0;try{cost=effectiveNpCost({...u,lethargyStacks:0});}catch(e){}
+    return {hp:Math.round(u.maxHp||0),tp:Math.round(u.maxNP||0),atk:Math.round(u.atk||0),mag:Math.round(u.mag||0),def:Math.round(u.def||0),res:Math.round(u.res||0),
+      crit:Math.round((0.10+(u._critBonus||0)+(u._critInnate||0))*100),cost:cost||0,sg:sg};
+  }catch(e){return null;}
+}
+function _champBoonRec(){
+  const o={};try{RITE_BAR_IDS.concat(RITE_LV_IDS,['curse','breath','bless']).forEach(id=>{const lv=riteBoonLvNow(id);if(lv>0)o[id]=lv;});}catch(e){}
+  return o;
+}
+function _champTpl(m){
+  if(m.isGod){const g=GODS.find(x=>x.id===m.baseId)||GODS.find(x=>x.name===m.name);if(g)return g;}
+  const e=amoxEntryOf({baseId:m.baseId,name:m.name});
+  return unitDefById(m.baseId)||(e&&e.tpl)||null;
+}
+function _champName(m){const d=_champTpl(m);return (d&&L(d,'name'))||m.name;}
+function _champHead(m,e){ /* MIX only by design or through a cross-type oblation; flat boons give a MAG god a little ATK too */
+  const d=_champTpl(m)||{},r=m.r||{},ty=(m.isPatron&&e&&e.oblationGodName&&r.atk>0&&r.mag>0)?'MIX':(d.type||'');
+  const role=m.isPatron?t('ui.card.patronGod'):m.isGod?t('ui.card.allyGod'):t(isGuardian({baseId:m.baseId})?'ui.card.guardian':'ui.card.vassal');
+  return {d:d,r:m.r,ty:ty,role:role};
+}
+function _champStatRows(r,ty,sep){
+  return ['hp','tp','atk','mag','def','res'].filter(k=>(k!=='atk'||ty!=='MAG')&&(k!=='mag'||ty==='MAG'||ty==='MIX'))
+    .map(k=>'<span data-stat="'+k+'">'+stIco(k)+' <b>'+statLbl(k)+'</b> '+r[k]+'</span>')
+    .concat('<span data-stat="crit">\u{1F3AF} <b>CRIT</b> '+r.crit+'%</span>').join(sep);
+}
+function _champSurge(sg){
+  return sg?['ihiyotl','teyolia','tonalli'].map((k,i)=>sg[i]?surgeIco(k)+' '+k.charAt(0).toUpperCase()+k.slice(1)+' '+forceLvAb()+sg[i]:'').filter(Boolean).join(' \u00b7 '):'';
+}
+let _champEnts=[];
+function _champUnitAt(i,j){const e=_champEnts[i];return e&&e.party&&e.party[j];}
+function champUnitTip(ev,i,j){ /* hover: the short version */
+  const m=_champUnitAt(i,j),tt=document.getElementById('relic-tooltip');if(!m||!tt)return;_tipOwn(ev);
+  const h=_champHead(m,_champEnts[i]),sg=h.r&&_champSurge(h.r.sg);
+  tt.innerHTML='<strong>'+_champName(m)+'</strong> <span style="color:var(--td)">'+lvAb()+(m.level||1)+'</span><br>'+elemPip(m.element)+' <span style="color:var(--td);white-space:nowrap">'+h.role+'</span>'
+    +(h.r?'<br>'+_champStatRows(h.r,h.ty,'<br>'):'')+(sg?'<br><span style="color:#d4af37">'+sg.replace(/ \u00b7 /g,'<br>')+'</span>':'')
+    +(h.d.ability?'<br><span style="color:#6090e0">\u{1F52E} '+L(h.d,'ability')+'</span>':'');
+  tt.style.display='block';tt.style.left=Math.min(ev.clientX+12,window.innerWidth-216)+'px';tt.style.top=Math.min(ev.clientY+14,window.innerHeight-96)+'px';
+}
+function champUnitInfo(i,j){ /* click or tap: the full card */
+  const m=_champUnitAt(i,j);if(!m)return;relicTipHide();
+  const e=_champEnts[i],h=_champHead(m,e),d=h.d,r=h.r,sg=r&&_champSurge(r.sg);
+  const cs=(!m.isGod&&typeof MINIBOSS_CAP_STATS!=='undefined')&&MINIBOSS_CAP_STATS[m.baseId];
+  const ad=cleanseWord(chimaWord((cs&&cs.ad)||d.ad||'')),pv=m.isPatron?cleanseWord(sacWord(chimaWord(d.passive||''))):'',pi=pv.indexOf(':');
+  const pas=(x,mk,c1,c2)=>{const k=x.indexOf(':');return '<div style="margin-top:4px"><span style="color:'+c1+';font-weight:700;font-size:13.5px">'+mk+' '+(k>0?x.slice(0,k+1):x)+'</span> <em style="color:'+c2+';font-size:11px">'+(k>0?x.slice(k+1).trim():'')+'</em></div>';};
+  showMo('','','<div class="train-card'+(m.isPatron?' tc-patron':'')+'" style="text-align:left;max-width:520px;margin:0 auto">'
+    +'<div class="tc-head"><div class="tc-name">'+_champName(m)+(m.isPatron?' \u2b50':m.isGod?' \u2726':'')+'</div>'
+    +'<div class="tc-meta"><div class="tc-lv">'+t('ui.card.levelWord')+' '+(m.level||1)+'</div><div style="margin-top:2px"><span class="elem-badge" style="background:#2a1e04;color:#d4af37;border:0.5px solid #6a5210;font-size:9px">'+h.role+'</span> '+elemPip(m.element)
+    +(h.ty?' <b style="font-size:10px">'+(h.ty==='MAG'?stIco('mag'):h.ty==='MIX'?stIco('atk')+stIco('mag'):stIco('atk'))+' '+unitTypeLbl(h.ty)+'</b>':'')+'</div></div></div>'
+    +'<div class="tc-mid"><div class="tc-art">'+_champIcon(m,112)+'</div>'+(r?'<div class="tc-stats">'+_champStatRows(r,h.ty,'')+'</div>':'')+'</div>'
+    +(d.flavor?'<div style="font-size:11px;color:var(--td);font-style:italic;margin-top:4px">'+L(d,'flavor')+'</div>':'')
+    +(sg?'<div style="font-size:11px;color:#d4af37;margin-top:4px">'+sg+'</div>':'')
+    +(pv?pas(pv,'\u2b50','#d4af37','#a08040'):'')
+    +(m.isPatron&&e.oblationPassive?pas(e.oblationPassive,'\u271f','#a060e0','#8a6ab0'):'')
+    +(d.ability?'<div class="tc-spec'+_sfHd(ad)+'"><span class="tc-spec-name">'+specNameHtml(L(d,'ability'),ad)+'</span>'+(r&&r.cost?'<span class="tc-cost">'+stGlyphs(t('ui.tc.cost'))+' '+r.cost+'</span>':'')+'</div><div class="tc-desc'+_sfBd(ad)+'">'+ad+'</div>':'')
+    +'</div>',[{label:t('ui.common.close'),fn:()=>{}}]);
+}
+function champBoonTip(ev,i,id){
+  const e=_champEnts[i],lv=e&&e.boons&&e.boons[id],tt=document.getElementById('relic-tooltip');if(!lv||!tt)return;_tipOwn(ev);
+  const k=(RITE_BOONS[id]||{}).k,mx=riteBoonMax(id);
+  tt.innerHTML='<strong>'+riteIcon(id)+' '+t('ui.trite.b.'+id)+'</strong>'+((k==='stat'||k==='lv')?' <span style="color:'+(lv>=mx?'#ffd84a':'#c0b080')+'">'+lvAb()+lv+'/'+mx+'</span>':'')
+    +'<br><span style="color:#c0e060">'+riteBoonNowDesc(id,{lv:lv,gods:e.boonGods||0,el:e.patronElement})+'</span>';
+  tt.style.display='block';tt.style.left=Math.min(ev.clientX+12,window.innerWidth-236)+'px';tt.style.top=Math.min(ev.clientY+14,window.innerHeight-110)+'px';
+}
+function _champBoonsHtml(e,i){
+  const ids=Object.keys(e.boons||{}).filter(id=>RITE_BOONS[id]);if(!ids.length)return '';
+  return '<div style="font-size:10px;color:#d4af37;margin-top:8px">'+t('ui.trite.boonsT')+'</div><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:3px">'+ids.map(id=>{
+    const lv=e.boons[id],k=RITE_BOONS[id].k,a="(event,"+i+",'"+id+"')";
+    return '<span class="champ-boon'+(lv>=riteBoonMax(id)?' mx':'')+'" onmouseenter="champBoonTip'+a+'" onmousemove="champBoonTip'+a+'" onmouseleave="relicTipHide()" onclick="champBoonTip'+a+'">'+riteIcon(id)+((k==='stat'||k==='lv')?'<b>'+lv+'</b>':'')+'</span>';}).join('')+'</div>';
+}
+function _champPartyHtml(party,ei){ /* v2028: ei = entry index on the Champions screen; the conquest screen passes none */
   const _CHAMP_BOX=_champBox();
-  return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+(party||[]).map(m=>{
+  return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+(party||[]).map((m,mi)=>{
+    const ia=ei==null?'':` class="champ-u" onmouseenter="champUnitTip(event,${ei},${mi})" onmousemove="champUnitTip(event,${ei},${mi})" onmouseleave="relicTipHide()" onclick="champUnitInfo(${ei},${mi})"`;
     /* fallen units are kept in the record deliberately -- they were on the team */
     const dim=m.fallen?'opacity:.45;':'';
     const ring=m.isPatron?'border-color:#d4af37;':'border-color:var(--br);';
     const tag=m.fallen?'<span style="color:#e05050;font-size:11px"> <svg class="tl tl-skull" style="width:11px;height:11px;vertical-align:-.15em"><use href="#tl-skull"/></svg></span>':(m.undead?'<span style="color:#d4af37;font-size:9px"> \u{1F480}</span>':'');
-    return `<div style="${dim}display:flex;flex-direction:column;align-items:center;gap:2px;border:0.5px solid;${ring}border-radius:10px;padding:6px 8px 5px;background:#150f06;min-width:${_CHAMP_BOX+16}px">
+    return `<div${ia} style="${dim}display:flex;flex-direction:column;align-items:center;gap:2px;border:0.5px solid;${ring}border-radius:10px;padding:6px 8px 5px;background:#150f06;min-width:${_CHAMP_BOX+16}px">
       <div style="height:${_CHAMP_BOX}px;display:flex;align-items:center;justify-content:center;overflow:visible">${_champIcon(m,_CHAMP_ICON)}</div>
-      <div style="font-size:10.5px;color:${m.isPatron?'#d4af37':'var(--tx)'};text-align:center;line-height:1.15">${m.name}${m.isPatron?' \u2b50':''}</div>
+      <div style="font-size:10.5px;color:${m.isPatron?'#d4af37':'var(--tx)'};text-align:center;line-height:1.15">${_champName(m)}${m.isPatron?' \u2b50':''}</div>
       <div style="font-size:9px;color:var(--td)">${lvAb()}${m.level||1}${tag}</div></div>`;
   }).join('')+'</div>';
 }
@@ -8864,7 +8950,7 @@ function _champStatsHtml(e,st){
   return [['\u2694',e.battles,'battles'],['\u2b50',e.perfect,'perfect'],(e.bestCombo!=null?['\u{1F517}',e.bestCombo>=2?'\u00d7'+e.bestCombo:'\u2014','bestCombo']:['\u{1F525}',e.hard,'hard']), /* v1815: best combo replaces the hard count; older records keep theirs */['\u2756',st.captured,'captured'],['\u2620',st.slain,'slain'],['\u273f',st.sacrificed,'sacrificed'],['\u{1F54A}',st.spared,'spared']]
     .map(([ic,n,k])=>`<span>${ic} ${n||0} ${t('ui.champ.'+k)}</span>`).join('');
 }
-function _champCard(e){
+function _champCard(e,ei){
   const st=e.stats||{};
   const pen=e.penance>0?`<span style="color:#e08080"><svg class="ic ic-tec" aria-hidden="true"><use href="#ic-tecpatl"/></svg> ${t('ui.champ.penance',{n:e.penance})}${e.penanceMult?` \u00d7${(+e.penanceMult).toFixed(2)}`:''}</span>`:'<span style="color:var(--td)">'+t('ui.champ.noPenance')+'</span>';
   /* v1023: the history card is its own renderer -- v1016/v1017 added these to the CONQUERED screen
@@ -8891,10 +8977,11 @@ function _champCard(e){
     </div>
     ${penMods}
     ${oblLine}
-    ${_champPartyHtml(e.party)}
+    ${_champPartyHtml(e.party,ei)}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:10px;color:var(--td)">
       ${_champStatsHtml(e,st)}
     </div>
+    ${_champBoonsHtml(e,ei)}
     ${_champOfferingsHtml(e.offerings)}
   </div>`;
 }
@@ -8932,7 +9019,8 @@ function renderChampions(){
     </div>`;
     return;
   }
-  list.innerHTML=entries.map(_champCard).join('');
+  _champEnts=entries;relicTipHide();
+  list.innerHTML=entries.map((e,i)=>_champCard(e,i)).join('');
 }
 function goMainMenu(){showScr('screen-intro');if(window.refreshIntroButtons)window.refreshIntroButtons();}
 function showContact(){
@@ -9393,7 +9481,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2027'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2028'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -31081,7 +31169,8 @@ function recordChampionRun(chapter){
       isPatron:!!u.isPatron,isGod:!!u.isGod,
       baseId:u.baseGodId||u.baseId||null,
       fallen:(u.currentHp||0)<=0,
-      undead:!!u._undeadTemp
+      undead:!!u._undeadTemp,
+      r:_champUnitRec(u) /* v2028 */
     }));
     const entry={
       patron:G.god.id,patronName:G.god.name,patronIcon:G.god.icon,patronElement:G.god.element,
@@ -31103,6 +31192,7 @@ function recordChampionRun(chapter){
       battles:G.battlesCompleted||0,hard:G.hardBattles||0,bestCombo:G.runBestCombo||0,perfect:G.perfectBattles||0,
       stats:Object.assign({captured:0,slain:0,spared:0,sacrificed:0},G.runStats||{}),
       offerings:[...(G.offerings||[])],
+      boons:_champBoonRec(),boonGods:riteGodCount(), /* v2028 [Genaro] */
       party
     };
     ch.recent.unshift(entry);
@@ -34848,11 +34938,11 @@ function riteRelicHtml(){ /* v1930 [Genaro]: one icon per boon, its level on the
 function riteRelicHtmlOld(){const r=G.rite||{},B=r.boons||{};const lv=['hp','tp','atk','mag','def','res','crit'].concat(RITE_LV_IDS,['breath']).reduce((a,k)=>a+(B[k]||0),0);
   if(!lv&&!r.blessing)return '';
   return '<div class="relic rite-relic" data-relic="rite" onmouseenter="riteRelicTip(event)" onmousemove="riteRelicTip(event)" onmouseleave="relicTipHide()" onclick="riteBoonInfo()"><svg class="tl tl-quincunx"><use href="#tl-quincunx"/></svg>'+(lv?'<span class="relic-count">'+lv+'</span>':'')+'</div>';}
-function riteBoonNowDesc(id){const b=RITE_BOONS[id]||{},lv=riteBoonLvNow(id);
-  if(id==='panth'){const n=riteGodCount(),x=b.per*lv*n;return isEs()?'+'+x+'% de da\u00f1o del grupo ('+n+(n===1?' dios aliado':' dioses aliados')+')':'+'+x+'% party damage ('+n+(n===1?' ally god':' ally gods')+')';} /* v1985 */
+function riteBoonNowDesc(id,c){const b=RITE_BOONS[id]||{},lv=c?c.lv:riteBoonLvNow(id),gn=c?c.gods:riteGodCount(); /* v2028: c = a champion record's {lv,gods,el} instead of the live run */
+  if(id==='panth'){const n=gn,x=b.per*lv*n;return isEs()?'+'+x+'% de da\u00f1o del grupo ('+n+(n===1?' dios aliado':' dioses aliados')+')':'+'+x+'% party damage ('+n+(n===1?' ally god':' ally gods')+')';} /* v1985 */
   if(b.k==='stat')return t('ui.trite.d.'+id,{v:b.per,tot:b.per*lv}).replace(/\s*\([^)]*\)\s*$/,'').replace(/^\+\d+/,'+'+(b.per*lv));
-  if(b.k==='lv')return t('ui.trite.d.'+id,{v:b.per*lv,tot:b.per*lv,g:riteGodCount(),gt:b.per*lv*riteGodCount(),el:G.god?eb(G.god.element):''}).replace(/\s*\([^)]*\)\s*$/,'');
-  if(b.k==='bless')return t('ui.trite.d.bless',{n:G.godsBought||0});
+  if(b.k==='lv')return t('ui.trite.d.'+id,{v:b.per*lv,tot:b.per*lv,g:gn,gt:b.per*lv*gn,el:c?elemPip(c.el):(G.god?eb(G.god.element):'')}).replace(/\s*\([^)]*\)\s*$/,'');
+  if(b.k==='bless')return t('ui.trite.d.bless',{n:c?c.gods:(G.godsBought||0)});
   return t('ui.trite.d.'+id);}
 function riteRelicTip(e,id){if(id){_tipOwn(e);const tt=document.getElementById('relic-tooltip');if(!tt)return;const lv=riteBoonLvNow(id),mx=riteBoonMax(id),k=(RITE_BOONS[id]||{}).k;
     tt.innerHTML='<strong>'+riteIcon(id)+' '+t('ui.trite.b.'+id)+'</strong>'+((k==='stat'||k==='lv')?' <span style="color:'+(lv>=mx?'#ffd84a':'#c0b080')+'">'+lvAb()+lv+'/'+mx+'</span>':'')+'<br><span style="color:#c0e060">'+riteBoonNowDesc(id)+'</span>';
