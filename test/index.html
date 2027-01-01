@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Teotlan TEST v2028</title>
+<title>Teotlan TEST v2029</title>
 <meta name="robots" content="noindex,nofollow">
 <script>/* TEST PAGE ONLY: own save slot. Every localStorage key gets the "TEST:" prefix, so the live game's save on this origin is never read or written. */
 (function(){var P='TEST:',real;try{real=window.localStorage;}catch(e){return;}if(!real)return;
@@ -8852,7 +8852,7 @@ function _champBox(){return Math.ceil(_CHAMP_ICON*1.20*GOD_CARD_SCALE);}
    Teocalli Rite boons. Older records have none of it: their boon row and stats are simply left out. */
 function _champUnitRec(u){
   try{
-    let sg=null;for(const k of (u.isGod?['god_'+(u.baseGodId||String(u.id).replace('god_',''))]:surgeKeysFor(u))){ /* surgeKeysFor falls back to the patron's key for any god */const f=G.surge&&G.surge[k]&&G.surge[k].forces;if(!f)continue;
+    let sg=null;for(const k of surgeKeysFor(u)){const f=G.surge&&G.surge[k]&&G.surge[k].forces;if(!f)continue;
       const a=['ihiyotl','teyolia','tonalli'].map(x=>(f[x]&&f[x].lv)||0);if(a[0]||a[1]||a[2]){sg=a;break;}}
     let cost=0;try{cost=effectiveNpCost({...u,lethargyStacks:0});}catch(e){}
     return {hp:Math.round(u.maxHp||0),tp:Math.round(u.maxNP||0),atk:Math.round(u.atk||0),mag:Math.round(u.mag||0),def:Math.round(u.def||0),res:Math.round(u.res||0),
@@ -9481,7 +9481,7 @@ const STORY_LINES_L2=[
   "His heart beats inside the mountain itself.",
   "Cross. Or be buried."
 ];
-const GAME_VERSION='v2028'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
+const GAME_VERSION='v2029'; /* v1904: label was left at v1902 in v1903 */ // v679: single source for the HUD stamp — was a hardcoded literal that never got bumped
 
 /* ═══ v1845: AUDIO SYSTEM ═══════════════════════════════════════════════════════════════════
    One engine (Web Audio) with three buses: music, sfx, amb (ambience rides the music volume).
@@ -15228,7 +15228,9 @@ function surgeKeysFor(u){
   if(u.isGod){
     if(u.id&&u.id.indexOf('god_')===0)k.push(u.id);
     if(u.baseGodId)k.push('god_'+u.baseGodId);
-    if(G.god&&G.god.id)k.push('god_'+G.god.id);
+    /* v2029 [Genaro]: this pushed the patron's key for EVERY god, so an ally god with no Soul Surge showed the patron's levels */
+    if(u.isPatron){if(G.god&&G.god.id)k.push('god_'+G.god.id);}
+    else if(u.id&&GODS.some(g=>g.id===u.id))k.push('god_'+u.id);
   }
   if(u._captureId)k.push(u._captureId);
   if(u.id)k.push(u.id);
